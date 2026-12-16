@@ -1,0 +1,61 @@
+{
+  "tehsils": [
+{"code":"1029","hi":"पैलानी","en":"Pailani"},
+{"code":"871","hi":"बाँदा","en":"Banda"},
+{"code":"872","hi":"बबेरू","en":"Baberu"},
+{"code":"873","hi":"अतर्रा","en":"Atarra"},
+{"code":"874","hi":"नरैनी","en":"Naraini"}
+  ],
+  "townBodies": {
+    "871": [
+{"code":"360","hi":"अतर्रा","en":"Atarra"},
+{"code":"366","hi":"ओरन","en":"Oran"},
+{"code":"363","hi":"तिंदवारी","en":"Tindavari"},
+{"code":"365","hi":"नरैनी","en":"Naraini"},
+{"code":"364","hi":"बबेरू","en":"Baberu"},
+{"code":"361","hi":"बाँदा","en":"Banda"},
+{"code":"367","hi":"बिसंदाबुजुर्ग","en":"Bisandabujurg"},
+{"code":"362","hi":"मतौन्ध","en":"Mataundh"}
+    ],
+    "872": [
+{"code":"360","hi":"अतर्रा","en":"Atarra"},
+{"code":"366","hi":"ओरन","en":"Oran"},
+{"code":"363","hi":"तिंदवारी","en":"Tindavari"},
+{"code":"365","hi":"नरैनी","en":"Naraini"},
+{"code":"364","hi":"बबेरू","en":"Baberu"},
+{"code":"361","hi":"बाँदा","en":"Banda"},
+{"code":"367","hi":"बिसंदाबुजुर्ग","en":"Bisandabujurg"},
+{"code":"362","hi":"मतौन्ध","en":"Mataundh"}
+    ],
+    "873": [
+{"code":"360","hi":"अतर्रा","en":"Atarra"},
+{"code":"366","hi":"ओरन","en":"Oran"},
+{"code":"363","hi":"तिंदवारी","en":"Tindavari"},
+{"code":"365","hi":"नरैनी","en":"Naraini"},
+{"code":"364","hi":"बबेरू","en":"Baberu"},
+{"code":"361","hi":"बाँदा","en":"Banda"},
+{"code":"367","hi":"बिसंदाबुजुर्ग","en":"Bisandabujurg"},
+{"code":"362","hi":"मतौन्ध","en":"Mataundh"}
+    ],
+    "874": [
+{"code":"360","hi":"अतर्रा","en":"Atarra"},
+{"code":"366","hi":"ओरन","en":"Oran"},
+{"code":"363","hi":"तिंदवारी","en":"Tindavari"},
+{"code":"365","hi":"नरैनी","en":"Naraini"},
+{"code":"364","hi":"बबेरू","en":"Baberu"},
+{"code":"361","hi":"बाँदा","en":"Banda"},
+{"code":"367","hi":"बिसंदाबुजुर्ग","en":"Bisandabujurg"},
+{"code":"362","hi":"मतौन्ध","en":"Mataundh"}
+    ],
+    "1029": [
+{"code":"360","hi":"अतर्रा","en":"Atarra"},
+{"code":"366","hi":"ओरन","en":"Oran"},
+{"code":"363","hi":"तिंदवारी","en":"Tindavari"},
+{"code":"365","hi":"नरैनी","en":"Naraini"},
+{"code":"364","hi":"बबेरू","en":"Baberu"},
+{"code":"361","hi":"बाँदा","en":"Banda"},
+{"code":"367","hi":"बिसंदाबुजुर्ग","en":"Bisandabujurg"},
+{"code":"362","hi":"मतौन्ध","en":"Mataundh"}
+    ]
+  }
+}

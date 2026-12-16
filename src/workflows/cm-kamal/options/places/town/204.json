@@ -1,0 +1,27 @@
+{
+  "tehsils": [
+{"code":"1019","hi":"धौलाना","en":"Dhaulana"},
+{"code":"740","hi":"हापुड़","en":"Hapur"},
+{"code":"741","hi":"गढ़ मुक्तेश्वर","en":"Garh Mukteshvar"}
+  ],
+  "townBodies": {
+    "740": [
+{"code":"85","hi":"गढ़ मुक्तेश्वर","en":"Garh Mukteshvar"},
+{"code":"86","hi":"पिलखुवा","en":"Pilkhuva"},
+{"code":"87","hi":"बाबूगढ़","en":"Babugarh"},
+{"code":"84","hi":"हापुर","en":"Hapur"}
+    ],
+    "741": [
+{"code":"85","hi":"गढ़ मुक्तेश्वर","en":"Garh Mukteshvar"},
+{"code":"86","hi":"पिलखुवा","en":"Pilkhuva"},
+{"code":"87","hi":"बाबूगढ़","en":"Babugarh"},
+{"code":"84","hi":"हापुर","en":"Hapur"}
+    ],
+    "1019": [
+{"code":"85","hi":"गढ़ मुक्तेश्वर","en":"Garh Mukteshvar"},
+{"code":"86","hi":"पिलखुवा","en":"Pilkhuva"},
+{"code":"87","hi":"बाबूगढ़","en":"Babugarh"},
+{"code":"84","hi":"हापुर","en":"Hapur"}
+    ]
+  }
+}

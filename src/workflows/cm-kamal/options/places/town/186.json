@@ -1,0 +1,39 @@
+{
+  "tehsils": [
+{"code":"941","hi":"मेहदावल","en":"Mehdaval"},
+{"code":"942","hi":"खलीलाबाद","en":"Khalilabad"},
+{"code":"943","hi":"धनघटा","en":"Dhanaghta"}
+  ],
+  "townBodies": {
+    "941": [
+{"code":"526","hi":"खलीलाबाद","en":"Khalilabad"},
+{"code":"2081","hi":"धर्मसिंहवा","en":"Dharmasinhava"},
+{"code":"2040","hi":"बाघनगर","en":"Baghnagar"},
+{"code":"2041","hi":"बेलहर-काला","en":"Belhar-Kala"},
+{"code":"527","hi":"माघार","en":"Maghar"},
+{"code":"529","hi":"मेह्न्दवल","en":"Mehndaval"},
+{"code":"528","hi":"हरिहरपुर","en":"Hariharpur"},
+{"code":"2082","hi":"हैसर बाजार","en":"Haisar Bajar"}
+    ],
+    "942": [
+{"code":"526","hi":"खलीलाबाद","en":"Khalilabad"},
+{"code":"2081","hi":"धर्मसिंहवा","en":"Dharmasinhava"},
+{"code":"2040","hi":"बाघनगर","en":"Baghnagar"},
+{"code":"2041","hi":"बेलहर-काला","en":"Belhar-Kala"},
+{"code":"527","hi":"माघार","en":"Maghar"},
+{"code":"529","hi":"मेह्न्दवल","en":"Mehndaval"},
+{"code":"528","hi":"हरिहरपुर","en":"Hariharpur"},
+{"code":"2082","hi":"हैसर बाजार","en":"Haisar Bajar"}
+    ],
+    "943": [
+{"code":"526","hi":"खलीलाबाद","en":"Khalilabad"},
+{"code":"2081","hi":"धर्मसिंहवा","en":"Dharmasinhava"},
+{"code":"2040","hi":"बाघनगर","en":"Baghnagar"},
+{"code":"2041","hi":"बेलहर-काला","en":"Belhar-Kala"},
+{"code":"527","hi":"माघार","en":"Maghar"},
+{"code":"529","hi":"मेह्न्दवल","en":"Mehndaval"},
+{"code":"528","hi":"हरिहरपुर","en":"Hariharpur"},
+{"code":"2082","hi":"हैसर बाजार","en":"Haisar Bajar"}
+    ]
+  }
+}

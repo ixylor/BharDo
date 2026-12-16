@@ -1,0 +1,72 @@
+{
+  "tehsils": [
+{"code":"1052","hi":"पयागपुर","en":"Payagpur"},
+{"code":"1055","hi":"मिहींपुरवा (मोतीपुर)","en":"Mihinpurva (Motipur)"},
+{"code":"919","hi":"नानपारा","en":"Nanpara"},
+{"code":"920","hi":"महसी","en":"Mahsi"},
+{"code":"921","hi":"बहराइच","en":"Bahraich"},
+{"code":"922","hi":"कैसरगंज","en":"Kaisarganj"}
+  ],
+  "townBodies": {
+    "919": [
+{"code":"2004","hi":"कैसरगंज","en":"Kaisarganj"},
+{"code":"477","hi":"जरवाल","en":"Jarval"},
+{"code":"474","hi":"नानपारा","en":"Nanpara"},
+{"code":"1083","hi":"पयागपुर","en":"Payagpur"},
+{"code":"475","hi":"बहराइच","en":"Bahraich"},
+{"code":"2074","hi":"मिहीपुरवा","en":"Mihipurva"},
+{"code":"476","hi":"रिसिया","en":"Risiya"},
+{"code":"2073","hi":"रुपईडीहा","en":"Rupidiha"}
+    ],
+    "920": [
+{"code":"2004","hi":"कैसरगंज","en":"Kaisarganj"},
+{"code":"477","hi":"जरवाल","en":"Jarval"},
+{"code":"474","hi":"नानपारा","en":"Nanpara"},
+{"code":"1083","hi":"पयागपुर","en":"Payagpur"},
+{"code":"475","hi":"बहराइच","en":"Bahraich"},
+{"code":"2074","hi":"मिहीपुरवा","en":"Mihipurva"},
+{"code":"476","hi":"रिसिया","en":"Risiya"},
+{"code":"2073","hi":"रुपईडीहा","en":"Rupidiha"}
+    ],
+    "921": [
+{"code":"2004","hi":"कैसरगंज","en":"Kaisarganj"},
+{"code":"477","hi":"जरवाल","en":"Jarval"},
+{"code":"474","hi":"नानपारा","en":"Nanpara"},
+{"code":"1083","hi":"पयागपुर","en":"Payagpur"},
+{"code":"475","hi":"बहराइच","en":"Bahraich"},
+{"code":"2074","hi":"मिहीपुरवा","en":"Mihipurva"},
+{"code":"476","hi":"रिसिया","en":"Risiya"},
+{"code":"2073","hi":"रुपईडीहा","en":"Rupidiha"}
+    ],
+    "922": [
+{"code":"2004","hi":"कैसरगंज","en":"Kaisarganj"},
+{"code":"477","hi":"जरवाल","en":"Jarval"},
+{"code":"474","hi":"नानपारा","en":"Nanpara"},
+{"code":"1083","hi":"पयागपुर","en":"Payagpur"},
+{"code":"475","hi":"बहराइच","en":"Bahraich"},
+{"code":"2074","hi":"मिहीपुरवा","en":"Mihipurva"},
+{"code":"476","hi":"रिसिया","en":"Risiya"},
+{"code":"2073","hi":"रुपईडीहा","en":"Rupidiha"}
+    ],
+    "1052": [
+{"code":"2004","hi":"कैसरगंज","en":"Kaisarganj"},
+{"code":"477","hi":"जरवाल","en":"Jarval"},
+{"code":"474","hi":"नानपारा","en":"Nanpara"},
+{"code":"1083","hi":"पयागपुर","en":"Payagpur"},
+{"code":"475","hi":"बहराइच","en":"Bahraich"},
+{"code":"2074","hi":"मिहीपुरवा","en":"Mihipurva"},
+{"code":"476","hi":"रिसिया","en":"Risiya"},
+{"code":"2073","hi":"रुपईडीहा","en":"Rupidiha"}
+    ],
+    "1055": [
+{"code":"2004","hi":"कैसरगंज","en":"Kaisarganj"},
+{"code":"477","hi":"जरवाल","en":"Jarval"},
+{"code":"474","hi":"नानपारा","en":"Nanpara"},
+{"code":"1083","hi":"पयागपुर","en":"Payagpur"},
+{"code":"475","hi":"बहराइच","en":"Bahraich"},
+{"code":"2074","hi":"मिहीपुरवा","en":"Mihipurva"},
+{"code":"476","hi":"रिसिया","en":"Risiya"},
+{"code":"2073","hi":"रुपईडीहा","en":"Rupidiha"}
+    ]
+  }
+}

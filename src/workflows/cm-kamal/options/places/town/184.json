@@ -1,0 +1,76 @@
+{
+  "tehsils": [
+{"code":"932","hi":"शोहरतगढ़","en":"Shohratgarh"},
+{"code":"933","hi":"नौगढ","en":"Naugadh"},
+{"code":"934","hi":"बाँसी","en":"Bansi"},
+{"code":"935","hi":"इटवा","en":"Itva"},
+{"code":"936","hi":"डुमरियागंज","en":"Dumriyaganj"}
+  ],
+  "townBodies": {
+    "932": [
+{"code":"2047","hi":"इतवा","en":"Itva"},
+{"code":"525","hi":"उसकाबजर","en":"Uskabjar"},
+{"code":"2048","hi":"कपिलवस्तु","en":"Kapilvastu"},
+{"code":"524","hi":"डुमरिया गंज","en":"Dumriya Ganj"},
+{"code":"521","hi":"बंसी","en":"Bansi"},
+{"code":"2044","hi":"बढ़नी चाफा","en":"Barhni Chapha"},
+{"code":"523","hi":"बधनीबाज़ार","en":"Badhnibazar"},
+{"code":"2046","hi":"बिस्कोहर","en":"Biskohar"},
+{"code":"2045","hi":"भारत भारी","en":"Bharat Bhari"},
+{"code":"520","hi":"सिद्धार्थ नगर","en":"Siddharth Nagar"},
+{"code":"522","hi":"सोह्रत्गढ़","en":"Sohratgarh"}
+    ],
+    "933": [
+{"code":"2047","hi":"इतवा","en":"Itva"},
+{"code":"525","hi":"उसकाबजर","en":"Uskabjar"},
+{"code":"2048","hi":"कपिलवस्तु","en":"Kapilvastu"},
+{"code":"524","hi":"डुमरिया गंज","en":"Dumriya Ganj"},
+{"code":"521","hi":"बंसी","en":"Bansi"},
+{"code":"2044","hi":"बढ़नी चाफा","en":"Barhni Chapha"},
+{"code":"523","hi":"बधनीबाज़ार","en":"Badhnibazar"},
+{"code":"2046","hi":"बिस्कोहर","en":"Biskohar"},
+{"code":"2045","hi":"भारत भारी","en":"Bharat Bhari"},
+{"code":"520","hi":"सिद्धार्थ नगर","en":"Siddharth Nagar"},
+{"code":"522","hi":"सोह्रत्गढ़","en":"Sohratgarh"}
+    ],
+    "934": [
+{"code":"2047","hi":"इतवा","en":"Itva"},
+{"code":"525","hi":"उसकाबजर","en":"Uskabjar"},
+{"code":"2048","hi":"कपिलवस्तु","en":"Kapilvastu"},
+{"code":"524","hi":"डुमरिया गंज","en":"Dumriya Ganj"},
+{"code":"521","hi":"बंसी","en":"Bansi"},
+{"code":"2044","hi":"बढ़नी चाफा","en":"Barhni Chapha"},
+{"code":"523","hi":"बधनीबाज़ार","en":"Badhnibazar"},
+{"code":"2046","hi":"बिस्कोहर","en":"Biskohar"},
+{"code":"2045","hi":"भारत भारी","en":"Bharat Bhari"},
+{"code":"520","hi":"सिद्धार्थ नगर","en":"Siddharth Nagar"},
+{"code":"522","hi":"सोह्रत्गढ़","en":"Sohratgarh"}
+    ],
+    "935": [
+{"code":"2047","hi":"इतवा","en":"Itva"},
+{"code":"525","hi":"उसकाबजर","en":"Uskabjar"},
+{"code":"2048","hi":"कपिलवस्तु","en":"Kapilvastu"},
+{"code":"524","hi":"डुमरिया गंज","en":"Dumriya Ganj"},
+{"code":"521","hi":"बंसी","en":"Bansi"},
+{"code":"2044","hi":"बढ़नी चाफा","en":"Barhni Chapha"},
+{"code":"523","hi":"बधनीबाज़ार","en":"Badhnibazar"},
+{"code":"2046","hi":"बिस्कोहर","en":"Biskohar"},
+{"code":"2045","hi":"भारत भारी","en":"Bharat Bhari"},
+{"code":"520","hi":"सिद्धार्थ नगर","en":"Siddharth Nagar"},
+{"code":"522","hi":"सोह्रत्गढ़","en":"Sohratgarh"}
+    ],
+    "936": [
+{"code":"2047","hi":"इतवा","en":"Itva"},
+{"code":"525","hi":"उसकाबजर","en":"Uskabjar"},
+{"code":"2048","hi":"कपिलवस्तु","en":"Kapilvastu"},
+{"code":"524","hi":"डुमरिया गंज","en":"Dumriya Ganj"},
+{"code":"521","hi":"बंसी","en":"Bansi"},
+{"code":"2044","hi":"बढ़नी चाफा","en":"Barhni Chapha"},
+{"code":"523","hi":"बधनीबाज़ार","en":"Badhnibazar"},
+{"code":"2046","hi":"बिस्कोहर","en":"Biskohar"},
+{"code":"2045","hi":"भारत भारी","en":"Bharat Bhari"},
+{"code":"520","hi":"सिद्धार्थ नगर","en":"Siddharth Nagar"},
+{"code":"522","hi":"सोह्रत्गढ़","en":"Sohratgarh"}
+    ]
+  }
+}

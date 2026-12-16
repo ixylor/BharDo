@@ -1,0 +1,111 @@
+{
+  "tehsils": [
+{"code":"948","hi":"कैम्पियरगंज","en":"Kaimpiyarganj"},
+{"code":"949","hi":"सहजनवां","en":"Sahjanvan"},
+{"code":"950","hi":"सदर","en":"Sadar"},
+{"code":"951","hi":"चौरीचौरा","en":"Chaurichaura"},
+{"code":"952","hi":"बाँसगांव","en":"Bansgaon"},
+{"code":"953","hi":"खजनी","en":"Khajni"},
+{"code":"954","hi":"गोला","en":"Gola"}
+  ],
+  "townBodies": {
+    "948": [
+{"code":"2054","hi":"उरुवा बाजार","en":"Uruva Bajar"},
+{"code":"530","hi":"गोरखपुर","en":"Gorakhpur"},
+{"code":"536","hi":"गोला बाजा़र","en":"Gola Bajar"},
+{"code":"2053","hi":"घघसरा","en":"Ghaghasra"},
+{"code":"2018","hi":"चौमुखा(कैंपियरगंज)","en":"Chaumukha(Kainpiyarganj)"},
+{"code":"535","hi":"पिपराइच","en":"Pipraich"},
+{"code":"534","hi":"पीपीगंज","en":"Pipiganj"},
+{"code":"537","hi":"बड़हलगंज","en":"Barhalganj"},
+{"code":"532","hi":"बांसगांव","en":"Bansgaon"},
+{"code":"533","hi":"मुण्डेरा बाजा़र","en":"Mundera Bajar"},
+{"code":"631","hi":"संग्रामपुर उर्फ उनवल","en":"Sangrampur Urph Unval"},
+{"code":"531","hi":"सहजनवा","en":"Sahjanva"}
+    ],
+    "949": [
+{"code":"2054","hi":"उरुवा बाजार","en":"Uruva Bajar"},
+{"code":"530","hi":"गोरखपुर","en":"Gorakhpur"},
+{"code":"536","hi":"गोला बाजा़र","en":"Gola Bajar"},
+{"code":"2053","hi":"घघसरा","en":"Ghaghasra"},
+{"code":"2018","hi":"चौमुखा(कैंपियरगंज)","en":"Chaumukha(Kainpiyarganj)"},
+{"code":"535","hi":"पिपराइच","en":"Pipraich"},
+{"code":"534","hi":"पीपीगंज","en":"Pipiganj"},
+{"code":"537","hi":"बड़हलगंज","en":"Barhalganj"},
+{"code":"532","hi":"बांसगांव","en":"Bansgaon"},
+{"code":"533","hi":"मुण्डेरा बाजा़र","en":"Mundera Bajar"},
+{"code":"631","hi":"संग्रामपुर उर्फ उनवल","en":"Sangrampur Urph Unval"},
+{"code":"531","hi":"सहजनवा","en":"Sahjanva"}
+    ],
+    "950": [
+{"code":"2054","hi":"उरुवा बाजार","en":"Uruva Bajar"},
+{"code":"530","hi":"गोरखपुर","en":"Gorakhpur"},
+{"code":"536","hi":"गोला बाजा़र","en":"Gola Bajar"},
+{"code":"2053","hi":"घघसरा","en":"Ghaghasra"},
+{"code":"2018","hi":"चौमुखा(कैंपियरगंज)","en":"Chaumukha(Kainpiyarganj)"},
+{"code":"535","hi":"पिपराइच","en":"Pipraich"},
+{"code":"534","hi":"पीपीगंज","en":"Pipiganj"},
+{"code":"537","hi":"बड़हलगंज","en":"Barhalganj"},
+{"code":"532","hi":"बांसगांव","en":"Bansgaon"},
+{"code":"533","hi":"मुण्डेरा बाजा़र","en":"Mundera Bajar"},
+{"code":"631","hi":"संग्रामपुर उर्फ उनवल","en":"Sangrampur Urph Unval"},
+{"code":"531","hi":"सहजनवा","en":"Sahjanva"}
+    ],
+    "951": [
+{"code":"2054","hi":"उरुवा बाजार","en":"Uruva Bajar"},
+{"code":"530","hi":"गोरखपुर","en":"Gorakhpur"},
+{"code":"536","hi":"गोला बाजा़र","en":"Gola Bajar"},
+{"code":"2053","hi":"घघसरा","en":"Ghaghasra"},
+{"code":"2018","hi":"चौमुखा(कैंपियरगंज)","en":"Chaumukha(Kainpiyarganj)"},
+{"code":"535","hi":"पिपराइच","en":"Pipraich"},
+{"code":"534","hi":"पीपीगंज","en":"Pipiganj"},
+{"code":"537","hi":"बड़हलगंज","en":"Barhalganj"},
+{"code":"532","hi":"बांसगांव","en":"Bansgaon"},
+{"code":"533","hi":"मुण्डेरा बाजा़र","en":"Mundera Bajar"},
+{"code":"631","hi":"संग्रामपुर उर्फ उनवल","en":"Sangrampur Urph Unval"},
+{"code":"531","hi":"सहजनवा","en":"Sahjanva"}
+    ],
+    "952": [
+{"code":"2054","hi":"उरुवा बाजार","en":"Uruva Bajar"},
+{"code":"530","hi":"गोरखपुर","en":"Gorakhpur"},
+{"code":"536","hi":"गोला बाजा़र","en":"Gola Bajar"},
+{"code":"2053","hi":"घघसरा","en":"Ghaghasra"},
+{"code":"2018","hi":"चौमुखा(कैंपियरगंज)","en":"Chaumukha(Kainpiyarganj)"},
+{"code":"535","hi":"पिपराइच","en":"Pipraich"},
+{"code":"534","hi":"पीपीगंज","en":"Pipiganj"},
+{"code":"537","hi":"बड़हलगंज","en":"Barhalganj"},
+{"code":"532","hi":"बांसगांव","en":"Bansgaon"},
+{"code":"533","hi":"मुण्डेरा बाजा़र","en":"Mundera Bajar"},
+{"code":"631","hi":"संग्रामपुर उर्फ उनवल","en":"Sangrampur Urph Unval"},
+{"code":"531","hi":"सहजनवा","en":"Sahjanva"}
+    ],
+    "953": [
+{"code":"2054","hi":"उरुवा बाजार","en":"Uruva Bajar"},
+{"code":"530","hi":"गोरखपुर","en":"Gorakhpur"},
+{"code":"536","hi":"गोला बाजा़र","en":"Gola Bajar"},
+{"code":"2053","hi":"घघसरा","en":"Ghaghasra"},
+{"code":"2018","hi":"चौमुखा(कैंपियरगंज)","en":"Chaumukha(Kainpiyarganj)"},
+{"code":"535","hi":"पिपराइच","en":"Pipraich"},
+{"code":"534","hi":"पीपीगंज","en":"Pipiganj"},
+{"code":"537","hi":"बड़हलगंज","en":"Barhalganj"},
+{"code":"532","hi":"बांसगांव","en":"Bansgaon"},
+{"code":"533","hi":"मुण्डेरा बाजा़र","en":"Mundera Bajar"},
+{"code":"631","hi":"संग्रामपुर उर्फ उनवल","en":"Sangrampur Urph Unval"},
+{"code":"531","hi":"सहजनवा","en":"Sahjanva"}
+    ],
+    "954": [
+{"code":"2054","hi":"उरुवा बाजार","en":"Uruva Bajar"},
+{"code":"530","hi":"गोरखपुर","en":"Gorakhpur"},
+{"code":"536","hi":"गोला बाजा़र","en":"Gola Bajar"},
+{"code":"2053","hi":"घघसरा","en":"Ghaghasra"},
+{"code":"2018","hi":"चौमुखा(कैंपियरगंज)","en":"Chaumukha(Kainpiyarganj)"},
+{"code":"535","hi":"पिपराइच","en":"Pipraich"},
+{"code":"534","hi":"पीपीगंज","en":"Pipiganj"},
+{"code":"537","hi":"बड़हलगंज","en":"Barhalganj"},
+{"code":"532","hi":"बांसगांव","en":"Bansgaon"},
+{"code":"533","hi":"मुण्डेरा बाजा़र","en":"Mundera Bajar"},
+{"code":"631","hi":"संग्रामपुर उर्फ उनवल","en":"Sangrampur Urph Unval"},
+{"code":"531","hi":"सहजनवा","en":"Sahjanva"}
+    ]
+  }
+}

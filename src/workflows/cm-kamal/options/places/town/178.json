@@ -1,0 +1,56 @@
+{
+  "tehsils": [
+{"code":"907","hi":"टाण्डा","en":"Tanda"},
+{"code":"908","hi":"आलापुर","en":"Alapur"},
+{"code":"909","hi":"जलालपुर","en":"Jalalpur"},
+{"code":"910","hi":"अकबरपुर","en":"Akbarpur"},
+{"code":"911","hi":"भीटी","en":"Bhiti"}
+  ],
+  "townBodies": {
+    "907": [
+{"code":"506","hi":"अकबरपुर","en":"Akbarpur"},
+{"code":"509","hi":"अशरफपुर किचौचा","en":"Ashraphpur Kichaucha"},
+{"code":"510","hi":"इल्तिफातगंज","en":"Iltiphatganj"},
+{"code":"508","hi":"जलालपुर","en":"Jalalpur"},
+{"code":"2000","hi":"जहांगीरगंज","en":"Jahangirganj"},
+{"code":"507","hi":"टांडा","en":"Tanda"},
+{"code":"1099","hi":"राजेसुल्तानपुर","en":"Rajesultanpur"}
+    ],
+    "908": [
+{"code":"506","hi":"अकबरपुर","en":"Akbarpur"},
+{"code":"509","hi":"अशरफपुर किचौचा","en":"Ashraphpur Kichaucha"},
+{"code":"510","hi":"इल्तिफातगंज","en":"Iltiphatganj"},
+{"code":"508","hi":"जलालपुर","en":"Jalalpur"},
+{"code":"2000","hi":"जहांगीरगंज","en":"Jahangirganj"},
+{"code":"507","hi":"टांडा","en":"Tanda"},
+{"code":"1099","hi":"राजेसुल्तानपुर","en":"Rajesultanpur"}
+    ],
+    "909": [
+{"code":"506","hi":"अकबरपुर","en":"Akbarpur"},
+{"code":"509","hi":"अशरफपुर किचौचा","en":"Ashraphpur Kichaucha"},
+{"code":"510","hi":"इल्तिफातगंज","en":"Iltiphatganj"},
+{"code":"508","hi":"जलालपुर","en":"Jalalpur"},
+{"code":"2000","hi":"जहांगीरगंज","en":"Jahangirganj"},
+{"code":"507","hi":"टांडा","en":"Tanda"},
+{"code":"1099","hi":"राजेसुल्तानपुर","en":"Rajesultanpur"}
+    ],
+    "910": [
+{"code":"506","hi":"अकबरपुर","en":"Akbarpur"},
+{"code":"509","hi":"अशरफपुर किचौचा","en":"Ashraphpur Kichaucha"},
+{"code":"510","hi":"इल्तिफातगंज","en":"Iltiphatganj"},
+{"code":"508","hi":"जलालपुर","en":"Jalalpur"},
+{"code":"2000","hi":"जहांगीरगंज","en":"Jahangirganj"},
+{"code":"507","hi":"टांडा","en":"Tanda"},
+{"code":"1099","hi":"राजेसुल्तानपुर","en":"Rajesultanpur"}
+    ],
+    "911": [
+{"code":"506","hi":"अकबरपुर","en":"Akbarpur"},
+{"code":"509","hi":"अशरफपुर किचौचा","en":"Ashraphpur Kichaucha"},
+{"code":"510","hi":"इल्तिफातगंज","en":"Iltiphatganj"},
+{"code":"508","hi":"जलालपुर","en":"Jalalpur"},
+{"code":"2000","hi":"जहांगीरगंज","en":"Jahangirganj"},
+{"code":"507","hi":"टांडा","en":"Tanda"},
+{"code":"1099","hi":"राजेसुल्तानपुर","en":"Rajesultanpur"}
+    ]
+  }
+}

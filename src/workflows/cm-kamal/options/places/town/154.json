@@ -1,0 +1,104 @@
+{
+  "tehsils": [
+{"code":"1027","hi":"महोली","en":"Maholi"},
+{"code":"803","hi":"मिश्रिख","en":"Mishrikh"},
+{"code":"804","hi":"सीतापुर","en":"Sitapur"},
+{"code":"805","hi":"लहरपुर","en":"Laharpur"},
+{"code":"806","hi":"बिसवां","en":"Bisvan"},
+{"code":"807","hi":"महमूदाबाद","en":"Mahmudabad"},
+{"code":"808","hi":"सिधौली","en":"Sidhauli"}
+  ],
+  "townBodies": {
+    "803": [
+{"code":"451","hi":"खैराबाद","en":"Khairabad"},
+{"code":"458","hi":"तम्वौर्कम अहमदाबाद","en":"Tamvaurkam Ahamdabad"},
+{"code":"455","hi":"पैतेपुर","en":"Paitepur"},
+{"code":"448","hi":"बीसवां","en":"Bisvan"},
+{"code":"452","hi":"महुमदाबाद","en":"Mahumdabad"},
+{"code":"456","hi":"महोली","en":"Maholi"},
+{"code":"450","hi":"मिश्रीख नैमिष","en":"Mishrikh Naimish"},
+{"code":"449","hi":"लहरपुर","en":"Laharpur"},
+{"code":"457","hi":"सिधौली","en":"Sidhauli"},
+{"code":"453","hi":"सीतापुर","en":"Sitapur"},
+{"code":"454","hi":"हरगांव","en":"Hargaon"}
+    ],
+    "804": [
+{"code":"451","hi":"खैराबाद","en":"Khairabad"},
+{"code":"458","hi":"तम्वौर्कम अहमदाबाद","en":"Tamvaurkam Ahamdabad"},
+{"code":"455","hi":"पैतेपुर","en":"Paitepur"},
+{"code":"448","hi":"बीसवां","en":"Bisvan"},
+{"code":"452","hi":"महुमदाबाद","en":"Mahumdabad"},
+{"code":"456","hi":"महोली","en":"Maholi"},
+{"code":"450","hi":"मिश्रीख नैमिष","en":"Mishrikh Naimish"},
+{"code":"449","hi":"लहरपुर","en":"Laharpur"},
+{"code":"457","hi":"सिधौली","en":"Sidhauli"},
+{"code":"453","hi":"सीतापुर","en":"Sitapur"},
+{"code":"454","hi":"हरगांव","en":"Hargaon"}
+    ],
+    "805": [
+{"code":"451","hi":"खैराबाद","en":"Khairabad"},
+{"code":"458","hi":"तम्वौर्कम अहमदाबाद","en":"Tamvaurkam Ahamdabad"},
+{"code":"455","hi":"पैतेपुर","en":"Paitepur"},
+{"code":"448","hi":"बीसवां","en":"Bisvan"},
+{"code":"452","hi":"महुमदाबाद","en":"Mahumdabad"},
+{"code":"456","hi":"महोली","en":"Maholi"},
+{"code":"450","hi":"मिश्रीख नैमिष","en":"Mishrikh Naimish"},
+{"code":"449","hi":"लहरपुर","en":"Laharpur"},
+{"code":"457","hi":"सिधौली","en":"Sidhauli"},
+{"code":"453","hi":"सीतापुर","en":"Sitapur"},
+{"code":"454","hi":"हरगांव","en":"Hargaon"}
+    ],
+    "806": [
+{"code":"451","hi":"खैराबाद","en":"Khairabad"},
+{"code":"458","hi":"तम्वौर्कम अहमदाबाद","en":"Tamvaurkam Ahamdabad"},
+{"code":"455","hi":"पैतेपुर","en":"Paitepur"},
+{"code":"448","hi":"बीसवां","en":"Bisvan"},
+{"code":"452","hi":"महुमदाबाद","en":"Mahumdabad"},
+{"code":"456","hi":"महोली","en":"Maholi"},
+{"code":"450","hi":"मिश्रीख नैमिष","en":"Mishrikh Naimish"},
+{"code":"449","hi":"लहरपुर","en":"Laharpur"},
+{"code":"457","hi":"सिधौली","en":"Sidhauli"},
+{"code":"453","hi":"सीतापुर","en":"Sitapur"},
+{"code":"454","hi":"हरगांव","en":"Hargaon"}
+    ],
+    "807": [
+{"code":"451","hi":"खैराबाद","en":"Khairabad"},
+{"code":"458","hi":"तम्वौर्कम अहमदाबाद","en":"Tamvaurkam Ahamdabad"},
+{"code":"455","hi":"पैतेपुर","en":"Paitepur"},
+{"code":"448","hi":"बीसवां","en":"Bisvan"},
+{"code":"452","hi":"महुमदाबाद","en":"Mahumdabad"},
+{"code":"456","hi":"महोली","en":"Maholi"},
+{"code":"450","hi":"मिश्रीख नैमिष","en":"Mishrikh Naimish"},
+{"code":"449","hi":"लहरपुर","en":"Laharpur"},
+{"code":"457","hi":"सिधौली","en":"Sidhauli"},
+{"code":"453","hi":"सीतापुर","en":"Sitapur"},
+{"code":"454","hi":"हरगांव","en":"Hargaon"}
+    ],
+    "808": [
+{"code":"451","hi":"खैराबाद","en":"Khairabad"},
+{"code":"458","hi":"तम्वौर्कम अहमदाबाद","en":"Tamvaurkam Ahamdabad"},
+{"code":"455","hi":"पैतेपुर","en":"Paitepur"},
+{"code":"448","hi":"बीसवां","en":"Bisvan"},
+{"code":"452","hi":"महुमदाबाद","en":"Mahumdabad"},
+{"code":"456","hi":"महोली","en":"Maholi"},
+{"code":"450","hi":"मिश्रीख नैमिष","en":"Mishrikh Naimish"},
+{"code":"449","hi":"लहरपुर","en":"Laharpur"},
+{"code":"457","hi":"सिधौली","en":"Sidhauli"},
+{"code":"453","hi":"सीतापुर","en":"Sitapur"},
+{"code":"454","hi":"हरगांव","en":"Hargaon"}
+    ],
+    "1027": [
+{"code":"451","hi":"खैराबाद","en":"Khairabad"},
+{"code":"458","hi":"तम्वौर्कम अहमदाबाद","en":"Tamvaurkam Ahamdabad"},
+{"code":"455","hi":"पैतेपुर","en":"Paitepur"},
+{"code":"448","hi":"बीसवां","en":"Bisvan"},
+{"code":"452","hi":"महुमदाबाद","en":"Mahumdabad"},
+{"code":"456","hi":"महोली","en":"Maholi"},
+{"code":"450","hi":"मिश्रीख नैमिष","en":"Mishrikh Naimish"},
+{"code":"449","hi":"लहरपुर","en":"Laharpur"},
+{"code":"457","hi":"सिधौली","en":"Sidhauli"},
+{"code":"453","hi":"सीतापुर","en":"Sitapur"},
+{"code":"454","hi":"हरगांव","en":"Hargaon"}
+    ]
+  }
+}

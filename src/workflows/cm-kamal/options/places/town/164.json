@@ -1,0 +1,38 @@
+{
+  "tehsils": [
+{"code":"1049","hi":"नरवल","en":"Narval"},
+{"code":"848","hi":"बिल्हौर","en":"Bilhaur"},
+{"code":"849","hi":"कानपुर सदर","en":"Kanpur Sadar"},
+{"code":"850","hi":"घाटमपुर","en":"Ghatampur"}
+  ],
+  "townBodies": {
+    "848": [
+{"code":"307","hi":"कानपूर","en":"Kanpur"},
+{"code":"308","hi":"घाटमपुर","en":"Ghatampur"},
+{"code":"310","hi":"बिथोर","en":"Bithor"},
+{"code":"309","hi":"बिल्हौर","en":"Bilhaur"},
+{"code":"311","hi":"शिवराजपुर","en":"Shivrajpur"}
+    ],
+    "849": [
+{"code":"307","hi":"कानपूर","en":"Kanpur"},
+{"code":"308","hi":"घाटमपुर","en":"Ghatampur"},
+{"code":"310","hi":"बिथोर","en":"Bithor"},
+{"code":"309","hi":"बिल्हौर","en":"Bilhaur"},
+{"code":"311","hi":"शिवराजपुर","en":"Shivrajpur"}
+    ],
+    "850": [
+{"code":"307","hi":"कानपूर","en":"Kanpur"},
+{"code":"308","hi":"घाटमपुर","en":"Ghatampur"},
+{"code":"310","hi":"बिथोर","en":"Bithor"},
+{"code":"309","hi":"बिल्हौर","en":"Bilhaur"},
+{"code":"311","hi":"शिवराजपुर","en":"Shivrajpur"}
+    ],
+    "1049": [
+{"code":"307","hi":"कानपूर","en":"Kanpur"},
+{"code":"308","hi":"घाटमपुर","en":"Ghatampur"},
+{"code":"310","hi":"बिथोर","en":"Bithor"},
+{"code":"309","hi":"बिल्हौर","en":"Bilhaur"},
+{"code":"311","hi":"शिवराजपुर","en":"Shivrajpur"}
+    ]
+  }
+}

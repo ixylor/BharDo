@@ -127,7 +127,7 @@ The assisted page (`?mode=anya`) adds a helper-Aadhaar section before step 1. Wh
 
 ### Public option lists
 
-CM-KAMAL ships sectors and businesses. The terminal checks bundled lists first. For missing lists, including places at present, it uses a fresh cache entry or requests the list from the public form. If neither supplies a list, it offers a temporary typed answer. `--refresh` bypasses bundled lists and the disk cache during the interview. `--check` works offline.
+CM-KAMAL ships sectors, businesses and place lists for all three address routes. The terminal checks the form folder, then the saved live list, then the public form. An empty list counts as missing. If those sources supply no choices, the terminal offers a temporary typed answer. `--refresh` bypasses bundled lists and the disk cache during the interview. `--check` works offline.
 
 The live provider keeps one request in flight, at least 300 ms between request starts, a timeout and one retry. It sends the public session cookie and refreshed WebForms state, the event target and argument, the public voter-route marker, and the selections already validated against that response. It leaves disabled selects out. Live results go to `data/cache/` and are usable for 30 days. The extension matches the customer's saved choice against the options on the operator's form.
 

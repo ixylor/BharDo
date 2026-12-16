@@ -1,0 +1,50 @@
+{
+  "tehsils": [
+{"code":"1061","hi":"हसेरन","en":"Haseran"},
+{"code":"833","hi":"छिबरामऊ","en":"Chhibramu"},
+{"code":"834","hi":"कन्नौज","en":"Kannauj"},
+{"code":"835","hi":"तिर्वा","en":"Tirva"}
+  ],
+  "townBodies": {
+    "833": [
+{"code":"286","hi":"कन्नौज","en":"Kannauj"},
+{"code":"288","hi":"गुरसहायगंज","en":"Gurashayganj"},
+{"code":"287","hi":"चिब्रमाऊ","en":"Chibramau"},
+{"code":"289","hi":"तालग्राम","en":"Talagram"},
+{"code":"291","hi":"तिर्वागंज","en":"Tirvaganj"},
+{"code":"293","hi":"समधान","en":"Samdhan"},
+{"code":"292","hi":"सिकंदरपुर","en":"Sikandarpur"},
+{"code":"290","hi":"सौरिख","en":"Saurikh"}
+    ],
+    "834": [
+{"code":"286","hi":"कन्नौज","en":"Kannauj"},
+{"code":"288","hi":"गुरसहायगंज","en":"Gurashayganj"},
+{"code":"287","hi":"चिब्रमाऊ","en":"Chibramau"},
+{"code":"289","hi":"तालग्राम","en":"Talagram"},
+{"code":"291","hi":"तिर्वागंज","en":"Tirvaganj"},
+{"code":"293","hi":"समधान","en":"Samdhan"},
+{"code":"292","hi":"सिकंदरपुर","en":"Sikandarpur"},
+{"code":"290","hi":"सौरिख","en":"Saurikh"}
+    ],
+    "835": [
+{"code":"286","hi":"कन्नौज","en":"Kannauj"},
+{"code":"288","hi":"गुरसहायगंज","en":"Gurashayganj"},
+{"code":"287","hi":"चिब्रमाऊ","en":"Chibramau"},
+{"code":"289","hi":"तालग्राम","en":"Talagram"},
+{"code":"291","hi":"तिर्वागंज","en":"Tirvaganj"},
+{"code":"293","hi":"समधान","en":"Samdhan"},
+{"code":"292","hi":"सिकंदरपुर","en":"Sikandarpur"},
+{"code":"290","hi":"सौरिख","en":"Saurikh"}
+    ],
+    "1061": [
+{"code":"286","hi":"कन्नौज","en":"Kannauj"},
+{"code":"288","hi":"गुरसहायगंज","en":"Gurashayganj"},
+{"code":"287","hi":"चिब्रमाऊ","en":"Chibramau"},
+{"code":"289","hi":"तालग्राम","en":"Talagram"},
+{"code":"291","hi":"तिर्वागंज","en":"Tirvaganj"},
+{"code":"293","hi":"समधान","en":"Samdhan"},
+{"code":"292","hi":"सिकंदरपुर","en":"Sikandarpur"},
+{"code":"290","hi":"सौरिख","en":"Saurikh"}
+    ]
+  }
+}

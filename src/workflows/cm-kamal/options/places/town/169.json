@@ -1,0 +1,33 @@
+{
+  "tehsils": [
+{"code":"868","hi":"कुलपहाङ","en":"Kulaphang"},
+{"code":"869","hi":"चरखारी","en":"Charkhari"},
+{"code":"870","hi":"महोबा","en":"Mahoba"}
+  ],
+  "townBodies": {
+    "868": [
+{"code":"350","hi":"कबरई","en":"Kabri"},
+{"code":"352","hi":"कुल्पहर","en":"Kulpahar"},
+{"code":"351","hi":"खरेला","en":"Kharela"},
+{"code":"349","hi":"चर्कारी","en":"Charkari"},
+{"code":"348","hi":"महोबा","en":"Mahoba"},
+{"code":"1037","hi":"1037","en":"1037"}
+    ],
+    "869": [
+{"code":"350","hi":"कबरई","en":"Kabri"},
+{"code":"352","hi":"कुल्पहर","en":"Kulpahar"},
+{"code":"351","hi":"खरेला","en":"Kharela"},
+{"code":"349","hi":"चर्कारी","en":"Charkari"},
+{"code":"348","hi":"महोबा","en":"Mahoba"},
+{"code":"1037","hi":"1037","en":"1037"}
+    ],
+    "870": [
+{"code":"350","hi":"कबरई","en":"Kabri"},
+{"code":"352","hi":"कुल्पहर","en":"Kulpahar"},
+{"code":"351","hi":"खरेला","en":"Kharela"},
+{"code":"349","hi":"चर्कारी","en":"Charkari"},
+{"code":"348","hi":"महोबा","en":"Mahoba"},
+{"code":"1037","hi":"1037","en":"1037"}
+    ]
+  }
+}

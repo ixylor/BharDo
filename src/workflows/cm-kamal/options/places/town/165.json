@@ -1,0 +1,76 @@
+{
+  "tehsils": [
+{"code":"851","hi":"माधौगढ़","en":"Madhaugarh"},
+{"code":"852","hi":"जालौन","en":"Jalaun"},
+{"code":"853","hi":"कालपी","en":"Kalpi"},
+{"code":"854","hi":"उरई","en":"Uri"},
+{"code":"855","hi":"कोंच","en":"Konch"}
+  ],
+  "townBodies": {
+    "851": [
+{"code":"327","hi":"उमरी","en":"Umri"},
+{"code":"1049","hi":"उरई","en":"Uri"},
+{"code":"2019","hi":"एट","en":"Et"},
+{"code":"329","hi":"कदोरा","en":"Kadora"},
+{"code":"324","hi":"कलपी","en":"Kalpi"},
+{"code":"323","hi":"कोंच","en":"Konch"},
+{"code":"328","hi":"कोटरा","en":"Kotra"},
+{"code":"322","hi":"जल्लौन","en":"Jallaun"},
+{"code":"330","hi":"नंदगाँव","en":"Nandgaon"},
+{"code":"326","hi":"माधोगढ","en":"Madhogadh"},
+{"code":"325","hi":"रामपुर","en":"Rampur"}
+    ],
+    "852": [
+{"code":"327","hi":"उमरी","en":"Umri"},
+{"code":"1049","hi":"उरई","en":"Uri"},
+{"code":"2019","hi":"एट","en":"Et"},
+{"code":"329","hi":"कदोरा","en":"Kadora"},
+{"code":"324","hi":"कलपी","en":"Kalpi"},
+{"code":"323","hi":"कोंच","en":"Konch"},
+{"code":"328","hi":"कोटरा","en":"Kotra"},
+{"code":"322","hi":"जल्लौन","en":"Jallaun"},
+{"code":"330","hi":"नंदगाँव","en":"Nandgaon"},
+{"code":"326","hi":"माधोगढ","en":"Madhogadh"},
+{"code":"325","hi":"रामपुर","en":"Rampur"}
+    ],
+    "853": [
+{"code":"327","hi":"उमरी","en":"Umri"},
+{"code":"1049","hi":"उरई","en":"Uri"},
+{"code":"2019","hi":"एट","en":"Et"},
+{"code":"329","hi":"कदोरा","en":"Kadora"},
+{"code":"324","hi":"कलपी","en":"Kalpi"},
+{"code":"323","hi":"कोंच","en":"Konch"},
+{"code":"328","hi":"कोटरा","en":"Kotra"},
+{"code":"322","hi":"जल्लौन","en":"Jallaun"},
+{"code":"330","hi":"नंदगाँव","en":"Nandgaon"},
+{"code":"326","hi":"माधोगढ","en":"Madhogadh"},
+{"code":"325","hi":"रामपुर","en":"Rampur"}
+    ],
+    "854": [
+{"code":"327","hi":"उमरी","en":"Umri"},
+{"code":"1049","hi":"उरई","en":"Uri"},
+{"code":"2019","hi":"एट","en":"Et"},
+{"code":"329","hi":"कदोरा","en":"Kadora"},
+{"code":"324","hi":"कलपी","en":"Kalpi"},
+{"code":"323","hi":"कोंच","en":"Konch"},
+{"code":"328","hi":"कोटरा","en":"Kotra"},
+{"code":"322","hi":"जल्लौन","en":"Jallaun"},
+{"code":"330","hi":"नंदगाँव","en":"Nandgaon"},
+{"code":"326","hi":"माधोगढ","en":"Madhogadh"},
+{"code":"325","hi":"रामपुर","en":"Rampur"}
+    ],
+    "855": [
+{"code":"327","hi":"उमरी","en":"Umri"},
+{"code":"1049","hi":"उरई","en":"Uri"},
+{"code":"2019","hi":"एट","en":"Et"},
+{"code":"329","hi":"कदोरा","en":"Kadora"},
+{"code":"324","hi":"कलपी","en":"Kalpi"},
+{"code":"323","hi":"कोंच","en":"Konch"},
+{"code":"328","hi":"कोटरा","en":"Kotra"},
+{"code":"322","hi":"जल्लौन","en":"Jallaun"},
+{"code":"330","hi":"नंदगाँव","en":"Nandgaon"},
+{"code":"326","hi":"माधोगढ","en":"Madhogadh"},
+{"code":"325","hi":"रामपुर","en":"Rampur"}
+    ]
+  }
+}

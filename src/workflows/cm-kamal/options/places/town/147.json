@@ -1,0 +1,61 @@
+{
+  "tehsils": [
+{"code":"1040","hi":"सिरसागंज","en":"Sirsaganj"},
+{"code":"771","hi":"टूण्डला","en":"Tundala"},
+{"code":"772","hi":"फिरोजाबाद","en":"Phirojabad"},
+{"code":"773","hi":"जसराना","en":"Jasrana"},
+{"code":"774","hi":"शिकोहावाद","en":"Shikohavad"}
+  ],
+  "townBodies": {
+    "771": [
+{"code":"1048","hi":"एका","en":"Eka"},
+{"code":"250","hi":"जसराना","en":"Jasrana"},
+{"code":"247","hi":"टूंडला","en":"Tundala"},
+{"code":"251","hi":"फरिहा","en":"Phariha"},
+{"code":"249","hi":"फिरोजाबाद","en":"Phirojabad"},
+{"code":"2017","hi":"माखनपुर","en":"Makhanpur"},
+{"code":"248","hi":"सिकोहाबाद","en":"Sikohabad"},
+{"code":"246","hi":"सिरसागंज","en":"Sirsaganj"}
+    ],
+    "772": [
+{"code":"1048","hi":"एका","en":"Eka"},
+{"code":"250","hi":"जसराना","en":"Jasrana"},
+{"code":"247","hi":"टूंडला","en":"Tundala"},
+{"code":"251","hi":"फरिहा","en":"Phariha"},
+{"code":"249","hi":"फिरोजाबाद","en":"Phirojabad"},
+{"code":"2017","hi":"माखनपुर","en":"Makhanpur"},
+{"code":"248","hi":"सिकोहाबाद","en":"Sikohabad"},
+{"code":"246","hi":"सिरसागंज","en":"Sirsaganj"}
+    ],
+    "773": [
+{"code":"1048","hi":"एका","en":"Eka"},
+{"code":"250","hi":"जसराना","en":"Jasrana"},
+{"code":"247","hi":"टूंडला","en":"Tundala"},
+{"code":"251","hi":"फरिहा","en":"Phariha"},
+{"code":"249","hi":"फिरोजाबाद","en":"Phirojabad"},
+{"code":"2017","hi":"माखनपुर","en":"Makhanpur"},
+{"code":"248","hi":"सिकोहाबाद","en":"Sikohabad"},
+{"code":"246","hi":"सिरसागंज","en":"Sirsaganj"}
+    ],
+    "774": [
+{"code":"1048","hi":"एका","en":"Eka"},
+{"code":"250","hi":"जसराना","en":"Jasrana"},
+{"code":"247","hi":"टूंडला","en":"Tundala"},
+{"code":"251","hi":"फरिहा","en":"Phariha"},
+{"code":"249","hi":"फिरोजाबाद","en":"Phirojabad"},
+{"code":"2017","hi":"माखनपुर","en":"Makhanpur"},
+{"code":"248","hi":"सिकोहाबाद","en":"Sikohabad"},
+{"code":"246","hi":"सिरसागंज","en":"Sirsaganj"}
+    ],
+    "1040": [
+{"code":"1048","hi":"एका","en":"Eka"},
+{"code":"250","hi":"जसराना","en":"Jasrana"},
+{"code":"247","hi":"टूंडला","en":"Tundala"},
+{"code":"251","hi":"फरिहा","en":"Phariha"},
+{"code":"249","hi":"फिरोजाबाद","en":"Phirojabad"},
+{"code":"2017","hi":"माखनपुर","en":"Makhanpur"},
+{"code":"248","hi":"सिकोहाबाद","en":"Sikohabad"},
+{"code":"246","hi":"सिरसागंज","en":"Sirsaganj"}
+    ]
+  }
+}

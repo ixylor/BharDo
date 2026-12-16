@@ -1,0 +1,96 @@
+{
+  "tehsils": [
+{"code":"981","hi":"शाहगंज","en":"Shahganj"},
+{"code":"982","hi":"बदलापुर","en":"Badlapur"},
+{"code":"983","hi":"मछली शहर","en":"Machhli Shahar"},
+{"code":"984","hi":"सदर","en":"Sadar"},
+{"code":"985","hi":"मडियाहूँ","en":"Madiyahun"},
+{"code":"986","hi":"केराकत","en":"Kerakat"}
+  ],
+  "townBodies": {
+    "981": [
+{"code":"2049","hi":"कचगांव","en":"Kachgaon"},
+{"code":"609","hi":"केराकत","en":"Kerakat"},
+{"code":"610","hi":"खेतासरई","en":"Khetasri"},
+{"code":"2022","hi":"गौरा बादशाहपुर","en":"Gaura Badshahpur"},
+{"code":"611","hi":"जाफराबाद","en":"Japhrabad"},
+{"code":"604","hi":"जौनपुर","en":"Jaunpur"},
+{"code":"1004","hi":"बदलापुर","en":"Badlapur"},
+{"code":"608","hi":"मछलीशहर","en":"Machhlishhar"},
+{"code":"607","hi":"मदियान्हू","en":"Madiyanhu"},
+{"code":"605","hi":"मुन्ग्राबाद शाहपुर","en":"Mungrabad Shahpur"},
+{"code":"2021","hi":"रामपुर","en":"Rampur"},
+{"code":"606","hi":"शाहगंज","en":"Shahganj"}
+    ],
+    "982": [
+{"code":"2049","hi":"कचगांव","en":"Kachgaon"},
+{"code":"609","hi":"केराकत","en":"Kerakat"},
+{"code":"610","hi":"खेतासरई","en":"Khetasri"},
+{"code":"2022","hi":"गौरा बादशाहपुर","en":"Gaura Badshahpur"},
+{"code":"611","hi":"जाफराबाद","en":"Japhrabad"},
+{"code":"604","hi":"जौनपुर","en":"Jaunpur"},
+{"code":"1004","hi":"बदलापुर","en":"Badlapur"},
+{"code":"608","hi":"मछलीशहर","en":"Machhlishhar"},
+{"code":"607","hi":"मदियान्हू","en":"Madiyanhu"},
+{"code":"605","hi":"मुन्ग्राबाद शाहपुर","en":"Mungrabad Shahpur"},
+{"code":"2021","hi":"रामपुर","en":"Rampur"},
+{"code":"606","hi":"शाहगंज","en":"Shahganj"}
+    ],
+    "983": [
+{"code":"2049","hi":"कचगांव","en":"Kachgaon"},
+{"code":"609","hi":"केराकत","en":"Kerakat"},
+{"code":"610","hi":"खेतासरई","en":"Khetasri"},
+{"code":"2022","hi":"गौरा बादशाहपुर","en":"Gaura Badshahpur"},
+{"code":"611","hi":"जाफराबाद","en":"Japhrabad"},
+{"code":"604","hi":"जौनपुर","en":"Jaunpur"},
+{"code":"1004","hi":"बदलापुर","en":"Badlapur"},
+{"code":"608","hi":"मछलीशहर","en":"Machhlishhar"},
+{"code":"607","hi":"मदियान्हू","en":"Madiyanhu"},
+{"code":"605","hi":"मुन्ग्राबाद शाहपुर","en":"Mungrabad Shahpur"},
+{"code":"2021","hi":"रामपुर","en":"Rampur"},
+{"code":"606","hi":"शाहगंज","en":"Shahganj"}
+    ],
+    "984": [
+{"code":"2049","hi":"कचगांव","en":"Kachgaon"},
+{"code":"609","hi":"केराकत","en":"Kerakat"},
+{"code":"610","hi":"खेतासरई","en":"Khetasri"},
+{"code":"2022","hi":"गौरा बादशाहपुर","en":"Gaura Badshahpur"},
+{"code":"611","hi":"जाफराबाद","en":"Japhrabad"},
+{"code":"604","hi":"जौनपुर","en":"Jaunpur"},
+{"code":"1004","hi":"बदलापुर","en":"Badlapur"},
+{"code":"608","hi":"मछलीशहर","en":"Machhlishhar"},
+{"code":"607","hi":"मदियान्हू","en":"Madiyanhu"},
+{"code":"605","hi":"मुन्ग्राबाद शाहपुर","en":"Mungrabad Shahpur"},
+{"code":"2021","hi":"रामपुर","en":"Rampur"},
+{"code":"606","hi":"शाहगंज","en":"Shahganj"}
+    ],
+    "985": [
+{"code":"2049","hi":"कचगांव","en":"Kachgaon"},
+{"code":"609","hi":"केराकत","en":"Kerakat"},
+{"code":"610","hi":"खेतासरई","en":"Khetasri"},
+{"code":"2022","hi":"गौरा बादशाहपुर","en":"Gaura Badshahpur"},
+{"code":"611","hi":"जाफराबाद","en":"Japhrabad"},
+{"code":"604","hi":"जौनपुर","en":"Jaunpur"},
+{"code":"1004","hi":"बदलापुर","en":"Badlapur"},
+{"code":"608","hi":"मछलीशहर","en":"Machhlishhar"},
+{"code":"607","hi":"मदियान्हू","en":"Madiyanhu"},
+{"code":"605","hi":"मुन्ग्राबाद शाहपुर","en":"Mungrabad Shahpur"},
+{"code":"2021","hi":"रामपुर","en":"Rampur"},
+{"code":"606","hi":"शाहगंज","en":"Shahganj"}
+    ],
+    "986": [
+{"code":"2049","hi":"कचगांव","en":"Kachgaon"},
+{"code":"609","hi":"केराकत","en":"Kerakat"},
+{"code":"610","hi":"खेतासरई","en":"Khetasri"},
+{"code":"2022","hi":"गौरा बादशाहपुर","en":"Gaura Badshahpur"},
+{"code":"611","hi":"जाफराबाद","en":"Japhrabad"},
+{"code":"604","hi":"जौनपुर","en":"Jaunpur"},
+{"code":"1004","hi":"बदलापुर","en":"Badlapur"},
+{"code":"608","hi":"मछलीशहर","en":"Machhlishhar"},
+{"code":"607","hi":"मदियान्हू","en":"Madiyanhu"},
+{"code":"605","hi":"मुन्ग्राबाद शाहपुर","en":"Mungrabad Shahpur"},
+{"code":"2021","hi":"रामपुर","en":"Rampur"},
+{"code":"606","hi":"शाहगंज","en":"Shahganj"}
+    ]
+  }
+}

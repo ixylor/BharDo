@@ -1,0 +1,66 @@
+{
+  "tehsils": [
+{"code":"937","hi":"भानपुर","en":"Bhanpur"},
+{"code":"938","hi":"हरैया","en":"Haraiya"},
+{"code":"939","hi":"बस्ती","en":"Basti"},
+{"code":"940","hi":"रूधौली","en":"Rudhauli"}
+  ],
+  "townBodies": {
+    "937": [
+{"code":"1073","hi":"कप्तानगंज","en":"Kaptanganj"},
+{"code":"1070","hi":"गनेशपुर","en":"Ganeshpur"},
+{"code":"1068","hi":"गायघाट","en":"Gayghat"},
+{"code":"1072","hi":"नगर बाज़ार","en":"Nagar Bazar"},
+{"code":"1039","hi":"बनकटी","en":"Banakti"},
+{"code":"1000","hi":"बभनान","en":"Babhnan"},
+{"code":"1036","hi":"बस्ती","en":"Basti"},
+{"code":"1069","hi":"भानपुर","en":"Bhanpur"},
+{"code":"1065","hi":"मक्खनपुर","en":"Makkhanpur"},
+{"code":"1071","hi":"मुंडेरवा","en":"Munderva"},
+{"code":"1002","hi":"रुधौली","en":"Rudhauli"},
+{"code":"1001","hi":"हर्रैया","en":"Harraiya"}
+    ],
+    "938": [
+{"code":"1073","hi":"कप्तानगंज","en":"Kaptanganj"},
+{"code":"1070","hi":"गनेशपुर","en":"Ganeshpur"},
+{"code":"1068","hi":"गायघाट","en":"Gayghat"},
+{"code":"1072","hi":"नगर बाज़ार","en":"Nagar Bazar"},
+{"code":"1039","hi":"बनकटी","en":"Banakti"},
+{"code":"1000","hi":"बभनान","en":"Babhnan"},
+{"code":"1036","hi":"बस्ती","en":"Basti"},
+{"code":"1069","hi":"भानपुर","en":"Bhanpur"},
+{"code":"1065","hi":"मक्खनपुर","en":"Makkhanpur"},
+{"code":"1071","hi":"मुंडेरवा","en":"Munderva"},
+{"code":"1002","hi":"रुधौली","en":"Rudhauli"},
+{"code":"1001","hi":"हर्रैया","en":"Harraiya"}
+    ],
+    "939": [
+{"code":"1073","hi":"कप्तानगंज","en":"Kaptanganj"},
+{"code":"1070","hi":"गनेशपुर","en":"Ganeshpur"},
+{"code":"1068","hi":"गायघाट","en":"Gayghat"},
+{"code":"1072","hi":"नगर बाज़ार","en":"Nagar Bazar"},
+{"code":"1039","hi":"बनकटी","en":"Banakti"},
+{"code":"1000","hi":"बभनान","en":"Babhnan"},
+{"code":"1036","hi":"बस्ती","en":"Basti"},
+{"code":"1069","hi":"भानपुर","en":"Bhanpur"},
+{"code":"1065","hi":"मक्खनपुर","en":"Makkhanpur"},
+{"code":"1071","hi":"मुंडेरवा","en":"Munderva"},
+{"code":"1002","hi":"रुधौली","en":"Rudhauli"},
+{"code":"1001","hi":"हर्रैया","en":"Harraiya"}
+    ],
+    "940": [
+{"code":"1073","hi":"कप्तानगंज","en":"Kaptanganj"},
+{"code":"1070","hi":"गनेशपुर","en":"Ganeshpur"},
+{"code":"1068","hi":"गायघाट","en":"Gayghat"},
+{"code":"1072","hi":"नगर बाज़ार","en":"Nagar Bazar"},
+{"code":"1039","hi":"बनकटी","en":"Banakti"},
+{"code":"1000","hi":"बभनान","en":"Babhnan"},
+{"code":"1036","hi":"बस्ती","en":"Basti"},
+{"code":"1069","hi":"भानपुर","en":"Bhanpur"},
+{"code":"1065","hi":"मक्खनपुर","en":"Makkhanpur"},
+{"code":"1071","hi":"मुंडेरवा","en":"Munderva"},
+{"code":"1002","hi":"रुधौली","en":"Rudhauli"},
+{"code":"1001","hi":"हर्रैया","en":"Harraiya"}
+    ]
+  }
+}

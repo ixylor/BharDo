@@ -1,0 +1,63 @@
+{
+  "tehsils": [
+{"code":"732","hi":"सरधना","en":"Saradhna"},
+{"code":"733","hi":"मवाना","en":"Mavana"},
+{"code":"734","hi":"मेरठ सदर","en":"Merath Sadar"}
+  ],
+  "townBodies": {
+    "732": [
+{"code":"35","hi":"करनावल","en":"Karnaval"},
+{"code":"44","hi":"किठौर","en":"Kithaur"},
+{"code":"41","hi":"खर्खौन्दा","en":"Kharkhaunda"},
+{"code":"1006","hi":"खेवाई","en":"Khevai"},
+{"code":"42","hi":"दौराला","en":"Daurala"},
+{"code":"36","hi":"परीक्षित गढ़","en":"Parikshit Garh"},
+{"code":"43","hi":"फलावदा","en":"Phalavda"},
+{"code":"40","hi":"बहसूमा","en":"Bahsuma"},
+{"code":"34","hi":"मवाना","en":"Mavana"},
+{"code":"1062","hi":"मेरठ","en":"Merath"},
+{"code":"37","hi":"लवाद","en":"Lavad"},
+{"code":"1007","hi":"शाहजहांपुर","en":"Shahajhanpur"},
+{"code":"33","hi":"सरधना","en":"Saradhna"},
+{"code":"39","hi":"सिवालखास","en":"Sivalkhas"},
+{"code":"1005","hi":"हर्रा","en":"Harra"},
+{"code":"38","hi":"हस्तिनापुर","en":"Hastinapur"}
+    ],
+    "733": [
+{"code":"35","hi":"करनावल","en":"Karnaval"},
+{"code":"44","hi":"किठौर","en":"Kithaur"},
+{"code":"41","hi":"खर्खौन्दा","en":"Kharkhaunda"},
+{"code":"1006","hi":"खेवाई","en":"Khevai"},
+{"code":"42","hi":"दौराला","en":"Daurala"},
+{"code":"36","hi":"परीक्षित गढ़","en":"Parikshit Garh"},
+{"code":"43","hi":"फलावदा","en":"Phalavda"},
+{"code":"40","hi":"बहसूमा","en":"Bahsuma"},
+{"code":"34","hi":"मवाना","en":"Mavana"},
+{"code":"1062","hi":"मेरठ","en":"Merath"},
+{"code":"37","hi":"लवाद","en":"Lavad"},
+{"code":"1007","hi":"शाहजहांपुर","en":"Shahajhanpur"},
+{"code":"33","hi":"सरधना","en":"Saradhna"},
+{"code":"39","hi":"सिवालखास","en":"Sivalkhas"},
+{"code":"1005","hi":"हर्रा","en":"Harra"},
+{"code":"38","hi":"हस्तिनापुर","en":"Hastinapur"}
+    ],
+    "734": [
+{"code":"35","hi":"करनावल","en":"Karnaval"},
+{"code":"44","hi":"किठौर","en":"Kithaur"},
+{"code":"41","hi":"खर्खौन्दा","en":"Kharkhaunda"},
+{"code":"1006","hi":"खेवाई","en":"Khevai"},
+{"code":"42","hi":"दौराला","en":"Daurala"},
+{"code":"36","hi":"परीक्षित गढ़","en":"Parikshit Garh"},
+{"code":"43","hi":"फलावदा","en":"Phalavda"},
+{"code":"40","hi":"बहसूमा","en":"Bahsuma"},
+{"code":"34","hi":"मवाना","en":"Mavana"},
+{"code":"1062","hi":"मेरठ","en":"Merath"},
+{"code":"37","hi":"लवाद","en":"Lavad"},
+{"code":"1007","hi":"शाहजहांपुर","en":"Shahajhanpur"},
+{"code":"33","hi":"सरधना","en":"Saradhna"},
+{"code":"39","hi":"सिवालखास","en":"Sivalkhas"},
+{"code":"1005","hi":"हर्रा","en":"Harra"},
+{"code":"38","hi":"हस्तिनापुर","en":"Hastinapur"}
+    ]
+  }
+}

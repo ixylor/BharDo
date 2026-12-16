@@ -1,0 +1,71 @@
+{
+  "tehsils": [
+{"code":"1057","hi":"कलीनगर","en":"Kalinagar"},
+{"code":"1059","hi":"अमरिया","en":"Amriya"},
+{"code":"790","hi":"पीलीभीत","en":"Pilibhit"},
+{"code":"791","hi":"बीसलपुर","en":"Bisalpur"},
+{"code":"792","hi":"पूरनपुर","en":"Puranpur"}
+  ],
+  "townBodies": {
+    "790": [
+{"code":"163","hi":"काली नगर","en":"Kali Nagar"},
+{"code":"165","hi":"गुलदिया भिंदरा","en":"Guldiya Bhindara"},
+{"code":"160","hi":"जहानाबाद","en":"Jahanabad"},
+{"code":"164","hi":"नयूरिया हुसईनपुर","en":"Nayuriya Husinpur"},
+{"code":"2034","hi":"पकारिया नौगाँवी","en":"Pakariya Nauganvi"},
+{"code":"159","hi":"पीलीभीत","en":"Pilibhit"},
+{"code":"158","hi":"पूरनपुर","en":"Puranpur"},
+{"code":"161","hi":"बरखेडा","en":"Barkheda"},
+{"code":"162","hi":"बिल्सन्दा","en":"Bilsanda"},
+{"code":"157","hi":"बिसालपुर","en":"Bisalpur"}
+    ],
+    "791": [
+{"code":"163","hi":"काली नगर","en":"Kali Nagar"},
+{"code":"165","hi":"गुलदिया भिंदरा","en":"Guldiya Bhindara"},
+{"code":"160","hi":"जहानाबाद","en":"Jahanabad"},
+{"code":"164","hi":"नयूरिया हुसईनपुर","en":"Nayuriya Husinpur"},
+{"code":"2034","hi":"पकारिया नौगाँवी","en":"Pakariya Nauganvi"},
+{"code":"159","hi":"पीलीभीत","en":"Pilibhit"},
+{"code":"158","hi":"पूरनपुर","en":"Puranpur"},
+{"code":"161","hi":"बरखेडा","en":"Barkheda"},
+{"code":"162","hi":"बिल्सन्दा","en":"Bilsanda"},
+{"code":"157","hi":"बिसालपुर","en":"Bisalpur"}
+    ],
+    "792": [
+{"code":"163","hi":"काली नगर","en":"Kali Nagar"},
+{"code":"165","hi":"गुलदिया भिंदरा","en":"Guldiya Bhindara"},
+{"code":"160","hi":"जहानाबाद","en":"Jahanabad"},
+{"code":"164","hi":"नयूरिया हुसईनपुर","en":"Nayuriya Husinpur"},
+{"code":"2034","hi":"पकारिया नौगाँवी","en":"Pakariya Nauganvi"},
+{"code":"159","hi":"पीलीभीत","en":"Pilibhit"},
+{"code":"158","hi":"पूरनपुर","en":"Puranpur"},
+{"code":"161","hi":"बरखेडा","en":"Barkheda"},
+{"code":"162","hi":"बिल्सन्दा","en":"Bilsanda"},
+{"code":"157","hi":"बिसालपुर","en":"Bisalpur"}
+    ],
+    "1057": [
+{"code":"163","hi":"काली नगर","en":"Kali Nagar"},
+{"code":"165","hi":"गुलदिया भिंदरा","en":"Guldiya Bhindara"},
+{"code":"160","hi":"जहानाबाद","en":"Jahanabad"},
+{"code":"164","hi":"नयूरिया हुसईनपुर","en":"Nayuriya Husinpur"},
+{"code":"2034","hi":"पकारिया नौगाँवी","en":"Pakariya Nauganvi"},
+{"code":"159","hi":"पीलीभीत","en":"Pilibhit"},
+{"code":"158","hi":"पूरनपुर","en":"Puranpur"},
+{"code":"161","hi":"बरखेडा","en":"Barkheda"},
+{"code":"162","hi":"बिल्सन्दा","en":"Bilsanda"},
+{"code":"157","hi":"बिसालपुर","en":"Bisalpur"}
+    ],
+    "1059": [
+{"code":"163","hi":"काली नगर","en":"Kali Nagar"},
+{"code":"165","hi":"गुलदिया भिंदरा","en":"Guldiya Bhindara"},
+{"code":"160","hi":"जहानाबाद","en":"Jahanabad"},
+{"code":"164","hi":"नयूरिया हुसईनपुर","en":"Nayuriya Husinpur"},
+{"code":"2034","hi":"पकारिया नौगाँवी","en":"Pakariya Nauganvi"},
+{"code":"159","hi":"पीलीभीत","en":"Pilibhit"},
+{"code":"158","hi":"पूरनपुर","en":"Puranpur"},
+{"code":"161","hi":"बरखेडा","en":"Barkheda"},
+{"code":"162","hi":"बिल्सन्दा","en":"Bilsanda"},
+{"code":"157","hi":"बिसालपुर","en":"Bisalpur"}
+    ]
+  }
+}

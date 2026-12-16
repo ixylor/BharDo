@@ -1,0 +1,58 @@
+{
+  "tehsils": [
+{"code":"1004","hi":"घोरावल","en":"Ghoraval"},
+{"code":"1005","hi":"राबर्टसगंज","en":"Rabartasganj"},
+{"code":"1006","hi":"दुद्धी","en":"Duddhi"},
+{"code":"1062","hi":"ओबरा","en":"Obra"}
+  ],
+  "townBodies": {
+    "1004": [
+{"code":"1075","hi":"अनपरा","en":"Anapra"},
+{"code":"627","hi":"ओबरा","en":"Obra"},
+{"code":"626","hi":"घोरावल","en":"Ghoraval"},
+{"code":"624","hi":"चुर्क-घूर्मा","en":"Churk-Ghurma"},
+{"code":"625","hi":"चोपन","en":"Chopan"},
+{"code":"1076","hi":"डाला","en":"Dala"},
+{"code":"628","hi":"दुद्धी","en":"Duddhi"},
+{"code":"629","hi":"पिपरी","en":"Pipri"},
+{"code":"630","hi":"रेनुकूट","en":"Renukut"},
+{"code":"623","hi":"रोबर्ट्स गंज","en":"Robarts Ganj"}
+    ],
+    "1005": [
+{"code":"1075","hi":"अनपरा","en":"Anapra"},
+{"code":"627","hi":"ओबरा","en":"Obra"},
+{"code":"626","hi":"घोरावल","en":"Ghoraval"},
+{"code":"624","hi":"चुर्क-घूर्मा","en":"Churk-Ghurma"},
+{"code":"625","hi":"चोपन","en":"Chopan"},
+{"code":"1076","hi":"डाला","en":"Dala"},
+{"code":"628","hi":"दुद्धी","en":"Duddhi"},
+{"code":"629","hi":"पिपरी","en":"Pipri"},
+{"code":"630","hi":"रेनुकूट","en":"Renukut"},
+{"code":"623","hi":"रोबर्ट्स गंज","en":"Robarts Ganj"}
+    ],
+    "1006": [
+{"code":"1075","hi":"अनपरा","en":"Anapra"},
+{"code":"627","hi":"ओबरा","en":"Obra"},
+{"code":"626","hi":"घोरावल","en":"Ghoraval"},
+{"code":"624","hi":"चुर्क-घूर्मा","en":"Churk-Ghurma"},
+{"code":"625","hi":"चोपन","en":"Chopan"},
+{"code":"1076","hi":"डाला","en":"Dala"},
+{"code":"628","hi":"दुद्धी","en":"Duddhi"},
+{"code":"629","hi":"पिपरी","en":"Pipri"},
+{"code":"630","hi":"रेनुकूट","en":"Renukut"},
+{"code":"623","hi":"रोबर्ट्स गंज","en":"Robarts Ganj"}
+    ],
+    "1062": [
+{"code":"1075","hi":"अनपरा","en":"Anapra"},
+{"code":"627","hi":"ओबरा","en":"Obra"},
+{"code":"626","hi":"घोरावल","en":"Ghoraval"},
+{"code":"624","hi":"चुर्क-घूर्मा","en":"Churk-Ghurma"},
+{"code":"625","hi":"चोपन","en":"Chopan"},
+{"code":"1076","hi":"डाला","en":"Dala"},
+{"code":"628","hi":"दुद्धी","en":"Duddhi"},
+{"code":"629","hi":"पिपरी","en":"Pipri"},
+{"code":"630","hi":"रेनुकूट","en":"Renukut"},
+{"code":"623","hi":"रोबर्ट्स गंज","en":"Robarts Ganj"}
+    ]
+  }
+}

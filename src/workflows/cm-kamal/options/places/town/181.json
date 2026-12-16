@@ -1,0 +1,21 @@
+{
+  "tehsils": [
+{"code":"1034","hi":"जमुनहा","en":"Jamunha"},
+{"code":"923","hi":"भिन्गा","en":"Bhinga"},
+{"code":"924","hi":"इकौना","en":"Ikauna"}
+  ],
+  "townBodies": {
+    "923": [
+{"code":"644","hi":"इकौना","en":"Ikauna"},
+{"code":"643","hi":"भिनगा","en":"Bhinga"}
+    ],
+    "924": [
+{"code":"644","hi":"इकौना","en":"Ikauna"},
+{"code":"643","hi":"भिनगा","en":"Bhinga"}
+    ],
+    "1034": [
+{"code":"644","hi":"इकौना","en":"Ikauna"},
+{"code":"643","hi":"भिनगा","en":"Bhinga"}
+    ]
+  }
+}

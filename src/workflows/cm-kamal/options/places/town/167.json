@@ -1,0 +1,41 @@
+{
+  "tehsils": [
+{"code":"1046","hi":"पाली","en":"Pali"},
+{"code":"1047","hi":"मडावरा","en":"Madavra"},
+{"code":"861","hi":"तालबेहट","en":"Talbehat"},
+{"code":"862","hi":"ललितपुर","en":"Lalitpur"},
+{"code":"863","hi":"महरौनी","en":"Mahrauni"}
+  ],
+  "townBodies": {
+    "861": [
+{"code":"332","hi":"तालबेहट","en":"Talbehat"},
+{"code":"334","hi":"पाली","en":"Pali"},
+{"code":"333","hi":"महरौनी","en":"Mahrauni"},
+{"code":"331","hi":"ललितपुर","en":"Lalitpur"}
+    ],
+    "862": [
+{"code":"332","hi":"तालबेहट","en":"Talbehat"},
+{"code":"334","hi":"पाली","en":"Pali"},
+{"code":"333","hi":"महरौनी","en":"Mahrauni"},
+{"code":"331","hi":"ललितपुर","en":"Lalitpur"}
+    ],
+    "863": [
+{"code":"332","hi":"तालबेहट","en":"Talbehat"},
+{"code":"334","hi":"पाली","en":"Pali"},
+{"code":"333","hi":"महरौनी","en":"Mahrauni"},
+{"code":"331","hi":"ललितपुर","en":"Lalitpur"}
+    ],
+    "1046": [
+{"code":"332","hi":"तालबेहट","en":"Talbehat"},
+{"code":"334","hi":"पाली","en":"Pali"},
+{"code":"333","hi":"महरौनी","en":"Mahrauni"},
+{"code":"331","hi":"ललितपुर","en":"Lalitpur"}
+    ],
+    "1047": [
+{"code":"332","hi":"तालबेहट","en":"Talbehat"},
+{"code":"334","hi":"पाली","en":"Pali"},
+{"code":"333","hi":"महरौनी","en":"Mahrauni"},
+{"code":"331","hi":"ललितपुर","en":"Lalitpur"}
+    ]
+  }
+}

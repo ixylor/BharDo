@@ -1,0 +1,58 @@
+{
+  "tehsils": [
+{"code":"708","hi":"सदर","en":"Sadar"},
+{"code":"709","hi":"बुढ़ाना","en":"Burhana"},
+{"code":"710","hi":"खतौली","en":"Khatauli"},
+{"code":"711","hi":"जानसठ","en":"Jansath"}
+  ],
+  "townBodies": {
+    "708": [
+{"code":"13","hi":"खटौली","en":"Khatauli"},
+{"code":"19","hi":"चरथावल","en":"Charthaval"},
+{"code":"17","hi":"जन्साथ","en":"Jansath"},
+{"code":"15","hi":"पुरकाजी","en":"Purkaji"},
+{"code":"21","hi":"बुधना","en":"Budhna"},
+{"code":"18","hi":"भोंकर्हेदी","en":"Bhonkarhedi"},
+{"code":"20","hi":"मीरापुर","en":"Mirapur"},
+{"code":"12","hi":"मुज़फ्फरनगर","en":"Muzaphpharnagar"},
+{"code":"14","hi":"शाहपुर","en":"Shahpur"},
+{"code":"16","hi":"सिसौली","en":"Sisauli"}
+    ],
+    "709": [
+{"code":"13","hi":"खटौली","en":"Khatauli"},
+{"code":"19","hi":"चरथावल","en":"Charthaval"},
+{"code":"17","hi":"जन्साथ","en":"Jansath"},
+{"code":"15","hi":"पुरकाजी","en":"Purkaji"},
+{"code":"21","hi":"बुधना","en":"Budhna"},
+{"code":"18","hi":"भोंकर्हेदी","en":"Bhonkarhedi"},
+{"code":"20","hi":"मीरापुर","en":"Mirapur"},
+{"code":"12","hi":"मुज़फ्फरनगर","en":"Muzaphpharnagar"},
+{"code":"14","hi":"शाहपुर","en":"Shahpur"},
+{"code":"16","hi":"सिसौली","en":"Sisauli"}
+    ],
+    "710": [
+{"code":"13","hi":"खटौली","en":"Khatauli"},
+{"code":"19","hi":"चरथावल","en":"Charthaval"},
+{"code":"17","hi":"जन्साथ","en":"Jansath"},
+{"code":"15","hi":"पुरकाजी","en":"Purkaji"},
+{"code":"21","hi":"बुधना","en":"Budhna"},
+{"code":"18","hi":"भोंकर्हेदी","en":"Bhonkarhedi"},
+{"code":"20","hi":"मीरापुर","en":"Mirapur"},
+{"code":"12","hi":"मुज़फ्फरनगर","en":"Muzaphpharnagar"},
+{"code":"14","hi":"शाहपुर","en":"Shahpur"},
+{"code":"16","hi":"सिसौली","en":"Sisauli"}
+    ],
+    "711": [
+{"code":"13","hi":"खटौली","en":"Khatauli"},
+{"code":"19","hi":"चरथावल","en":"Charthaval"},
+{"code":"17","hi":"जन्साथ","en":"Jansath"},
+{"code":"15","hi":"पुरकाजी","en":"Purkaji"},
+{"code":"21","hi":"बुधना","en":"Budhna"},
+{"code":"18","hi":"भोंकर्हेदी","en":"Bhonkarhedi"},
+{"code":"20","hi":"मीरापुर","en":"Mirapur"},
+{"code":"12","hi":"मुज़फ्फरनगर","en":"Muzaphpharnagar"},
+{"code":"14","hi":"शाहपुर","en":"Shahpur"},
+{"code":"16","hi":"सिसौली","en":"Sisauli"}
+    ]
+  }
+}

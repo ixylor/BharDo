@@ -1,0 +1,45 @@
+{
+  "tehsils": [
+{"code":"885","hi":"सिराथू","en":"Sirathu"},
+{"code":"886","hi":"मंझनपुर","en":"Manjhanpur"},
+{"code":"887","hi":"चायल","en":"Chayal"}
+  ],
+  "townBodies": {
+    "885": [
+{"code":"383","hi":"अझुवा","en":"Ajhuva"},
+{"code":"381","hi":"करारी","en":"Karari"},
+{"code":"2010","hi":"चारवा","en":"Charva"},
+{"code":"378","hi":"छयाल","en":"Chhayal"},
+{"code":"2026","hi":"दारा नगर","en":"Dara Nagar"},
+{"code":"2027","hi":"पूरब पश्चिम शरिया","en":"Purab Pashchim Shariya"},
+{"code":"379","hi":"भरवारी","en":"Bharvari"},
+{"code":"382","hi":"मंझनपुर","en":"Manjhanpur"},
+{"code":"380","hi":"सराई अकिल","en":"Sarai Akil"},
+{"code":"384","hi":"सिराथू","en":"Sirathu"}
+    ],
+    "886": [
+{"code":"383","hi":"अझुवा","en":"Ajhuva"},
+{"code":"381","hi":"करारी","en":"Karari"},
+{"code":"2010","hi":"चारवा","en":"Charva"},
+{"code":"378","hi":"छयाल","en":"Chhayal"},
+{"code":"2026","hi":"दारा नगर","en":"Dara Nagar"},
+{"code":"2027","hi":"पूरब पश्चिम शरिया","en":"Purab Pashchim Shariya"},
+{"code":"379","hi":"भरवारी","en":"Bharvari"},
+{"code":"382","hi":"मंझनपुर","en":"Manjhanpur"},
+{"code":"380","hi":"सराई अकिल","en":"Sarai Akil"},
+{"code":"384","hi":"सिराथू","en":"Sirathu"}
+    ],
+    "887": [
+{"code":"383","hi":"अझुवा","en":"Ajhuva"},
+{"code":"381","hi":"करारी","en":"Karari"},
+{"code":"2010","hi":"चारवा","en":"Charva"},
+{"code":"378","hi":"छयाल","en":"Chhayal"},
+{"code":"2026","hi":"दारा नगर","en":"Dara Nagar"},
+{"code":"2027","hi":"पूरब पश्चिम शरिया","en":"Purab Pashchim Shariya"},
+{"code":"379","hi":"भरवारी","en":"Bharvari"},
+{"code":"382","hi":"मंझनपुर","en":"Manjhanpur"},
+{"code":"380","hi":"सराई अकिल","en":"Sarai Akil"},
+{"code":"384","hi":"सिराथू","en":"Sirathu"}
+    ]
+  }
+}

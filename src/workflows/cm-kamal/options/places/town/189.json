@@ -1,0 +1,102 @@
+{
+  "tehsils": [
+{"code":"1036","hi":"खड्डा","en":"Khadda"},
+{"code":"1037","hi":"कप्तानगंज","en":"Kaptanganj"},
+{"code":"955","hi":"पडरौना","en":"Padrauna"},
+{"code":"956","hi":"हाटा","en":"Hata"},
+{"code":"957","hi":"कसया","en":"Kasya"},
+{"code":"958","hi":"तमकुही राज","en":"Tamkuhi Raj"}
+  ],
+  "townBodies": {
+    "955": [
+{"code":"547","hi":"कप्तानगंज","en":"Kaptanganj"},
+{"code":"548","hi":"कुशीनगर","en":"Kushinagar"},
+{"code":"549","hi":"खड्डा","en":"Khadda"},
+{"code":"2028","hi":"छितौनी","en":"Chhitauni"},
+{"code":"2031","hi":"तमकुहीराज","en":"Tamkuhiraj"},
+{"code":"2071","hi":"दुदही","en":"Dudhi"},
+{"code":"544","hi":"पडरौना","en":"Padrauna"},
+{"code":"2029","hi":"फाजिल नगर","en":"Phajil Nagar"},
+{"code":"2072","hi":"मथौली","en":"Mathauli"},
+{"code":"545","hi":"रामकोला","en":"Ramkola"},
+{"code":"2030","hi":"सुकरौली","en":"Sukrauli"},
+{"code":"550","hi":"सेवरही","en":"Sevarhi"},
+{"code":"546","hi":"हाटा","en":"Hata"}
+    ],
+    "956": [
+{"code":"547","hi":"कप्तानगंज","en":"Kaptanganj"},
+{"code":"548","hi":"कुशीनगर","en":"Kushinagar"},
+{"code":"549","hi":"खड्डा","en":"Khadda"},
+{"code":"2028","hi":"छितौनी","en":"Chhitauni"},
+{"code":"2031","hi":"तमकुहीराज","en":"Tamkuhiraj"},
+{"code":"2071","hi":"दुदही","en":"Dudhi"},
+{"code":"544","hi":"पडरौना","en":"Padrauna"},
+{"code":"2029","hi":"फाजिल नगर","en":"Phajil Nagar"},
+{"code":"2072","hi":"मथौली","en":"Mathauli"},
+{"code":"545","hi":"रामकोला","en":"Ramkola"},
+{"code":"2030","hi":"सुकरौली","en":"Sukrauli"},
+{"code":"550","hi":"सेवरही","en":"Sevarhi"},
+{"code":"546","hi":"हाटा","en":"Hata"}
+    ],
+    "957": [
+{"code":"547","hi":"कप्तानगंज","en":"Kaptanganj"},
+{"code":"548","hi":"कुशीनगर","en":"Kushinagar"},
+{"code":"549","hi":"खड्डा","en":"Khadda"},
+{"code":"2028","hi":"छितौनी","en":"Chhitauni"},
+{"code":"2031","hi":"तमकुहीराज","en":"Tamkuhiraj"},
+{"code":"2071","hi":"दुदही","en":"Dudhi"},
+{"code":"544","hi":"पडरौना","en":"Padrauna"},
+{"code":"2029","hi":"फाजिल नगर","en":"Phajil Nagar"},
+{"code":"2072","hi":"मथौली","en":"Mathauli"},
+{"code":"545","hi":"रामकोला","en":"Ramkola"},
+{"code":"2030","hi":"सुकरौली","en":"Sukrauli"},
+{"code":"550","hi":"सेवरही","en":"Sevarhi"},
+{"code":"546","hi":"हाटा","en":"Hata"}
+    ],
+    "958": [
+{"code":"547","hi":"कप्तानगंज","en":"Kaptanganj"},
+{"code":"548","hi":"कुशीनगर","en":"Kushinagar"},
+{"code":"549","hi":"खड्डा","en":"Khadda"},
+{"code":"2028","hi":"छितौनी","en":"Chhitauni"},
+{"code":"2031","hi":"तमकुहीराज","en":"Tamkuhiraj"},
+{"code":"2071","hi":"दुदही","en":"Dudhi"},
+{"code":"544","hi":"पडरौना","en":"Padrauna"},
+{"code":"2029","hi":"फाजिल नगर","en":"Phajil Nagar"},
+{"code":"2072","hi":"मथौली","en":"Mathauli"},
+{"code":"545","hi":"रामकोला","en":"Ramkola"},
+{"code":"2030","hi":"सुकरौली","en":"Sukrauli"},
+{"code":"550","hi":"सेवरही","en":"Sevarhi"},
+{"code":"546","hi":"हाटा","en":"Hata"}
+    ],
+    "1036": [
+{"code":"547","hi":"कप्तानगंज","en":"Kaptanganj"},
+{"code":"548","hi":"कुशीनगर","en":"Kushinagar"},
+{"code":"549","hi":"खड्डा","en":"Khadda"},
+{"code":"2028","hi":"छितौनी","en":"Chhitauni"},
+{"code":"2031","hi":"तमकुहीराज","en":"Tamkuhiraj"},
+{"code":"2071","hi":"दुदही","en":"Dudhi"},
+{"code":"544","hi":"पडरौना","en":"Padrauna"},
+{"code":"2029","hi":"फाजिल नगर","en":"Phajil Nagar"},
+{"code":"2072","hi":"मथौली","en":"Mathauli"},
+{"code":"545","hi":"रामकोला","en":"Ramkola"},
+{"code":"2030","hi":"सुकरौली","en":"Sukrauli"},
+{"code":"550","hi":"सेवरही","en":"Sevarhi"},
+{"code":"546","hi":"हाटा","en":"Hata"}
+    ],
+    "1037": [
+{"code":"547","hi":"कप्तानगंज","en":"Kaptanganj"},
+{"code":"548","hi":"कुशीनगर","en":"Kushinagar"},
+{"code":"549","hi":"खड्डा","en":"Khadda"},
+{"code":"2028","hi":"छितौनी","en":"Chhitauni"},
+{"code":"2031","hi":"तमकुहीराज","en":"Tamkuhiraj"},
+{"code":"2071","hi":"दुदही","en":"Dudhi"},
+{"code":"544","hi":"पडरौना","en":"Padrauna"},
+{"code":"2029","hi":"फाजिल नगर","en":"Phajil Nagar"},
+{"code":"2072","hi":"मथौली","en":"Mathauli"},
+{"code":"545","hi":"रामकोला","en":"Ramkola"},
+{"code":"2030","hi":"सुकरौली","en":"Sukrauli"},
+{"code":"550","hi":"सेवरही","en":"Sevarhi"},
+{"code":"546","hi":"हाटा","en":"Hata"}
+    ]
+  }
+}

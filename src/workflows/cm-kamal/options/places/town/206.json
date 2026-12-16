@@ -1,0 +1,45 @@
+{
+  "tehsils": [
+{"code":"1039","hi":"ऊन","en":"Un"},
+{"code":"706","hi":"कैराना","en":"Kairana"},
+{"code":"707","hi":"शामली","en":"Shamli"}
+  ],
+  "townBodies": {
+    "706": [
+{"code":"27","hi":"उन","en":"Un"},
+{"code":"25","hi":"एलाम","en":"Elam"},
+{"code":"22","hi":"कांधला","en":"Kandhala"},
+{"code":"23","hi":"कैराना","en":"Kairana"},
+{"code":"28","hi":"गढ़ी पुखता","en":"Garhi Pukhta"},
+{"code":"26","hi":"जलालाबाद","en":"Jalalabad"},
+{"code":"30","hi":"झिंझाना","en":"Jhinjhana"},
+{"code":"31","hi":"थाना भवन","en":"Thana Bhavan"},
+{"code":"29","hi":"बनात","en":"Banat"},
+{"code":"24","hi":"शामली","en":"Shamli"}
+    ],
+    "707": [
+{"code":"27","hi":"उन","en":"Un"},
+{"code":"25","hi":"एलाम","en":"Elam"},
+{"code":"22","hi":"कांधला","en":"Kandhala"},
+{"code":"23","hi":"कैराना","en":"Kairana"},
+{"code":"28","hi":"गढ़ी पुखता","en":"Garhi Pukhta"},
+{"code":"26","hi":"जलालाबाद","en":"Jalalabad"},
+{"code":"30","hi":"झिंझाना","en":"Jhinjhana"},
+{"code":"31","hi":"थाना भवन","en":"Thana Bhavan"},
+{"code":"29","hi":"बनात","en":"Banat"},
+{"code":"24","hi":"शामली","en":"Shamli"}
+    ],
+    "1039": [
+{"code":"27","hi":"उन","en":"Un"},
+{"code":"25","hi":"एलाम","en":"Elam"},
+{"code":"22","hi":"कांधला","en":"Kandhala"},
+{"code":"23","hi":"कैराना","en":"Kairana"},
+{"code":"28","hi":"गढ़ी पुखता","en":"Garhi Pukhta"},
+{"code":"26","hi":"जलालाबाद","en":"Jalalabad"},
+{"code":"30","hi":"झिंझाना","en":"Jhinjhana"},
+{"code":"31","hi":"थाना भवन","en":"Thana Bhavan"},
+{"code":"29","hi":"बनात","en":"Banat"},
+{"code":"24","hi":"शामली","en":"Shamli"}
+    ]
+  }
+}

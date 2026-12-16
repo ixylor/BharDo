@@ -1,0 +1,34 @@
+{
+  "tehsils": [
+{"code":"1031","hi":"मानिकपुर","en":"Manikpur"},
+{"code":"1032","hi":"राजापुर","en":"Rajapur"},
+{"code":"875","hi":"कर्वी","en":"Karvi"},
+{"code":"876","hi":"मऊ","en":"Mu"}
+  ],
+  "townBodies": {
+    "875": [
+{"code":"1033","hi":"चित्रकूटधाम कर्वी","en":"Chitrakutdham Karvi"},
+{"code":"2007","hi":"माउ","en":"Mau"},
+{"code":"1034","hi":"मानिकपुर","en":"Manikpur"},
+{"code":"1035","hi":"राजापुर","en":"Rajapur"}
+    ],
+    "876": [
+{"code":"1033","hi":"चित्रकूटधाम कर्वी","en":"Chitrakutdham Karvi"},
+{"code":"2007","hi":"माउ","en":"Mau"},
+{"code":"1034","hi":"मानिकपुर","en":"Manikpur"},
+{"code":"1035","hi":"राजापुर","en":"Rajapur"}
+    ],
+    "1031": [
+{"code":"1033","hi":"चित्रकूटधाम कर्वी","en":"Chitrakutdham Karvi"},
+{"code":"2007","hi":"माउ","en":"Mau"},
+{"code":"1034","hi":"मानिकपुर","en":"Manikpur"},
+{"code":"1035","hi":"राजापुर","en":"Rajapur"}
+    ],
+    "1032": [
+{"code":"1033","hi":"चित्रकूटधाम कर्वी","en":"Chitrakutdham Karvi"},
+{"code":"2007","hi":"माउ","en":"Mau"},
+{"code":"1034","hi":"मानिकपुर","en":"Manikpur"},
+{"code":"1035","hi":"राजापुर","en":"Rajapur"}
+    ]
+  }
+}

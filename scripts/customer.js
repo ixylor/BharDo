@@ -13,7 +13,7 @@ import { optionPrompt } from "./customer-options.js";
 
 const directory = resolve("data", "customer");
 const workflows = await listWorkflows();
-const { bilingual, normalText, transliterate } = globalThis.BharDo.optionTools;
+const { bilingual, cleanLabel, transliterate } = globalThis.BharDo.optionTools;
 let showHindi = false;
 const display = (text) => showHindi ? text : transliterate(text);
 const write = (text = "") => stdout.write(display(text) + "\n");
@@ -37,7 +37,7 @@ async function customerIds() {
 // Removes stray line breaks and tabs that an earlier version saved inside picked options.
 function tidy(value) {
   if (!value || typeof value !== "object" || Array.isArray(value)) return value;
-  if (bilingual(value)) return { ...value, hi: normalText(value.hi), en: normalText(value.en) };
+  if (bilingual(value)) return { ...value, hi: cleanLabel(value.hi), en: cleanLabel(value.en) };
   return Object.fromEntries(Object.entries(value).map(([key, child]) => [key, tidy(child)]));
 }
 

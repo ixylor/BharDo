@@ -1,0 +1,39 @@
+{
+  "tehsils": [
+{"code":"721","hi":"सम्भल","en":"Sambhal"},
+{"code":"722","hi":"चन्दौसी","en":"Chandausi"},
+{"code":"778","hi":"गुन्नौर","en":"Gunnaur"}
+  ],
+  "townBodies": {
+    "721": [
+{"code":"136","hi":"गवां","en":"Gavan"},
+{"code":"133","hi":"गुन्नौर","en":"Gunnaur"},
+{"code":"131","hi":"चन्दौसी","en":"Chandausi"},
+{"code":"132","hi":"नरौली","en":"Narauli"},
+{"code":"135","hi":"बबराला","en":"Babrala"},
+{"code":"129","hi":"बहजोई","en":"Bahjoi"},
+{"code":"130","hi":"संभल","en":"Sanbhal"},
+{"code":"134","hi":"सिरसी","en":"Sirsi"}
+    ],
+    "722": [
+{"code":"136","hi":"गवां","en":"Gavan"},
+{"code":"133","hi":"गुन्नौर","en":"Gunnaur"},
+{"code":"131","hi":"चन्दौसी","en":"Chandausi"},
+{"code":"132","hi":"नरौली","en":"Narauli"},
+{"code":"135","hi":"बबराला","en":"Babrala"},
+{"code":"129","hi":"बहजोई","en":"Bahjoi"},
+{"code":"130","hi":"संभल","en":"Sanbhal"},
+{"code":"134","hi":"सिरसी","en":"Sirsi"}
+    ],
+    "778": [
+{"code":"136","hi":"गवां","en":"Gavan"},
+{"code":"133","hi":"गुन्नौर","en":"Gunnaur"},
+{"code":"131","hi":"चन्दौसी","en":"Chandausi"},
+{"code":"132","hi":"नरौली","en":"Narauli"},
+{"code":"135","hi":"बबराला","en":"Babrala"},
+{"code":"129","hi":"बहजोई","en":"Bahjoi"},
+{"code":"130","hi":"संभल","en":"Sanbhal"},
+{"code":"134","hi":"सिरसी","en":"Sirsi"}
+    ]
+  }
+}

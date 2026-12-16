@@ -1,0 +1,36 @@
+{
+  "tehsils": [
+{"code":"1026","hi":"अजीतमल","en":"Ajitmal"},
+{"code":"841","hi":"बिधूना","en":"Bidhuna"},
+{"code":"842","hi":"औरैया","en":"Auraiya"}
+  ],
+  "townBodies": {
+    "841": [
+{"code":"305","hi":"अचलदा","en":"Achalda"},
+{"code":"303","hi":"अतसु","en":"Atsu"},
+{"code":"300","hi":"औरैया","en":"Auraiya"},
+{"code":"301","hi":"दिबिया पुर","en":"Dibiya Pur"},
+{"code":"302","hi":"फफूंद","en":"Phaphund"},
+{"code":"304","hi":"बाबरपुरअजीतमल","en":"Babarpurajitmal"},
+{"code":"306","hi":"बिधुना","en":"Bidhuna"}
+    ],
+    "842": [
+{"code":"305","hi":"अचलदा","en":"Achalda"},
+{"code":"303","hi":"अतसु","en":"Atsu"},
+{"code":"300","hi":"औरैया","en":"Auraiya"},
+{"code":"301","hi":"दिबिया पुर","en":"Dibiya Pur"},
+{"code":"302","hi":"फफूंद","en":"Phaphund"},
+{"code":"304","hi":"बाबरपुरअजीतमल","en":"Babarpurajitmal"},
+{"code":"306","hi":"बिधुना","en":"Bidhuna"}
+    ],
+    "1026": [
+{"code":"305","hi":"अचलदा","en":"Achalda"},
+{"code":"303","hi":"अतसु","en":"Atsu"},
+{"code":"300","hi":"औरैया","en":"Auraiya"},
+{"code":"301","hi":"दिबिया पुर","en":"Dibiya Pur"},
+{"code":"302","hi":"फफूंद","en":"Phaphund"},
+{"code":"304","hi":"बाबरपुरअजीतमल","en":"Babarpurajitmal"},
+{"code":"306","hi":"बिधुना","en":"Bidhuna"}
+    ]
+  }
+}

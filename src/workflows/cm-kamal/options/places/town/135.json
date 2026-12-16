@@ -1,0 +1,58 @@
+{
+  "tehsils": [
+{"code":"717","hi":"ठाकुरद्वारा","en":"Thakuradvara"},
+{"code":"718","hi":"कांठ","en":"Kanth"},
+{"code":"719","hi":"मुरादाबाद","en":"Muradabad"},
+{"code":"720","hi":"बिलारी","en":"Bilari"}
+  ],
+  "townBodies": {
+    "717": [
+{"code":"1042","hi":"अगवानपुर","en":"Agvanpur"},
+{"code":"117","hi":"उमरी कलन","en":"Umri Kalan"},
+{"code":"120","hi":"कंथ","en":"Kanth"},
+{"code":"118","hi":"कुन्दरकी","en":"Kundarki"},
+{"code":"116","hi":"ठाकुरद्वारा","en":"Thakuradvara"},
+{"code":"1043","hi":"पाकबाड़ा","en":"Pakbara"},
+{"code":"115","hi":"बिलारी","en":"Bilari"},
+{"code":"119","hi":"भोजपुर धर्मपुर","en":"Bhojpur Dharmpur"},
+{"code":"2011","hi":"महमूदपुर माफ़ी","en":"Mahmudpur Mafi"},
+{"code":"114","hi":"मोरादाबाद","en":"Moradabad"}
+    ],
+    "718": [
+{"code":"1042","hi":"अगवानपुर","en":"Agvanpur"},
+{"code":"117","hi":"उमरी कलन","en":"Umri Kalan"},
+{"code":"120","hi":"कंथ","en":"Kanth"},
+{"code":"118","hi":"कुन्दरकी","en":"Kundarki"},
+{"code":"116","hi":"ठाकुरद्वारा","en":"Thakuradvara"},
+{"code":"1043","hi":"पाकबाड़ा","en":"Pakbara"},
+{"code":"115","hi":"बिलारी","en":"Bilari"},
+{"code":"119","hi":"भोजपुर धर्मपुर","en":"Bhojpur Dharmpur"},
+{"code":"2011","hi":"महमूदपुर माफ़ी","en":"Mahmudpur Mafi"},
+{"code":"114","hi":"मोरादाबाद","en":"Moradabad"}
+    ],
+    "719": [
+{"code":"1042","hi":"अगवानपुर","en":"Agvanpur"},
+{"code":"117","hi":"उमरी कलन","en":"Umri Kalan"},
+{"code":"120","hi":"कंथ","en":"Kanth"},
+{"code":"118","hi":"कुन्दरकी","en":"Kundarki"},
+{"code":"116","hi":"ठाकुरद्वारा","en":"Thakuradvara"},
+{"code":"1043","hi":"पाकबाड़ा","en":"Pakbara"},
+{"code":"115","hi":"बिलारी","en":"Bilari"},
+{"code":"119","hi":"भोजपुर धर्मपुर","en":"Bhojpur Dharmpur"},
+{"code":"2011","hi":"महमूदपुर माफ़ी","en":"Mahmudpur Mafi"},
+{"code":"114","hi":"मोरादाबाद","en":"Moradabad"}
+    ],
+    "720": [
+{"code":"1042","hi":"अगवानपुर","en":"Agvanpur"},
+{"code":"117","hi":"उमरी कलन","en":"Umri Kalan"},
+{"code":"120","hi":"कंथ","en":"Kanth"},
+{"code":"118","hi":"कुन्दरकी","en":"Kundarki"},
+{"code":"116","hi":"ठाकुरद्वारा","en":"Thakuradvara"},
+{"code":"1043","hi":"पाकबाड़ा","en":"Pakbara"},
+{"code":"115","hi":"बिलारी","en":"Bilari"},
+{"code":"119","hi":"भोजपुर धर्मपुर","en":"Bhojpur Dharmpur"},
+{"code":"2011","hi":"महमूदपुर माफ़ी","en":"Mahmudpur Mafi"},
+{"code":"114","hi":"मोरादाबाद","en":"Moradabad"}
+    ]
+  }
+}

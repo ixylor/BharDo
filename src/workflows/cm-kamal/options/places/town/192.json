@@ -1,0 +1,62 @@
+{
+  "tehsils": [
+{"code":"971","hi":"घोसी","en":"Ghosi"},
+{"code":"972","hi":"मधुबन","en":"Madhuban"},
+{"code":"973","hi":"मऊनाथ भंजन","en":"Munath Bhanjan"},
+{"code":"974","hi":"मुहम्मदाबाद गोहना","en":"Muhammadabad Gohna"}
+  ],
+  "townBodies": {
+    "971": [
+{"code":"574","hi":"अदरी","en":"Adri"},
+{"code":"575","hi":"अमिला","en":"Amila"},
+{"code":"1092","hi":"कुर्थीजाफरपुर","en":"Kurthijapharpur"},
+{"code":"576","hi":"कोपागंज","en":"Kopaganj"},
+{"code":"578","hi":"घोसी","en":"Ghosi"},
+{"code":"1050","hi":"चिर्याकोट","en":"Chiryakot"},
+{"code":"579","hi":"दोहरीघाट","en":"Dohrighat"},
+{"code":"1064","hi":"मधुबन","en":"Madhuban"},
+{"code":"573","hi":"माऊ","en":"Mau"},
+{"code":"577","hi":"मोहम्मदाबाद गोहना","en":"Mohammadabad Gohna"},
+{"code":"1051","hi":"1051","en":"1051"}
+    ],
+    "972": [
+{"code":"574","hi":"अदरी","en":"Adri"},
+{"code":"575","hi":"अमिला","en":"Amila"},
+{"code":"1092","hi":"कुर्थीजाफरपुर","en":"Kurthijapharpur"},
+{"code":"576","hi":"कोपागंज","en":"Kopaganj"},
+{"code":"578","hi":"घोसी","en":"Ghosi"},
+{"code":"1050","hi":"चिर्याकोट","en":"Chiryakot"},
+{"code":"579","hi":"दोहरीघाट","en":"Dohrighat"},
+{"code":"1064","hi":"मधुबन","en":"Madhuban"},
+{"code":"573","hi":"माऊ","en":"Mau"},
+{"code":"577","hi":"मोहम्मदाबाद गोहना","en":"Mohammadabad Gohna"},
+{"code":"1051","hi":"1051","en":"1051"}
+    ],
+    "973": [
+{"code":"574","hi":"अदरी","en":"Adri"},
+{"code":"575","hi":"अमिला","en":"Amila"},
+{"code":"1092","hi":"कुर्थीजाफरपुर","en":"Kurthijapharpur"},
+{"code":"576","hi":"कोपागंज","en":"Kopaganj"},
+{"code":"578","hi":"घोसी","en":"Ghosi"},
+{"code":"1050","hi":"चिर्याकोट","en":"Chiryakot"},
+{"code":"579","hi":"दोहरीघाट","en":"Dohrighat"},
+{"code":"1064","hi":"मधुबन","en":"Madhuban"},
+{"code":"573","hi":"माऊ","en":"Mau"},
+{"code":"577","hi":"मोहम्मदाबाद गोहना","en":"Mohammadabad Gohna"},
+{"code":"1051","hi":"1051","en":"1051"}
+    ],
+    "974": [
+{"code":"574","hi":"अदरी","en":"Adri"},
+{"code":"575","hi":"अमिला","en":"Amila"},
+{"code":"1092","hi":"कुर्थीजाफरपुर","en":"Kurthijapharpur"},
+{"code":"576","hi":"कोपागंज","en":"Kopaganj"},
+{"code":"578","hi":"घोसी","en":"Ghosi"},
+{"code":"1050","hi":"चिर्याकोट","en":"Chiryakot"},
+{"code":"579","hi":"दोहरीघाट","en":"Dohrighat"},
+{"code":"1064","hi":"मधुबन","en":"Madhuban"},
+{"code":"573","hi":"माऊ","en":"Mau"},
+{"code":"577","hi":"मोहम्मदाबाद गोहना","en":"Mohammadabad Gohna"},
+{"code":"1051","hi":"1051","en":"1051"}
+    ]
+  }
+}

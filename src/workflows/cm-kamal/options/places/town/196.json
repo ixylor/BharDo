@@ -1,0 +1,41 @@
+{
+  "tehsils": [
+{"code":"1042","hi":"मुगलसराय","en":"Muglasray"},
+{"code":"1053","hi":"नौगढ़","en":"Naugarh"},
+{"code":"992","hi":"सकलडीहा","en":"Sakaldiha"},
+{"code":"993","hi":"चन्दौली","en":"Chandauli"},
+{"code":"994","hi":"चाकिया","en":"Chakiya"}
+  ],
+  "townBodies": {
+    "992": [
+{"code":"600","hi":"चंदौली","en":"Chandauli"},
+{"code":"598","hi":"चकिया","en":"Chakiya"},
+{"code":"597","hi":"मुगलसराई","en":"Muglasrai"},
+{"code":"599","hi":"सय्याद्रजा","en":"Sayyadraja"}
+    ],
+    "993": [
+{"code":"600","hi":"चंदौली","en":"Chandauli"},
+{"code":"598","hi":"चकिया","en":"Chakiya"},
+{"code":"597","hi":"मुगलसराई","en":"Muglasrai"},
+{"code":"599","hi":"सय्याद्रजा","en":"Sayyadraja"}
+    ],
+    "994": [
+{"code":"600","hi":"चंदौली","en":"Chandauli"},
+{"code":"598","hi":"चकिया","en":"Chakiya"},
+{"code":"597","hi":"मुगलसराई","en":"Muglasrai"},
+{"code":"599","hi":"सय्याद्रजा","en":"Sayyadraja"}
+    ],
+    "1042": [
+{"code":"600","hi":"चंदौली","en":"Chandauli"},
+{"code":"598","hi":"चकिया","en":"Chakiya"},
+{"code":"597","hi":"मुगलसराई","en":"Muglasrai"},
+{"code":"599","hi":"सय्याद्रजा","en":"Sayyadraja"}
+    ],
+    "1053": [
+{"code":"600","hi":"चंदौली","en":"Chandauli"},
+{"code":"598","hi":"चकिया","en":"Chakiya"},
+{"code":"597","hi":"मुगलसराई","en":"Muglasrai"},
+{"code":"599","hi":"सय्याद्रजा","en":"Sayyadraja"}
+    ]
+  }
+}

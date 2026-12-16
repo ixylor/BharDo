@@ -1,7 +1,10 @@
 (() => {
   const BharDo = globalThis.BharDo ??= {};
   const hindi = /\p{Script=Devanagari}/u;
-  const normalText = (value) => value.normalize("NFC").replace(/\s+/gu, " ").trim();
+  const cleanLabel = (value) => value.replace(/\p{White_Space}+/gu, " ").replace(/^ | $/g, "");
+  // A few live names show brackets as literal "&#40;" text because the site encodes them twice.
+  const decodeDigits = (value) => value.replace(/&#(\d{2,5});/g, (_, code) => String.fromCodePoint(Number(code)));
+  const normalText = (value) => cleanLabel(decodeDigits(value).normalize("NFC")).trim();
   const romanKey = (value) => value.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
   const entities = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: "\u00a0", ndash: "–", mdash: "—" };
   function decodeEntities(text) {
@@ -19,54 +22,60 @@
   const consonants = {
     क: "k", ख: "kh", ग: "g", घ: "gh", ङ: "ng", च: "ch", छ: "chh", ज: "j", झ: "jh", ञ: "ny",
     ट: "t", ठ: "th", ड: "d", ढ: "dh", ण: "n", त: "t", थ: "th", द: "d", ध: "dh", न: "n",
-    प: "p", फ: "ph", ब: "b", भ: "bh", म: "m", य: "y", र: "r", ल: "l", व: "v",
+    प: "p", फ: "ph", ब: "b", भ: "bh", म: "m", य: "y", र: "r", ऱ: "r", ल: "l", व: "v",
     श: "sh", ष: "sh", स: "s", ह: "h", ळ: "l", "ड़": "r", "ढ़": "rh", "फ़": "f",
     "ज़": "z", "क़": "q", "ख़": "kh", "ग़": "gh", "ज्ञ": "gy", "क्ष": "ksh", "श्र": "shr"
   };
   const vowels = {
     अ: "a", आ: "a", इ: "i", ई: "i", उ: "u", ऊ: "u", ऋ: "ri", ए: "e", ऐ: "ai", ओ: "o", औ: "au",
     "ा": "a", "ि": "i", "ी": "i", "ु": "u", "ू": "u", "ृ": "ri", "े": "e", "ै": "ai",
-    "ो": "o", "ौ": "au", "ॉ": "o", "ॅ": "e", ऑ: "o", "ं": "n", "ँ": "n", "ः": "h"
+    "ो": "o", "ौ": "au", "ॉ": "o", "ॅ": "e", ऑ: "o"
   };
-  const placeSpellings = new Map([
-    ["सुरहन", "Surhan"], ["ज्ञानपुर", "Gyanpur"], ["औराई्", "Aurai"], ["औराई", "Aurai"],
-    ["लहरतारा", "Lahartara"], ["रामपुर", "Rampur"], ["देवगाँव", "Devgaon"],
-    ["नगर", "Nagar"], ["पुर", "Pur"], ["गाँव", "Gaon"], ["गांव", "Gaon"]
-  ]);
+  const marks = { "ं": "n", "ँ": "n", "ः": "h" };
+  const placeSuffixes = ["पुरवा", "नगर", "पुर", "गंज", "गढ़", "गाँव", "गांव", "घटी", "पट्टी"];
 
   function latinWord(word) {
-    if (placeSpellings.has(word)) return placeSpellings.get(word);
-    const ending = ["पुरवा", "नगर", "पुर", "गंज", "गढ़", "गाँव", "गांव"]
-      .find((suffix) => word.length > suffix.length && word.endsWith(suffix));
+    if (word === "गाँव" || word === "गांव") return "Gaon";
+    if (word === "फतेह") return "Fateh";
+    // Apply schwa deletion within each part of a compound place name.
+    const ending = placeSuffixes.find((suffix) => word.length > suffix.length && word.endsWith(suffix));
     if (ending) return latinWord(word.slice(0, -ending.length)) + latinWord(ending).toLowerCase();
     const tokens = word.match(/ज्ञ|क्ष|श्र|.़|./gu) ?? [];
-    let latin = "";
-    let inherent = false;
+    const sounds = [];
+    const schwa = { text: "a", type: "vowel" };
     for (const token of tokens) {
       if (Object.hasOwn(consonants, token)) {
-        if (inherent) latin += "a";
-        latin += consonants[token];
-        inherent = true;
+        sounds.push({ text: consonants[token], type: "consonant" }, schwa);
       } else if (token === "्") {
-        inherent = false;
+        if (sounds.at(-1) === schwa) sounds.pop();
       } else if (Object.hasOwn(vowels, token)) {
-        if (inherent && /^[ंँः]$/u.test(token)) latin += "a";
-        latin += vowels[token];
-        inherent = false;
-      } else if (/^[०-९]$/u.test(token)) {
-        latin += String(token.charCodeAt(0) - 0x0966);
-        inherent = false;
+        if (sounds.at(-1) === schwa) sounds.pop();
+        sounds.push({ text: vowels[token], type: "vowel" });
+      } else if (Object.hasOwn(marks, token)) {
+        sounds.push({ text: marks[token], type: "mark" });
       }
     }
+    if (sounds.at(-1) === schwa) sounds.pop();
+    // Delete an inherent vowel in VC_CV, starting at the end. A deletion
+    // changes which vowels are available to license the next one.
+    for (let i = sounds.length - 3; i >= 2; i--) {
+      if (sounds[i] === schwa && sounds[i - 2].type === "vowel" &&
+          sounds[i - 1].type === "consonant" && sounds[i + 1].type === "consonant" &&
+          sounds[i + 2].type === "vowel") sounds.splice(i, 1);
+    }
+    const latin = sounds.map(({ text }) => text).join("");
     return latin.charAt(0).toUpperCase() + latin.slice(1);
   }
 
   function transliterate(text) {
-    return text.normalize("NFC").replace(/[\u0900-\u097f]+/gu, latinWord);
+    return text.replace(/[\u200b-\u200d\u2060\ufeff]/gu, "").normalize("NFC")
+      .replace(/[\u0900-\u0963]+/gu, latinWord)
+      .replace(/[०-९]/gu, (digit) => String(digit.charCodeAt(0) - 0x0966))
+      .replace(/[।॥॰]/gu, ".");
   }
 
   function placeOption(hi, code) {
-    return { code, hi, en: transliterate(hi) || "Option " + code };
+    return { code, hi: cleanLabel(hi), en: cleanLabel(transliterate(hi)) || "Option " + code };
   }
 
   function matchStored(options, stored, code, useLabels = false) {
@@ -131,7 +140,7 @@
   const appliesTo = (step, get) => conditions(step).every(({ path, equals }) => get(path) === equals);
   const codePath = (workflow, key) => "forms." + workflow.id + ".codes." + key;
   BharDo.optionTools = {
-    normalText, bilingual, transliterate, placeOption, matchStored, searchOptions, obviousOption, decodeEntities,
+    cleanLabel, normalText, bilingual, transliterate, placeOption, matchStored, searchOptions, obviousOption, decodeEntities,
     conditions, appliesTo, codePath
   };
 })();

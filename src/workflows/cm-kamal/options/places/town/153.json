@@ -1,0 +1,111 @@
+{
+  "tehsils": [
+{"code":"1030","hi":"मितौली","en":"Mitauli"},
+{"code":"797","hi":"निंघासन","en":"Ninghasan"},
+{"code":"798","hi":"पलिया","en":"Paliya"},
+{"code":"799","hi":"गोला","en":"Gola"},
+{"code":"800","hi":"मोहम्मदी","en":"Mohammadi"},
+{"code":"801","hi":"लखीमपुर खीरी","en":"Lakhimpur Khiri"},
+{"code":"802","hi":"धौरहरा","en":"Dhaurahra"}
+  ],
+  "townBodies": {
+    "797": [
+{"code":"465","hi":"ऑयल ढकवा","en":"Oyal Dhakva"},
+{"code":"463","hi":"खीरी","en":"Khiri"},
+{"code":"459","hi":"गोलागोकरण नाथ","en":"Golagokran Nath"},
+{"code":"466","hi":"धौरहरा","en":"Dhaurahra"},
+{"code":"2032","hi":"निघासन","en":"Nighasan"},
+{"code":"460","hi":"पलिया कला","en":"Paliya Kala"},
+{"code":"468","hi":"बरबर","en":"Barbar"},
+{"code":"2076","hi":"भीरा","en":"Bhira"},
+{"code":"467","hi":"मैलानी","en":"Mailani"},
+{"code":"461","hi":"मोहम्मदी","en":"Mohammadi"},
+{"code":"462","hi":"लखीमपुर","en":"Lakhimpur"},
+{"code":"464","hi":"सिंगाही भिन्दौरा","en":"Singahi Bhindaura"}
+    ],
+    "798": [
+{"code":"465","hi":"ऑयल ढकवा","en":"Oyal Dhakva"},
+{"code":"463","hi":"खीरी","en":"Khiri"},
+{"code":"459","hi":"गोलागोकरण नाथ","en":"Golagokran Nath"},
+{"code":"466","hi":"धौरहरा","en":"Dhaurahra"},
+{"code":"2032","hi":"निघासन","en":"Nighasan"},
+{"code":"460","hi":"पलिया कला","en":"Paliya Kala"},
+{"code":"468","hi":"बरबर","en":"Barbar"},
+{"code":"2076","hi":"भीरा","en":"Bhira"},
+{"code":"467","hi":"मैलानी","en":"Mailani"},
+{"code":"461","hi":"मोहम्मदी","en":"Mohammadi"},
+{"code":"462","hi":"लखीमपुर","en":"Lakhimpur"},
+{"code":"464","hi":"सिंगाही भिन्दौरा","en":"Singahi Bhindaura"}
+    ],
+    "799": [
+{"code":"465","hi":"ऑयल ढकवा","en":"Oyal Dhakva"},
+{"code":"463","hi":"खीरी","en":"Khiri"},
+{"code":"459","hi":"गोलागोकरण नाथ","en":"Golagokran Nath"},
+{"code":"466","hi":"धौरहरा","en":"Dhaurahra"},
+{"code":"2032","hi":"निघासन","en":"Nighasan"},
+{"code":"460","hi":"पलिया कला","en":"Paliya Kala"},
+{"code":"468","hi":"बरबर","en":"Barbar"},
+{"code":"2076","hi":"भीरा","en":"Bhira"},
+{"code":"467","hi":"मैलानी","en":"Mailani"},
+{"code":"461","hi":"मोहम्मदी","en":"Mohammadi"},
+{"code":"462","hi":"लखीमपुर","en":"Lakhimpur"},
+{"code":"464","hi":"सिंगाही भिन्दौरा","en":"Singahi Bhindaura"}
+    ],
+    "800": [
+{"code":"465","hi":"ऑयल ढकवा","en":"Oyal Dhakva"},
+{"code":"463","hi":"खीरी","en":"Khiri"},
+{"code":"459","hi":"गोलागोकरण नाथ","en":"Golagokran Nath"},
+{"code":"466","hi":"धौरहरा","en":"Dhaurahra"},
+{"code":"2032","hi":"निघासन","en":"Nighasan"},
+{"code":"460","hi":"पलिया कला","en":"Paliya Kala"},
+{"code":"468","hi":"बरबर","en":"Barbar"},
+{"code":"2076","hi":"भीरा","en":"Bhira"},
+{"code":"467","hi":"मैलानी","en":"Mailani"},
+{"code":"461","hi":"मोहम्मदी","en":"Mohammadi"},
+{"code":"462","hi":"लखीमपुर","en":"Lakhimpur"},
+{"code":"464","hi":"सिंगाही भिन्दौरा","en":"Singahi Bhindaura"}
+    ],
+    "801": [
+{"code":"465","hi":"ऑयल ढकवा","en":"Oyal Dhakva"},
+{"code":"463","hi":"खीरी","en":"Khiri"},
+{"code":"459","hi":"गोलागोकरण नाथ","en":"Golagokran Nath"},
+{"code":"466","hi":"धौरहरा","en":"Dhaurahra"},
+{"code":"2032","hi":"निघासन","en":"Nighasan"},
+{"code":"460","hi":"पलिया कला","en":"Paliya Kala"},
+{"code":"468","hi":"बरबर","en":"Barbar"},
+{"code":"2076","hi":"भीरा","en":"Bhira"},
+{"code":"467","hi":"मैलानी","en":"Mailani"},
+{"code":"461","hi":"मोहम्मदी","en":"Mohammadi"},
+{"code":"462","hi":"लखीमपुर","en":"Lakhimpur"},
+{"code":"464","hi":"सिंगाही भिन्दौरा","en":"Singahi Bhindaura"}
+    ],
+    "802": [
+{"code":"465","hi":"ऑयल ढकवा","en":"Oyal Dhakva"},
+{"code":"463","hi":"खीरी","en":"Khiri"},
+{"code":"459","hi":"गोलागोकरण नाथ","en":"Golagokran Nath"},
+{"code":"466","hi":"धौरहरा","en":"Dhaurahra"},
+{"code":"2032","hi":"निघासन","en":"Nighasan"},
+{"code":"460","hi":"पलिया कला","en":"Paliya Kala"},
+{"code":"468","hi":"बरबर","en":"Barbar"},
+{"code":"2076","hi":"भीरा","en":"Bhira"},
+{"code":"467","hi":"मैलानी","en":"Mailani"},
+{"code":"461","hi":"मोहम्मदी","en":"Mohammadi"},
+{"code":"462","hi":"लखीमपुर","en":"Lakhimpur"},
+{"code":"464","hi":"सिंगाही भिन्दौरा","en":"Singahi Bhindaura"}
+    ],
+    "1030": [
+{"code":"465","hi":"ऑयल ढकवा","en":"Oyal Dhakva"},
+{"code":"463","hi":"खीरी","en":"Khiri"},
+{"code":"459","hi":"गोलागोकरण नाथ","en":"Golagokran Nath"},
+{"code":"466","hi":"धौरहरा","en":"Dhaurahra"},
+{"code":"2032","hi":"निघासन","en":"Nighasan"},
+{"code":"460","hi":"पलिया कला","en":"Paliya Kala"},
+{"code":"468","hi":"बरबर","en":"Barbar"},
+{"code":"2076","hi":"भीरा","en":"Bhira"},
+{"code":"467","hi":"मैलानी","en":"Mailani"},
+{"code":"461","hi":"मोहम्मदी","en":"Mohammadi"},
+{"code":"462","hi":"लखीमपुर","en":"Lakhimpur"},
+{"code":"464","hi":"सिंगाही भिन्दौरा","en":"Singahi Bhindaura"}
+    ]
+  }
+}

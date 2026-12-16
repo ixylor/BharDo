@@ -1,0 +1,78 @@
+{
+  "tehsils": [
+{"code":"1013","hi":"ताखा","en":"Takha"},
+{"code":"836","hi":"जसवंतनगर","en":"Jasvantnagar"},
+{"code":"837","hi":"सैफई","en":"Saiphi"},
+{"code":"838","hi":"इटावा","en":"Itava"},
+{"code":"839","hi":"भरथना","en":"Bharathna"},
+{"code":"840","hi":"चकरनगर","en":"Chakarnagar"}
+  ],
+  "townBodies": {
+    "836": [
+{"code":"267","hi":"आवागढ़","en":"Avagarh"},
+{"code":"294","hi":"इटावा","en":"Itava"},
+{"code":"297","hi":"एक्दिल","en":"Ekdil"},
+{"code":"264","hi":"जलेसर","en":"Jalesar"},
+{"code":"296","hi":"जसवंत नगर","en":"Jasvant Nagar"},
+{"code":"269","hi":"निधौलीकला","en":"Nidhaulikla"},
+{"code":"298","hi":"बकेवर","en":"Bakevar"},
+{"code":"295","hi":"भरथना","en":"Bharathna"},
+{"code":"299","hi":"लखना","en":"Lakhna"}
+    ],
+    "837": [
+{"code":"267","hi":"आवागढ़","en":"Avagarh"},
+{"code":"294","hi":"इटावा","en":"Itava"},
+{"code":"297","hi":"एक्दिल","en":"Ekdil"},
+{"code":"264","hi":"जलेसर","en":"Jalesar"},
+{"code":"296","hi":"जसवंत नगर","en":"Jasvant Nagar"},
+{"code":"269","hi":"निधौलीकला","en":"Nidhaulikla"},
+{"code":"298","hi":"बकेवर","en":"Bakevar"},
+{"code":"295","hi":"भरथना","en":"Bharathna"},
+{"code":"299","hi":"लखना","en":"Lakhna"}
+    ],
+    "838": [
+{"code":"267","hi":"आवागढ़","en":"Avagarh"},
+{"code":"294","hi":"इटावा","en":"Itava"},
+{"code":"297","hi":"एक्दिल","en":"Ekdil"},
+{"code":"264","hi":"जलेसर","en":"Jalesar"},
+{"code":"296","hi":"जसवंत नगर","en":"Jasvant Nagar"},
+{"code":"269","hi":"निधौलीकला","en":"Nidhaulikla"},
+{"code":"298","hi":"बकेवर","en":"Bakevar"},
+{"code":"295","hi":"भरथना","en":"Bharathna"},
+{"code":"299","hi":"लखना","en":"Lakhna"}
+    ],
+    "839": [
+{"code":"267","hi":"आवागढ़","en":"Avagarh"},
+{"code":"294","hi":"इटावा","en":"Itava"},
+{"code":"297","hi":"एक्दिल","en":"Ekdil"},
+{"code":"264","hi":"जलेसर","en":"Jalesar"},
+{"code":"296","hi":"जसवंत नगर","en":"Jasvant Nagar"},
+{"code":"269","hi":"निधौलीकला","en":"Nidhaulikla"},
+{"code":"298","hi":"बकेवर","en":"Bakevar"},
+{"code":"295","hi":"भरथना","en":"Bharathna"},
+{"code":"299","hi":"लखना","en":"Lakhna"}
+    ],
+    "840": [
+{"code":"267","hi":"आवागढ़","en":"Avagarh"},
+{"code":"294","hi":"इटावा","en":"Itava"},
+{"code":"297","hi":"एक्दिल","en":"Ekdil"},
+{"code":"264","hi":"जलेसर","en":"Jalesar"},
+{"code":"296","hi":"जसवंत नगर","en":"Jasvant Nagar"},
+{"code":"269","hi":"निधौलीकला","en":"Nidhaulikla"},
+{"code":"298","hi":"बकेवर","en":"Bakevar"},
+{"code":"295","hi":"भरथना","en":"Bharathna"},
+{"code":"299","hi":"लखना","en":"Lakhna"}
+    ],
+    "1013": [
+{"code":"267","hi":"आवागढ़","en":"Avagarh"},
+{"code":"294","hi":"इटावा","en":"Itava"},
+{"code":"297","hi":"एक्दिल","en":"Ekdil"},
+{"code":"264","hi":"जलेसर","en":"Jalesar"},
+{"code":"296","hi":"जसवंत नगर","en":"Jasvant Nagar"},
+{"code":"269","hi":"निधौलीकला","en":"Nidhaulikla"},
+{"code":"298","hi":"बकेवर","en":"Bakevar"},
+{"code":"295","hi":"भरथना","en":"Bharathna"},
+{"code":"299","hi":"लखना","en":"Lakhna"}
+    ]
+  }
+}

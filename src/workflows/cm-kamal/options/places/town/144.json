@@ -1,0 +1,54 @@
+{
+  "tehsils": [
+{"code":"757","hi":"सासनी","en":"Sasni"},
+{"code":"758","hi":"सिकन्दराराऊ","en":"Sikandararau"},
+{"code":"759","hi":"हाथरस","en":"Hathras"},
+{"code":"760","hi":"सादाबाद","en":"Sadabad"}
+  ],
+  "townBodies": {
+    "757": [
+{"code":"216","hi":"पुरदिलनगर","en":"Purdilnagar"},
+{"code":"212","hi":"मुरसान","en":"Mursan"},
+{"code":"215","hi":"मेंदू","en":"Mendu"},
+{"code":"210","hi":"सदाबाद","en":"Sadabad"},
+{"code":"214","hi":"सहपु","en":"Sahpu"},
+{"code":"211","hi":"सासनी","en":"Sasni"},
+{"code":"209","hi":"सिकंद्रराऊ","en":"Sikandrarau"},
+{"code":"213","hi":"हसायन","en":"Hasayan"},
+{"code":"208","hi":"हाथरस","en":"Hathras"}
+    ],
+    "758": [
+{"code":"216","hi":"पुरदिलनगर","en":"Purdilnagar"},
+{"code":"212","hi":"मुरसान","en":"Mursan"},
+{"code":"215","hi":"मेंदू","en":"Mendu"},
+{"code":"210","hi":"सदाबाद","en":"Sadabad"},
+{"code":"214","hi":"सहपु","en":"Sahpu"},
+{"code":"211","hi":"सासनी","en":"Sasni"},
+{"code":"209","hi":"सिकंद्रराऊ","en":"Sikandrarau"},
+{"code":"213","hi":"हसायन","en":"Hasayan"},
+{"code":"208","hi":"हाथरस","en":"Hathras"}
+    ],
+    "759": [
+{"code":"216","hi":"पुरदिलनगर","en":"Purdilnagar"},
+{"code":"212","hi":"मुरसान","en":"Mursan"},
+{"code":"215","hi":"मेंदू","en":"Mendu"},
+{"code":"210","hi":"सदाबाद","en":"Sadabad"},
+{"code":"214","hi":"सहपु","en":"Sahpu"},
+{"code":"211","hi":"सासनी","en":"Sasni"},
+{"code":"209","hi":"सिकंद्रराऊ","en":"Sikandrarau"},
+{"code":"213","hi":"हसायन","en":"Hasayan"},
+{"code":"208","hi":"हाथरस","en":"Hathras"}
+    ],
+    "760": [
+{"code":"216","hi":"पुरदिलनगर","en":"Purdilnagar"},
+{"code":"212","hi":"मुरसान","en":"Mursan"},
+{"code":"215","hi":"मेंदू","en":"Mendu"},
+{"code":"210","hi":"सदाबाद","en":"Sadabad"},
+{"code":"214","hi":"सहपु","en":"Sahpu"},
+{"code":"211","hi":"सासनी","en":"Sasni"},
+{"code":"209","hi":"सिकंद्रराऊ","en":"Sikandrarau"},
+{"code":"213","hi":"हसायन","en":"Hasayan"},
+{"code":"208","hi":"हाथरस","en":"Hathras"}
+    ]
+  }
+}

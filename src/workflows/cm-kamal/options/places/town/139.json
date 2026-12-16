@@ -1,0 +1,42 @@
+{
+  "tehsils": [
+{"code":"735","hi":"बडौत","en":"Badaut"},
+{"code":"736","hi":"बागपत","en":"Bagpat"},
+{"code":"737","hi":"खेकडा","en":"Khekda"}
+  ],
+  "townBodies": {
+    "735": [
+{"code":"52","hi":"एमी नगर सराई","en":"Emi Nagar Sarai"},
+{"code":"51","hi":"खेकड़ा","en":"Khekra"},
+{"code":"48","hi":"छपरौली","en":"Chhaprauli"},
+{"code":"47","hi":"टटीरी","en":"Tatiri"},
+{"code":"50","hi":"टिकरी","en":"Tikri"},
+{"code":"49","hi":"दोघट","en":"Doghat"},
+{"code":"46","hi":"बदौत","en":"Badaut"},
+{"code":"45","hi":"बाघपत","en":"Baghpat"},
+{"code":"1095","hi":"रटौल","en":"Rataul"}
+    ],
+    "736": [
+{"code":"52","hi":"एमी नगर सराई","en":"Emi Nagar Sarai"},
+{"code":"51","hi":"खेकड़ा","en":"Khekra"},
+{"code":"48","hi":"छपरौली","en":"Chhaprauli"},
+{"code":"47","hi":"टटीरी","en":"Tatiri"},
+{"code":"50","hi":"टिकरी","en":"Tikri"},
+{"code":"49","hi":"दोघट","en":"Doghat"},
+{"code":"46","hi":"बदौत","en":"Badaut"},
+{"code":"45","hi":"बाघपत","en":"Baghpat"},
+{"code":"1095","hi":"रटौल","en":"Rataul"}
+    ],
+    "737": [
+{"code":"52","hi":"एमी नगर सराई","en":"Emi Nagar Sarai"},
+{"code":"51","hi":"खेकड़ा","en":"Khekra"},
+{"code":"48","hi":"छपरौली","en":"Chhaprauli"},
+{"code":"47","hi":"टटीरी","en":"Tatiri"},
+{"code":"50","hi":"टिकरी","en":"Tikri"},
+{"code":"49","hi":"दोघट","en":"Doghat"},
+{"code":"46","hi":"बदौत","en":"Badaut"},
+{"code":"45","hi":"बाघपत","en":"Baghpat"},
+{"code":"1095","hi":"रटौल","en":"Rataul"}
+    ]
+  }
+}

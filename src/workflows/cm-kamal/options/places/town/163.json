@@ -1,0 +1,102 @@
+{
+  "tehsils": [
+{"code":"1050","hi":"मैथा","en":"Maitha"},
+{"code":"843","hi":"रसूलाबाद","en":"Rasulabad"},
+{"code":"844","hi":"डेरापुर","en":"Derapur"},
+{"code":"845","hi":"अकबरपुर","en":"Akbarpur"},
+{"code":"846","hi":"भोगनीपुर","en":"Bhognipur"},
+{"code":"847","hi":"सिकन्दरा","en":"Sikandara"}
+  ],
+  "townBodies": {
+    "843": [
+{"code":"317","hi":"अकबरपुर","en":"Akbarpur"},
+{"code":"313","hi":"अमरौधा","en":"Amraudha"},
+{"code":"2009","hi":"कंचौसी","en":"Kanchausi"},
+{"code":"318","hi":"झींझक","en":"Jhinjhak"},
+{"code":"320","hi":"देरापुर","en":"Derapur"},
+{"code":"312","hi":"पुखराया","en":"Pukhraya"},
+{"code":"2023","hi":"मूसा नगर","en":"Musa Nagar"},
+{"code":"319","hi":"रसूलाबाद","en":"Rasulabad"},
+{"code":"2024","hi":"राजपुर","en":"Rajpur"},
+{"code":"2025","hi":"रानिया","en":"Raniya"},
+{"code":"316","hi":"रूरा","en":"Rura"},
+{"code":"315","hi":"शिवली","en":"Shivli"},
+{"code":"314","hi":"सिकंदरा","en":"Sikandara"}
+    ],
+    "844": [
+{"code":"317","hi":"अकबरपुर","en":"Akbarpur"},
+{"code":"313","hi":"अमरौधा","en":"Amraudha"},
+{"code":"2009","hi":"कंचौसी","en":"Kanchausi"},
+{"code":"318","hi":"झींझक","en":"Jhinjhak"},
+{"code":"320","hi":"देरापुर","en":"Derapur"},
+{"code":"312","hi":"पुखराया","en":"Pukhraya"},
+{"code":"2023","hi":"मूसा नगर","en":"Musa Nagar"},
+{"code":"319","hi":"रसूलाबाद","en":"Rasulabad"},
+{"code":"2024","hi":"राजपुर","en":"Rajpur"},
+{"code":"2025","hi":"रानिया","en":"Raniya"},
+{"code":"316","hi":"रूरा","en":"Rura"},
+{"code":"315","hi":"शिवली","en":"Shivli"},
+{"code":"314","hi":"सिकंदरा","en":"Sikandara"}
+    ],
+    "845": [
+{"code":"317","hi":"अकबरपुर","en":"Akbarpur"},
+{"code":"313","hi":"अमरौधा","en":"Amraudha"},
+{"code":"2009","hi":"कंचौसी","en":"Kanchausi"},
+{"code":"318","hi":"झींझक","en":"Jhinjhak"},
+{"code":"320","hi":"देरापुर","en":"Derapur"},
+{"code":"312","hi":"पुखराया","en":"Pukhraya"},
+{"code":"2023","hi":"मूसा नगर","en":"Musa Nagar"},
+{"code":"319","hi":"रसूलाबाद","en":"Rasulabad"},
+{"code":"2024","hi":"राजपुर","en":"Rajpur"},
+{"code":"2025","hi":"रानिया","en":"Raniya"},
+{"code":"316","hi":"रूरा","en":"Rura"},
+{"code":"315","hi":"शिवली","en":"Shivli"},
+{"code":"314","hi":"सिकंदरा","en":"Sikandara"}
+    ],
+    "846": [
+{"code":"317","hi":"अकबरपुर","en":"Akbarpur"},
+{"code":"313","hi":"अमरौधा","en":"Amraudha"},
+{"code":"2009","hi":"कंचौसी","en":"Kanchausi"},
+{"code":"318","hi":"झींझक","en":"Jhinjhak"},
+{"code":"320","hi":"देरापुर","en":"Derapur"},
+{"code":"312","hi":"पुखराया","en":"Pukhraya"},
+{"code":"2023","hi":"मूसा नगर","en":"Musa Nagar"},
+{"code":"319","hi":"रसूलाबाद","en":"Rasulabad"},
+{"code":"2024","hi":"राजपुर","en":"Rajpur"},
+{"code":"2025","hi":"रानिया","en":"Raniya"},
+{"code":"316","hi":"रूरा","en":"Rura"},
+{"code":"315","hi":"शिवली","en":"Shivli"},
+{"code":"314","hi":"सिकंदरा","en":"Sikandara"}
+    ],
+    "847": [
+{"code":"317","hi":"अकबरपुर","en":"Akbarpur"},
+{"code":"313","hi":"अमरौधा","en":"Amraudha"},
+{"code":"2009","hi":"कंचौसी","en":"Kanchausi"},
+{"code":"318","hi":"झींझक","en":"Jhinjhak"},
+{"code":"320","hi":"देरापुर","en":"Derapur"},
+{"code":"312","hi":"पुखराया","en":"Pukhraya"},
+{"code":"2023","hi":"मूसा नगर","en":"Musa Nagar"},
+{"code":"319","hi":"रसूलाबाद","en":"Rasulabad"},
+{"code":"2024","hi":"राजपुर","en":"Rajpur"},
+{"code":"2025","hi":"रानिया","en":"Raniya"},
+{"code":"316","hi":"रूरा","en":"Rura"},
+{"code":"315","hi":"शिवली","en":"Shivli"},
+{"code":"314","hi":"सिकंदरा","en":"Sikandara"}
+    ],
+    "1050": [
+{"code":"317","hi":"अकबरपुर","en":"Akbarpur"},
+{"code":"313","hi":"अमरौधा","en":"Amraudha"},
+{"code":"2009","hi":"कंचौसी","en":"Kanchausi"},
+{"code":"318","hi":"झींझक","en":"Jhinjhak"},
+{"code":"320","hi":"देरापुर","en":"Derapur"},
+{"code":"312","hi":"पुखराया","en":"Pukhraya"},
+{"code":"2023","hi":"मूसा नगर","en":"Musa Nagar"},
+{"code":"319","hi":"रसूलाबाद","en":"Rasulabad"},
+{"code":"2024","hi":"राजपुर","en":"Rajpur"},
+{"code":"2025","hi":"रानिया","en":"Raniya"},
+{"code":"316","hi":"रूरा","en":"Rura"},
+{"code":"315","hi":"शिवली","en":"Shivli"},
+{"code":"314","hi":"सिकंदरा","en":"Sikandara"}
+    ]
+  }
+}

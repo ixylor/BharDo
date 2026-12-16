@@ -1,0 +1,46 @@
+{
+  "tehsils": [
+{"code":"864","hi":"हमीरपुर","en":"Hamirpur"},
+{"code":"865","hi":"राठ","en":"Rath"},
+{"code":"866","hi":"सरीला","en":"Sarila"},
+{"code":"867","hi":"मौदहा","en":"Maudha"}
+  ],
+  "townBodies": {
+    "864": [
+{"code":"356","hi":"कुरारा","en":"Kurara"},
+{"code":"358","hi":"गोहांड","en":"Gohand"},
+{"code":"355","hi":"मौदहा","en":"Maudha"},
+{"code":"354","hi":"रथ","en":"Rath"},
+{"code":"359","hi":"सरीला","en":"Sarila"},
+{"code":"357","hi":"सुमेरपुर","en":"Sumerpur"},
+{"code":"353","hi":"हमीरपुर","en":"Hamirpur"}
+    ],
+    "865": [
+{"code":"356","hi":"कुरारा","en":"Kurara"},
+{"code":"358","hi":"गोहांड","en":"Gohand"},
+{"code":"355","hi":"मौदहा","en":"Maudha"},
+{"code":"354","hi":"रथ","en":"Rath"},
+{"code":"359","hi":"सरीला","en":"Sarila"},
+{"code":"357","hi":"सुमेरपुर","en":"Sumerpur"},
+{"code":"353","hi":"हमीरपुर","en":"Hamirpur"}
+    ],
+    "866": [
+{"code":"356","hi":"कुरारा","en":"Kurara"},
+{"code":"358","hi":"गोहांड","en":"Gohand"},
+{"code":"355","hi":"मौदहा","en":"Maudha"},
+{"code":"354","hi":"रथ","en":"Rath"},
+{"code":"359","hi":"सरीला","en":"Sarila"},
+{"code":"357","hi":"सुमेरपुर","en":"Sumerpur"},
+{"code":"353","hi":"हमीरपुर","en":"Hamirpur"}
+    ],
+    "867": [
+{"code":"356","hi":"कुरारा","en":"Kurara"},
+{"code":"358","hi":"गोहांड","en":"Gohand"},
+{"code":"355","hi":"मौदहा","en":"Maudha"},
+{"code":"354","hi":"रथ","en":"Rath"},
+{"code":"359","hi":"सरीला","en":"Sarila"},
+{"code":"357","hi":"सुमेरपुर","en":"Sumerpur"},
+{"code":"353","hi":"हमीरपुर","en":"Hamirpur"}
+    ]
+  }
+}

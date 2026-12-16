@@ -1,0 +1,45 @@
+{
+  "tehsils": [
+{"code":"1010","hi":"कासगंज","en":"Kasganj"},
+{"code":"1011","hi":"सहावर","en":"Sahavar"},
+{"code":"1012","hi":"पटियाली","en":"Patiyali"}
+  ],
+  "townBodies": {
+    "1010": [
+{"code":"278","hi":"अमापुर","en":"Amapur"},
+{"code":"271","hi":"कासगंज","en":"Kasganj"},
+{"code":"272","hi":"गंज्दुन्द्द्वारा","en":"Ganjdunddvara"},
+{"code":"273","hi":"पटियाली","en":"Patiyali"},
+{"code":"279","hi":"बिलराम","en":"Bilram"},
+{"code":"275","hi":"भार्गैन","en":"Bhargain"},
+{"code":"274","hi":"मोहनपुर","en":"Mohanpur"},
+{"code":"270","hi":"सहावर","en":"Sahavar"},
+{"code":"276","hi":"सिध्पुरा","en":"Sidhpura"},
+{"code":"277","hi":"सोरों","en":"Soron"}
+    ],
+    "1011": [
+{"code":"278","hi":"अमापुर","en":"Amapur"},
+{"code":"271","hi":"कासगंज","en":"Kasganj"},
+{"code":"272","hi":"गंज्दुन्द्द्वारा","en":"Ganjdunddvara"},
+{"code":"273","hi":"पटियाली","en":"Patiyali"},
+{"code":"279","hi":"बिलराम","en":"Bilram"},
+{"code":"275","hi":"भार्गैन","en":"Bhargain"},
+{"code":"274","hi":"मोहनपुर","en":"Mohanpur"},
+{"code":"270","hi":"सहावर","en":"Sahavar"},
+{"code":"276","hi":"सिध्पुरा","en":"Sidhpura"},
+{"code":"277","hi":"सोरों","en":"Soron"}
+    ],
+    "1012": [
+{"code":"278","hi":"अमापुर","en":"Amapur"},
+{"code":"271","hi":"कासगंज","en":"Kasganj"},
+{"code":"272","hi":"गंज्दुन्द्द्वारा","en":"Ganjdunddvara"},
+{"code":"273","hi":"पटियाली","en":"Patiyali"},
+{"code":"279","hi":"बिलराम","en":"Bilram"},
+{"code":"275","hi":"भार्गैन","en":"Bhargain"},
+{"code":"274","hi":"मोहनपुर","en":"Mohanpur"},
+{"code":"270","hi":"सहावर","en":"Sahavar"},
+{"code":"276","hi":"सिध्पुरा","en":"Sidhpura"},
+{"code":"277","hi":"सोरों","en":"Soron"}
+    ]
+  }
+}

@@ -40,9 +40,26 @@ test("site codes require the same Hindi label, and text alone cannot pick a dupl
 
 test("English and Hindi searches tolerate common spelling variations without changing exact matching", () => {
   const { placeOption, searchOptions, transliterate } = globalThis.BharDo.optionTools;
-  const choices = [placeOption("भदोही", "198"), placeOption("सुरहन", "5"), placeOption("ज्ञानपुर", "998")];
-  assert.deepEqual(choices.map(({ en }) => en), ["Bhadohi", "Surhan", "Gyanpur"]);
+  const choices = [placeOption("भदोही", "198"), placeOption("सुरहन", "5"), placeOption("ज्ञानपुर", "998"),
+    placeOption("दरगोहपुर", "6")];
+  assert.deepEqual(choices.map(({ en }) => en), ["Bhadohi", "Surhan", "Gyanpur", "Dargohpur"]);
   for (const query of ["Bhadohi", "Bhadoi", "भदोही"]) assert.equal(searchOptions(choices, query)[0].code, "198");
   for (const query of ["Surhan", "Surahan", "सुरहन"]) assert.equal(searchOptions(choices, query)[0].code, "5");
+  for (const query of ["Dargohpur", "Daragohpur"]) assert.equal(searchOptions(choices, query)[0].code, "6");
   assert.equal(transliterate("०१ लहरतारा"), "01 Lahartara");
+});
+
+test("drops inherent vowels within Hindi place names and preserves explicit vowels and codes", () => {
+  const { transliterate } = globalThis.BharDo.optionTools;
+  for (const [hi, en] of [
+    ["सेलरहा", "Selarha"], ["परसिया", "Parsiya"], ["चितघटी", "Chitghati"],
+    ["भगतपट्टी", "Bhagatpatti"], ["बेलगाई", "Belgai"], ["फतेह नगर", "Fateh Nagar"],
+    ["तप्‍पा", "Tappa"], ["ZA (अ0न0 पा0)", "ZA (A0N0 Pa0)"], ["औराई्", "Aurai"]
+  ]) assert.equal(transliterate(hi), en, hi);
+});
+
+test("a name whose brackets the site encodes twice still matches", () => {
+  const { matchStored } = globalThis.BharDo.optionTools;
+  const page = [{ code: "413", hi: "12 गोलाघाट &#40;रामनगर&#41;", en: "12 Golaghat" }];
+  assert.equal(matchStored(page, { hi: "12 गोलाघाट (रामनगर)", en: "12 Golaghat (Ramnagar)" }, "413").length, 1);
 });

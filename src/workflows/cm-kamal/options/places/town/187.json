@@ -1,0 +1,62 @@
+{
+  "tehsils": [
+{"code":"944","hi":"नौतनवॉ","en":"Nautanvo"},
+{"code":"945","hi":"निचलौल","en":"Nichlaul"},
+{"code":"946","hi":"फरेन्दा","en":"Pharenda"},
+{"code":"947","hi":"महराजगंज(सदर)","en":"Mahrajganj(Sadar)"}
+  ],
+  "townBodies": {
+    "944": [
+{"code":"1081","hi":"चौक","en":"Chauk"},
+{"code":"1079","hi":"पनियरा","en":"Paniyra"},
+{"code":"1078","hi":"परतावल","en":"Partaval"},
+{"code":"1080","hi":"बृजमनगंज","en":"Brijmanganj"},
+{"code":"541","hi":"आनंदनगर","en":"Anandnagar"},
+{"code":"543","hi":"घुघली","en":"Ghughli"},
+{"code":"542","hi":"निचलौल","en":"Nichlaul"},
+{"code":"539","hi":"नौतनवा","en":"Nautanva"},
+{"code":"538","hi":"महराजगंज","en":"Mahrajganj"},
+{"code":"540","hi":"सिसवा बाज़ार","en":"Sisva Bazar"},
+{"code":"1038","hi":"सौनौली","en":"Saunauli"}
+    ],
+    "945": [
+{"code":"1081","hi":"चौक","en":"Chauk"},
+{"code":"1079","hi":"पनियरा","en":"Paniyra"},
+{"code":"1078","hi":"परतावल","en":"Partaval"},
+{"code":"1080","hi":"बृजमनगंज","en":"Brijmanganj"},
+{"code":"541","hi":"आनंदनगर","en":"Anandnagar"},
+{"code":"543","hi":"घुघली","en":"Ghughli"},
+{"code":"542","hi":"निचलौल","en":"Nichlaul"},
+{"code":"539","hi":"नौतनवा","en":"Nautanva"},
+{"code":"538","hi":"महराजगंज","en":"Mahrajganj"},
+{"code":"540","hi":"सिसवा बाज़ार","en":"Sisva Bazar"},
+{"code":"1038","hi":"सौनौली","en":"Saunauli"}
+    ],
+    "946": [
+{"code":"1081","hi":"चौक","en":"Chauk"},
+{"code":"1079","hi":"पनियरा","en":"Paniyra"},
+{"code":"1078","hi":"परतावल","en":"Partaval"},
+{"code":"1080","hi":"बृजमनगंज","en":"Brijmanganj"},
+{"code":"541","hi":"आनंदनगर","en":"Anandnagar"},
+{"code":"543","hi":"घुघली","en":"Ghughli"},
+{"code":"542","hi":"निचलौल","en":"Nichlaul"},
+{"code":"539","hi":"नौतनवा","en":"Nautanva"},
+{"code":"538","hi":"महराजगंज","en":"Mahrajganj"},
+{"code":"540","hi":"सिसवा बाज़ार","en":"Sisva Bazar"},
+{"code":"1038","hi":"सौनौली","en":"Saunauli"}
+    ],
+    "947": [
+{"code":"1081","hi":"चौक","en":"Chauk"},
+{"code":"1079","hi":"पनियरा","en":"Paniyra"},
+{"code":"1078","hi":"परतावल","en":"Partaval"},
+{"code":"1080","hi":"बृजमनगंज","en":"Brijmanganj"},
+{"code":"541","hi":"आनंदनगर","en":"Anandnagar"},
+{"code":"543","hi":"घुघली","en":"Ghughli"},
+{"code":"542","hi":"निचलौल","en":"Nichlaul"},
+{"code":"539","hi":"नौतनवा","en":"Nautanva"},
+{"code":"538","hi":"महराजगंज","en":"Mahrajganj"},
+{"code":"540","hi":"सिसवा बाज़ार","en":"Sisva Bazar"},
+{"code":"1038","hi":"सौनौली","en":"Saunauli"}
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "tehsils": [
+{"code":"1058","hi":"बल्दीराय","en":"Baldiray"},
+{"code":"915","hi":"सदर","en":"Sadar"},
+{"code":"916","hi":"जय सिंह पुर","en":"Jay Sinh Pur"},
+{"code":"917","hi":"लम्भुआ","en":"Lambhua"},
+{"code":"918","hi":"कादीपुर","en":"Kadipur"}
+  ],
+  "townBodies": {
+    "915": [
+{"code":"503","hi":"कादीपुर","en":"Kadipur"},
+{"code":"505","hi":"कोइरीपुर","en":"Koiripur"},
+{"code":"504","hi":"दोस्तपुर","en":"Dostpur"},
+{"code":"1074","hi":"लम्भुआ","en":"Lambhua"},
+{"code":"502","hi":"सुलतानपुर","en":"Sultanpur"}
+    ],
+    "916": [
+{"code":"503","hi":"कादीपुर","en":"Kadipur"},
+{"code":"505","hi":"कोइरीपुर","en":"Koiripur"},
+{"code":"504","hi":"दोस्तपुर","en":"Dostpur"},
+{"code":"1074","hi":"लम्भुआ","en":"Lambhua"},
+{"code":"502","hi":"सुलतानपुर","en":"Sultanpur"}
+    ],
+    "917": [
+{"code":"503","hi":"कादीपुर","en":"Kadipur"},
+{"code":"505","hi":"कोइरीपुर","en":"Koiripur"},
+{"code":"504","hi":"दोस्तपुर","en":"Dostpur"},
+{"code":"1074","hi":"लम्भुआ","en":"Lambhua"},
+{"code":"502","hi":"सुलतानपुर","en":"Sultanpur"}
+    ],
+    "918": [
+{"code":"503","hi":"कादीपुर","en":"Kadipur"},
+{"code":"505","hi":"कोइरीपुर","en":"Koiripur"},
+{"code":"504","hi":"दोस्तपुर","en":"Dostpur"},
+{"code":"1074","hi":"लम्भुआ","en":"Lambhua"},
+{"code":"502","hi":"सुलतानपुर","en":"Sultanpur"}
+    ],
+    "1058": [
+{"code":"503","hi":"कादीपुर","en":"Kadipur"},
+{"code":"505","hi":"कोइरीपुर","en":"Koiripur"},
+{"code":"504","hi":"दोस्तपुर","en":"Dostpur"},
+{"code":"1074","hi":"लम्भुआ","en":"Lambhua"},
+{"code":"502","hi":"सुलतानपुर","en":"Sultanpur"}
+    ]
+  }
+}

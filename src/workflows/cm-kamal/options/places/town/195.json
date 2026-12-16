@@ -1,0 +1,83 @@
+{
+  "tehsils": [
+{"code":"1043","hi":"कासिमाबाद","en":"Kasimabad"},
+{"code":"1051","hi":"सेवराइ","en":"Sevrai"},
+{"code":"987","hi":"जखनियाँ","en":"Jakhniyan"},
+{"code":"988","hi":"सैदपुर","en":"Saidpur"},
+{"code":"989","hi":"गाजीपुर","en":"Gajipur"},
+{"code":"990","hi":"मुहम्मदावाद","en":"Muhammadavad"},
+{"code":"991","hi":"जमानियां","en":"Jamaniyan"}
+  ],
+  "townBodies": {
+    "987": [
+{"code":"589","hi":"घज़ीपुर","en":"Ghazipur"},
+{"code":"595","hi":"जंगीपुर","en":"Jangipur"},
+{"code":"590","hi":"जमानिया","en":"Jamaniya"},
+{"code":"596","hi":"दिलदार नगर","en":"Dildar Nagar"},
+{"code":"594","hi":"बहादुरगंज","en":"Bahadurganj"},
+{"code":"591","hi":"मोहम्मदाबाद","en":"Mohammadabad"},
+{"code":"593","hi":"सदात","en":"Sadat"},
+{"code":"592","hi":"सैदपुर","en":"Saidpur"}
+    ],
+    "988": [
+{"code":"589","hi":"घज़ीपुर","en":"Ghazipur"},
+{"code":"595","hi":"जंगीपुर","en":"Jangipur"},
+{"code":"590","hi":"जमानिया","en":"Jamaniya"},
+{"code":"596","hi":"दिलदार नगर","en":"Dildar Nagar"},
+{"code":"594","hi":"बहादुरगंज","en":"Bahadurganj"},
+{"code":"591","hi":"मोहम्मदाबाद","en":"Mohammadabad"},
+{"code":"593","hi":"सदात","en":"Sadat"},
+{"code":"592","hi":"सैदपुर","en":"Saidpur"}
+    ],
+    "989": [
+{"code":"589","hi":"घज़ीपुर","en":"Ghazipur"},
+{"code":"595","hi":"जंगीपुर","en":"Jangipur"},
+{"code":"590","hi":"जमानिया","en":"Jamaniya"},
+{"code":"596","hi":"दिलदार नगर","en":"Dildar Nagar"},
+{"code":"594","hi":"बहादुरगंज","en":"Bahadurganj"},
+{"code":"591","hi":"मोहम्मदाबाद","en":"Mohammadabad"},
+{"code":"593","hi":"सदात","en":"Sadat"},
+{"code":"592","hi":"सैदपुर","en":"Saidpur"}
+    ],
+    "990": [
+{"code":"589","hi":"घज़ीपुर","en":"Ghazipur"},
+{"code":"595","hi":"जंगीपुर","en":"Jangipur"},
+{"code":"590","hi":"जमानिया","en":"Jamaniya"},
+{"code":"596","hi":"दिलदार नगर","en":"Dildar Nagar"},
+{"code":"594","hi":"बहादुरगंज","en":"Bahadurganj"},
+{"code":"591","hi":"मोहम्मदाबाद","en":"Mohammadabad"},
+{"code":"593","hi":"सदात","en":"Sadat"},
+{"code":"592","hi":"सैदपुर","en":"Saidpur"}
+    ],
+    "991": [
+{"code":"589","hi":"घज़ीपुर","en":"Ghazipur"},
+{"code":"595","hi":"जंगीपुर","en":"Jangipur"},
+{"code":"590","hi":"जमानिया","en":"Jamaniya"},
+{"code":"596","hi":"दिलदार नगर","en":"Dildar Nagar"},
+{"code":"594","hi":"बहादुरगंज","en":"Bahadurganj"},
+{"code":"591","hi":"मोहम्मदाबाद","en":"Mohammadabad"},
+{"code":"593","hi":"सदात","en":"Sadat"},
+{"code":"592","hi":"सैदपुर","en":"Saidpur"}
+    ],
+    "1043": [
+{"code":"589","hi":"घज़ीपुर","en":"Ghazipur"},
+{"code":"595","hi":"जंगीपुर","en":"Jangipur"},
+{"code":"590","hi":"जमानिया","en":"Jamaniya"},
+{"code":"596","hi":"दिलदार नगर","en":"Dildar Nagar"},
+{"code":"594","hi":"बहादुरगंज","en":"Bahadurganj"},
+{"code":"591","hi":"मोहम्मदाबाद","en":"Mohammadabad"},
+{"code":"593","hi":"सदात","en":"Sadat"},
+{"code":"592","hi":"सैदपुर","en":"Saidpur"}
+    ],
+    "1051": [
+{"code":"589","hi":"घज़ीपुर","en":"Ghazipur"},
+{"code":"595","hi":"जंगीपुर","en":"Jangipur"},
+{"code":"590","hi":"जमानिया","en":"Jamaniya"},
+{"code":"596","hi":"दिलदार नगर","en":"Dildar Nagar"},
+{"code":"594","hi":"बहादुरगंज","en":"Bahadurganj"},
+{"code":"591","hi":"मोहम्मदाबाद","en":"Mohammadabad"},
+{"code":"593","hi":"सदात","en":"Sadat"},
+{"code":"592","hi":"सैदपुर","en":"Saidpur"}
+    ]
+  }
+}

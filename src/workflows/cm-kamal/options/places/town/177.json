@@ -1,0 +1,61 @@
+{
+  "tehsils": [
+{"code":"902","hi":"रूदौली","en":"Rudauli"},
+{"code":"903","hi":"मिल्कीपुर","en":"Milkipur"},
+{"code":"904","hi":"सोहावल","en":"Sohaval"},
+{"code":"905","hi":"सदर","en":"Sadar"},
+{"code":"906","hi":"बीकापुर","en":"Bikapur"}
+  ],
+  "townBodies": {
+    "902": [
+{"code":"1059","hi":"अयोध्या","en":"Ayodhya"},
+{"code":"2003","hi":"कुमारगंज","en":"Kumarganj"},
+{"code":"2002","hi":"खिरौनी(सुचित्तागंज)","en":"Khirauni(Suchittaganj)"},
+{"code":"514","hi":"गोसैगंज","en":"Gosaiganj"},
+{"code":"516","hi":"बीकापुर","en":"Bikapur"},
+{"code":"515","hi":"भाद्रसा","en":"Bhadrasa"},
+{"code":"2079","hi":"माँ कामाख्या","en":"Man Kamakhya"},
+{"code":"513","hi":"रदौली","en":"Radauli"}
+    ],
+    "903": [
+{"code":"1059","hi":"अयोध्या","en":"Ayodhya"},
+{"code":"2003","hi":"कुमारगंज","en":"Kumarganj"},
+{"code":"2002","hi":"खिरौनी(सुचित्तागंज)","en":"Khirauni(Suchittaganj)"},
+{"code":"514","hi":"गोसैगंज","en":"Gosaiganj"},
+{"code":"516","hi":"बीकापुर","en":"Bikapur"},
+{"code":"515","hi":"भाद्रसा","en":"Bhadrasa"},
+{"code":"2079","hi":"माँ कामाख्या","en":"Man Kamakhya"},
+{"code":"513","hi":"रदौली","en":"Radauli"}
+    ],
+    "904": [
+{"code":"1059","hi":"अयोध्या","en":"Ayodhya"},
+{"code":"2003","hi":"कुमारगंज","en":"Kumarganj"},
+{"code":"2002","hi":"खिरौनी(सुचित्तागंज)","en":"Khirauni(Suchittaganj)"},
+{"code":"514","hi":"गोसैगंज","en":"Gosaiganj"},
+{"code":"516","hi":"बीकापुर","en":"Bikapur"},
+{"code":"515","hi":"भाद्रसा","en":"Bhadrasa"},
+{"code":"2079","hi":"माँ कामाख्या","en":"Man Kamakhya"},
+{"code":"513","hi":"रदौली","en":"Radauli"}
+    ],
+    "905": [
+{"code":"1059","hi":"अयोध्या","en":"Ayodhya"},
+{"code":"2003","hi":"कुमारगंज","en":"Kumarganj"},
+{"code":"2002","hi":"खिरौनी(सुचित्तागंज)","en":"Khirauni(Suchittaganj)"},
+{"code":"514","hi":"गोसैगंज","en":"Gosaiganj"},
+{"code":"516","hi":"बीकापुर","en":"Bikapur"},
+{"code":"515","hi":"भाद्रसा","en":"Bhadrasa"},
+{"code":"2079","hi":"माँ कामाख्या","en":"Man Kamakhya"},
+{"code":"513","hi":"रदौली","en":"Radauli"}
+    ],
+    "906": [
+{"code":"1059","hi":"अयोध्या","en":"Ayodhya"},
+{"code":"2003","hi":"कुमारगंज","en":"Kumarganj"},
+{"code":"2002","hi":"खिरौनी(सुचित्तागंज)","en":"Khirauni(Suchittaganj)"},
+{"code":"514","hi":"गोसैगंज","en":"Gosaiganj"},
+{"code":"516","hi":"बीकापुर","en":"Bikapur"},
+{"code":"515","hi":"भाद्रसा","en":"Bhadrasa"},
+{"code":"2079","hi":"माँ कामाख्या","en":"Man Kamakhya"},
+{"code":"513","hi":"रदौली","en":"Radauli"}
+    ]
+  }
+}

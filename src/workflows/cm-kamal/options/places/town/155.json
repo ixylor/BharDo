@@ -1,0 +1,86 @@
+{
+  "tehsils": [
+{"code":"809","hi":"शाहाबाद","en":"Shahabad"},
+{"code":"810","hi":"सवायजपुर","en":"Savayajpur"},
+{"code":"811","hi":"हरदोई","en":"Hardoi"},
+{"code":"812","hi":"विलग्राम","en":"Vilagram"},
+{"code":"813","hi":"सण्डीला","en":"Sandila"}
+  ],
+  "townBodies": {
+    "809": [
+{"code":"438","hi":"कछौना पट्सेनी","en":"Kachhauna Patseni"},
+{"code":"434","hi":"कुरसाथ","en":"Kursath"},
+{"code":"437","hi":"गोपमाऊ","en":"Gopmau"},
+{"code":"435","hi":"पली","en":"Pali"},
+{"code":"429","hi":"पिहानी","en":"Pihani"},
+{"code":"426","hi":"बिलग्राम","en":"Bilagram"},
+{"code":"436","hi":"बेनीगंज","en":"Beniganj"},
+{"code":"427","hi":"मल्लावां","en":"Mallavan"},
+{"code":"433","hi":"माधोगंज","en":"Madhoganj"},
+{"code":"430","hi":"शाहाबाद","en":"Shahabad"},
+{"code":"428","hi":"संडी","en":"Sandi"},
+{"code":"431","hi":"संडीला","en":"Sandila"},
+{"code":"432","hi":"हरदोई","en":"Hardoi"}
+    ],
+    "810": [
+{"code":"438","hi":"कछौना पट्सेनी","en":"Kachhauna Patseni"},
+{"code":"434","hi":"कुरसाथ","en":"Kursath"},
+{"code":"437","hi":"गोपमाऊ","en":"Gopmau"},
+{"code":"435","hi":"पली","en":"Pali"},
+{"code":"429","hi":"पिहानी","en":"Pihani"},
+{"code":"426","hi":"बिलग्राम","en":"Bilagram"},
+{"code":"436","hi":"बेनीगंज","en":"Beniganj"},
+{"code":"427","hi":"मल्लावां","en":"Mallavan"},
+{"code":"433","hi":"माधोगंज","en":"Madhoganj"},
+{"code":"430","hi":"शाहाबाद","en":"Shahabad"},
+{"code":"428","hi":"संडी","en":"Sandi"},
+{"code":"431","hi":"संडीला","en":"Sandila"},
+{"code":"432","hi":"हरदोई","en":"Hardoi"}
+    ],
+    "811": [
+{"code":"438","hi":"कछौना पट्सेनी","en":"Kachhauna Patseni"},
+{"code":"434","hi":"कुरसाथ","en":"Kursath"},
+{"code":"437","hi":"गोपमाऊ","en":"Gopmau"},
+{"code":"435","hi":"पली","en":"Pali"},
+{"code":"429","hi":"पिहानी","en":"Pihani"},
+{"code":"426","hi":"बिलग्राम","en":"Bilagram"},
+{"code":"436","hi":"बेनीगंज","en":"Beniganj"},
+{"code":"427","hi":"मल्लावां","en":"Mallavan"},
+{"code":"433","hi":"माधोगंज","en":"Madhoganj"},
+{"code":"430","hi":"शाहाबाद","en":"Shahabad"},
+{"code":"428","hi":"संडी","en":"Sandi"},
+{"code":"431","hi":"संडीला","en":"Sandila"},
+{"code":"432","hi":"हरदोई","en":"Hardoi"}
+    ],
+    "812": [
+{"code":"438","hi":"कछौना पट्सेनी","en":"Kachhauna Patseni"},
+{"code":"434","hi":"कुरसाथ","en":"Kursath"},
+{"code":"437","hi":"गोपमाऊ","en":"Gopmau"},
+{"code":"435","hi":"पली","en":"Pali"},
+{"code":"429","hi":"पिहानी","en":"Pihani"},
+{"code":"426","hi":"बिलग्राम","en":"Bilagram"},
+{"code":"436","hi":"बेनीगंज","en":"Beniganj"},
+{"code":"427","hi":"मल्लावां","en":"Mallavan"},
+{"code":"433","hi":"माधोगंज","en":"Madhoganj"},
+{"code":"430","hi":"शाहाबाद","en":"Shahabad"},
+{"code":"428","hi":"संडी","en":"Sandi"},
+{"code":"431","hi":"संडीला","en":"Sandila"},
+{"code":"432","hi":"हरदोई","en":"Hardoi"}
+    ],
+    "813": [
+{"code":"438","hi":"कछौना पट्सेनी","en":"Kachhauna Patseni"},
+{"code":"434","hi":"कुरसाथ","en":"Kursath"},
+{"code":"437","hi":"गोपमाऊ","en":"Gopmau"},
+{"code":"435","hi":"पली","en":"Pali"},
+{"code":"429","hi":"पिहानी","en":"Pihani"},
+{"code":"426","hi":"बिलग्राम","en":"Bilagram"},
+{"code":"436","hi":"बेनीगंज","en":"Beniganj"},
+{"code":"427","hi":"मल्लावां","en":"Mallavan"},
+{"code":"433","hi":"माधोगंज","en":"Madhoganj"},
+{"code":"430","hi":"शाहाबाद","en":"Shahabad"},
+{"code":"428","hi":"संडी","en":"Sandi"},
+{"code":"431","hi":"संडीला","en":"Sandila"},
+{"code":"432","hi":"हरदोई","en":"Hardoi"}
+    ]
+  }
+}

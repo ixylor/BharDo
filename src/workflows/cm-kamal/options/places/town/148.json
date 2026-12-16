@@ -1,0 +1,84 @@
+{
+  "tehsils": [
+{"code":"1033","hi":"किशनी","en":"Kishni"},
+{"code":"1044","hi":"घिरौर","en":"Ghiraur"},
+{"code":"1054","hi":"कुरावली","en":"Kuravli"},
+{"code":"775","hi":"मैनपुरी","en":"Mainpuri"},
+{"code":"776","hi":"करहल","en":"Karhal"},
+{"code":"777","hi":"भोगांव","en":"Bhogaon"}
+  ],
+  "townBodies": {
+    "775": [
+{"code":"255","hi":"कराहल","en":"Karahal"},
+{"code":"260","hi":"किशनी","en":"Kishni"},
+{"code":"254","hi":"कुरावाली","en":"Kuravali"},
+{"code":"257","hi":"कुशमारा","en":"Kushmara"},
+{"code":"253","hi":"घिरोर","en":"Ghiror"},
+{"code":"256","hi":"ज्योतिखुडिया","en":"Jyotikhudiya"},
+{"code":"2033","hi":"बरना हाली","en":"Barna Hali"},
+{"code":"258","hi":"बेवार","en":"Bevar"},
+{"code":"259","hi":"भोगांव","en":"Bhogaon"},
+{"code":"252","hi":"मैनपुरी","en":"Mainpuri"}
+    ],
+    "776": [
+{"code":"255","hi":"कराहल","en":"Karahal"},
+{"code":"260","hi":"किशनी","en":"Kishni"},
+{"code":"254","hi":"कुरावाली","en":"Kuravali"},
+{"code":"257","hi":"कुशमारा","en":"Kushmara"},
+{"code":"253","hi":"घिरोर","en":"Ghiror"},
+{"code":"256","hi":"ज्योतिखुडिया","en":"Jyotikhudiya"},
+{"code":"2033","hi":"बरना हाली","en":"Barna Hali"},
+{"code":"258","hi":"बेवार","en":"Bevar"},
+{"code":"259","hi":"भोगांव","en":"Bhogaon"},
+{"code":"252","hi":"मैनपुरी","en":"Mainpuri"}
+    ],
+    "777": [
+{"code":"255","hi":"कराहल","en":"Karahal"},
+{"code":"260","hi":"किशनी","en":"Kishni"},
+{"code":"254","hi":"कुरावाली","en":"Kuravali"},
+{"code":"257","hi":"कुशमारा","en":"Kushmara"},
+{"code":"253","hi":"घिरोर","en":"Ghiror"},
+{"code":"256","hi":"ज्योतिखुडिया","en":"Jyotikhudiya"},
+{"code":"2033","hi":"बरना हाली","en":"Barna Hali"},
+{"code":"258","hi":"बेवार","en":"Bevar"},
+{"code":"259","hi":"भोगांव","en":"Bhogaon"},
+{"code":"252","hi":"मैनपुरी","en":"Mainpuri"}
+    ],
+    "1033": [
+{"code":"255","hi":"कराहल","en":"Karahal"},
+{"code":"260","hi":"किशनी","en":"Kishni"},
+{"code":"254","hi":"कुरावाली","en":"Kuravali"},
+{"code":"257","hi":"कुशमारा","en":"Kushmara"},
+{"code":"253","hi":"घिरोर","en":"Ghiror"},
+{"code":"256","hi":"ज्योतिखुडिया","en":"Jyotikhudiya"},
+{"code":"2033","hi":"बरना हाली","en":"Barna Hali"},
+{"code":"258","hi":"बेवार","en":"Bevar"},
+{"code":"259","hi":"भोगांव","en":"Bhogaon"},
+{"code":"252","hi":"मैनपुरी","en":"Mainpuri"}
+    ],
+    "1044": [
+{"code":"255","hi":"कराहल","en":"Karahal"},
+{"code":"260","hi":"किशनी","en":"Kishni"},
+{"code":"254","hi":"कुरावाली","en":"Kuravali"},
+{"code":"257","hi":"कुशमारा","en":"Kushmara"},
+{"code":"253","hi":"घिरोर","en":"Ghiror"},
+{"code":"256","hi":"ज्योतिखुडिया","en":"Jyotikhudiya"},
+{"code":"2033","hi":"बरना हाली","en":"Barna Hali"},
+{"code":"258","hi":"बेवार","en":"Bevar"},
+{"code":"259","hi":"भोगांव","en":"Bhogaon"},
+{"code":"252","hi":"मैनपुरी","en":"Mainpuri"}
+    ],
+    "1054": [
+{"code":"255","hi":"कराहल","en":"Karahal"},
+{"code":"260","hi":"किशनी","en":"Kishni"},
+{"code":"254","hi":"कुरावाली","en":"Kuravali"},
+{"code":"257","hi":"कुशमारा","en":"Kushmara"},
+{"code":"253","hi":"घिरोर","en":"Ghiror"},
+{"code":"256","hi":"ज्योतिखुडिया","en":"Jyotikhudiya"},
+{"code":"2033","hi":"बरना हाली","en":"Barna Hali"},
+{"code":"258","hi":"बेवार","en":"Bevar"},
+{"code":"259","hi":"भोगांव","en":"Bhogaon"},
+{"code":"252","hi":"मैनपुरी","en":"Mainpuri"}
+    ]
+  }
+}

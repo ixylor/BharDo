@@ -1,0 +1,45 @@
+{
+  "tehsils": [
+{"code":"1007","hi":"अलीगंज","en":"Aliganj"},
+{"code":"1008","hi":"एटा","en":"Eta"},
+{"code":"1009","hi":"जलेसर","en":"Jalesar"}
+  ],
+  "townBodies": {
+    "1007": [
+{"code":"262","hi":"अलीगंज","en":"Aliganj"},
+{"code":"1029","hi":"आवागढ़","en":"Avagarh"},
+{"code":"1026","hi":"एटा","en":"Eta"},
+{"code":"1027","hi":"जलेसर","en":"Jalesar"},
+{"code":"268","hi":"जैथरा","en":"Jaithra"},
+{"code":"1031","hi":"निधौली कलन","en":"Nidhauli Kalan"},
+{"code":"1028","hi":"मरहेरा","en":"Marhera"},
+{"code":"2078","hi":"मिरेहची","en":"Mirehchi"},
+{"code":"1030","hi":"राजा का रामपुर","en":"Raja Ka Rampur"},
+{"code":"265","hi":"साकेत","en":"Saket"}
+    ],
+    "1008": [
+{"code":"262","hi":"अलीगंज","en":"Aliganj"},
+{"code":"1029","hi":"आवागढ़","en":"Avagarh"},
+{"code":"1026","hi":"एटा","en":"Eta"},
+{"code":"1027","hi":"जलेसर","en":"Jalesar"},
+{"code":"268","hi":"जैथरा","en":"Jaithra"},
+{"code":"1031","hi":"निधौली कलन","en":"Nidhauli Kalan"},
+{"code":"1028","hi":"मरहेरा","en":"Marhera"},
+{"code":"2078","hi":"मिरेहची","en":"Mirehchi"},
+{"code":"1030","hi":"राजा का रामपुर","en":"Raja Ka Rampur"},
+{"code":"265","hi":"साकेत","en":"Saket"}
+    ],
+    "1009": [
+{"code":"262","hi":"अलीगंज","en":"Aliganj"},
+{"code":"1029","hi":"आवागढ़","en":"Avagarh"},
+{"code":"1026","hi":"एटा","en":"Eta"},
+{"code":"1027","hi":"जलेसर","en":"Jalesar"},
+{"code":"268","hi":"जैथरा","en":"Jaithra"},
+{"code":"1031","hi":"निधौली कलन","en":"Nidhauli Kalan"},
+{"code":"1028","hi":"मरहेरा","en":"Marhera"},
+{"code":"2078","hi":"मिरेहची","en":"Mirehchi"},
+{"code":"1030","hi":"राजा का रामपुर","en":"Raja Ka Rampur"},
+{"code":"265","hi":"साकेत","en":"Saket"}
+    ]
+  }
+}

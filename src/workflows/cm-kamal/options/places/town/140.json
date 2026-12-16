@@ -1,0 +1,42 @@
+{
+  "tehsils": [
+{"code":"1028","hi":"लोनी","en":"Loni"},
+{"code":"738","hi":"मोदीनगर","en":"Modinagar"},
+{"code":"739","hi":"गाजियाबाद","en":"Gajiyabad"}
+  ],
+  "townBodies": {
+    "738": [
+{"code":"1003","hi":"खोदामकंपुर","en":"Khodamkanpur"},
+{"code":"53","hi":"गाजियाबाद","en":"Gajiyabad"},
+{"code":"60","hi":"दसना","en":"Dasna"},
+{"code":"57","hi":"निवाड़ी","en":"Nivari"},
+{"code":"58","hi":"पटला","en":"Patla"},
+{"code":"59","hi":"फरीद नगर","en":"Pharid Nagar"},
+{"code":"55","hi":"मुराद नगर","en":"Murad Nagar"},
+{"code":"54","hi":"मोदी नगर","en":"Modi Nagar"},
+{"code":"56","hi":"लोनी","en":"Loni"}
+    ],
+    "739": [
+{"code":"1003","hi":"खोदामकंपुर","en":"Khodamkanpur"},
+{"code":"53","hi":"गाजियाबाद","en":"Gajiyabad"},
+{"code":"60","hi":"दसना","en":"Dasna"},
+{"code":"57","hi":"निवाड़ी","en":"Nivari"},
+{"code":"58","hi":"पटला","en":"Patla"},
+{"code":"59","hi":"फरीद नगर","en":"Pharid Nagar"},
+{"code":"55","hi":"मुराद नगर","en":"Murad Nagar"},
+{"code":"54","hi":"मोदी नगर","en":"Modi Nagar"},
+{"code":"56","hi":"लोनी","en":"Loni"}
+    ],
+    "1028": [
+{"code":"1003","hi":"खोदामकंपुर","en":"Khodamkanpur"},
+{"code":"53","hi":"गाजियाबाद","en":"Gajiyabad"},
+{"code":"60","hi":"दसना","en":"Dasna"},
+{"code":"57","hi":"निवाड़ी","en":"Nivari"},
+{"code":"58","hi":"पटला","en":"Patla"},
+{"code":"59","hi":"फरीद नगर","en":"Pharid Nagar"},
+{"code":"55","hi":"मुराद नगर","en":"Murad Nagar"},
+{"code":"54","hi":"मोदी नगर","en":"Modi Nagar"},
+{"code":"56","hi":"लोनी","en":"Loni"}
+    ]
+  }
+}

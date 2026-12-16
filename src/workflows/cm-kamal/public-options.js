@@ -2,7 +2,7 @@ import { setTimeout } from "node:timers/promises";
 import "../../data/option-text.js";
 import { districtNames } from "./district-names.js";
 
-const { bilingual, decodeEntities: decode, matchStored, normalText, placeOption } = globalThis.BharDo.optionTools;
+const { bilingual, cleanLabel, decodeEntities: decode, matchStored, normalText, placeOption } = globalThis.BharDo.optionTools;
 const prefix = "ctl00$MainContent$";
 const controls = {
   district: "ddlDistrict", tehsil: "ddlTehsil", block: "ddlBlock",
@@ -71,10 +71,10 @@ export function readForm(html) {
         const properties = attributes(option);
         const value = properties.get("value")?.trim();
         // The live page puts line breaks and tabs around option text.
-        const hi = normalText(decode(label.replace(/<[^>]*>/g, "")));
+        const hi = cleanLabel(decode(label.replace(/<[^>]*>/g, "")));
         if (value && value !== "0" && value !== "-1" && hi && !properties.has("disabled")) {
           const option = placeOption(hi, value);
-          if (name === prefix + controls.district) option.en = districtNames.get(hi) ?? option.en;
+          if (name === prefix + controls.district) option.en = districtNames.get(normalText(hi)) ?? option.en;
           list.push(option);
         }
       }
@@ -123,7 +123,8 @@ function planned({ parentCodes, choices }, key) {
 export function legacyCacheIdentity(field, context) {
   if (field === "sector" || field === "business") return undefined;
   const plan = planned(context, field);
-  if (plan) return [plan.map(({ field, radio, code, answer }) => [field, radio ?? code, answer?.hi]), field];
+  if (plan) return [plan.map(({ field, radio, code, answer }) =>
+    [field, radio ?? code, answer && normalText(answer.hi)]), field];
 }
 
 function postback(form, previous, step) {

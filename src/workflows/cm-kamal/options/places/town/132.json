@@ -1,0 +1,86 @@
+{
+  "tehsils": [
+{"code":"701","hi":"बेहट","en":"Behat"},
+{"code":"702","hi":"सहारनपुर","en":"Saharanpur"},
+{"code":"703","hi":"नकुड़","en":"Nakur"},
+{"code":"704","hi":"देवबन्द","en":"Devband"},
+{"code":"705","hi":"रामपुर मनिहारान","en":"Rampur Maniharan"}
+  ],
+  "townBodies": {
+    "701": [
+{"code":"632","hi":"अंबेहटा","en":"Anbehta"},
+{"code":"4","hi":"गन्गोह","en":"Gangoh"},
+{"code":"634","hi":"चिलकना सुल्तानपुर","en":"Chilakna Sultanpur"},
+{"code":"2039","hi":"छुतमलपुर","en":"Chhutmalpur"},
+{"code":"642","hi":"तीतरो","en":"Titro"},
+{"code":"635","hi":"देवबन्द","en":"Devband"},
+{"code":"637","hi":"नकुड़","en":"Nakur"},
+{"code":"638","hi":"नानौता","en":"Nanauta"},
+{"code":"633","hi":"बेहट","en":"Behat"},
+{"code":"639","hi":"रामपुर मनिहारन","en":"Rampur Maniharan"},
+{"code":"641","hi":"सरसावा","en":"Sarsava"},
+{"code":"1","hi":"सहारनपुर","en":"Saharanpur"},
+{"code":"640","hi":"सहारनपुर","en":"Saharanpur"}
+    ],
+    "702": [
+{"code":"632","hi":"अंबेहटा","en":"Anbehta"},
+{"code":"4","hi":"गन्गोह","en":"Gangoh"},
+{"code":"634","hi":"चिलकना सुल्तानपुर","en":"Chilakna Sultanpur"},
+{"code":"2039","hi":"छुतमलपुर","en":"Chhutmalpur"},
+{"code":"642","hi":"तीतरो","en":"Titro"},
+{"code":"635","hi":"देवबन्द","en":"Devband"},
+{"code":"637","hi":"नकुड़","en":"Nakur"},
+{"code":"638","hi":"नानौता","en":"Nanauta"},
+{"code":"633","hi":"बेहट","en":"Behat"},
+{"code":"639","hi":"रामपुर मनिहारन","en":"Rampur Maniharan"},
+{"code":"641","hi":"सरसावा","en":"Sarsava"},
+{"code":"1","hi":"सहारनपुर","en":"Saharanpur"},
+{"code":"640","hi":"सहारनपुर","en":"Saharanpur"}
+    ],
+    "703": [
+{"code":"632","hi":"अंबेहटा","en":"Anbehta"},
+{"code":"4","hi":"गन्गोह","en":"Gangoh"},
+{"code":"634","hi":"चिलकना सुल्तानपुर","en":"Chilakna Sultanpur"},
+{"code":"2039","hi":"छुतमलपुर","en":"Chhutmalpur"},
+{"code":"642","hi":"तीतरो","en":"Titro"},
+{"code":"635","hi":"देवबन्द","en":"Devband"},
+{"code":"637","hi":"नकुड़","en":"Nakur"},
+{"code":"638","hi":"नानौता","en":"Nanauta"},
+{"code":"633","hi":"बेहट","en":"Behat"},
+{"code":"639","hi":"रामपुर मनिहारन","en":"Rampur Maniharan"},
+{"code":"641","hi":"सरसावा","en":"Sarsava"},
+{"code":"1","hi":"सहारनपुर","en":"Saharanpur"},
+{"code":"640","hi":"सहारनपुर","en":"Saharanpur"}
+    ],
+    "704": [
+{"code":"632","hi":"अंबेहटा","en":"Anbehta"},
+{"code":"4","hi":"गन्गोह","en":"Gangoh"},
+{"code":"634","hi":"चिलकना सुल्तानपुर","en":"Chilakna Sultanpur"},
+{"code":"2039","hi":"छुतमलपुर","en":"Chhutmalpur"},
+{"code":"642","hi":"तीतरो","en":"Titro"},
+{"code":"635","hi":"देवबन्द","en":"Devband"},
+{"code":"637","hi":"नकुड़","en":"Nakur"},
+{"code":"638","hi":"नानौता","en":"Nanauta"},
+{"code":"633","hi":"बेहट","en":"Behat"},
+{"code":"639","hi":"रामपुर मनिहारन","en":"Rampur Maniharan"},
+{"code":"641","hi":"सरसावा","en":"Sarsava"},
+{"code":"1","hi":"सहारनपुर","en":"Saharanpur"},
+{"code":"640","hi":"सहारनपुर","en":"Saharanpur"}
+    ],
+    "705": [
+{"code":"632","hi":"अंबेहटा","en":"Anbehta"},
+{"code":"4","hi":"गन्गोह","en":"Gangoh"},
+{"code":"634","hi":"चिलकना सुल्तानपुर","en":"Chilakna Sultanpur"},
+{"code":"2039","hi":"छुतमलपुर","en":"Chhutmalpur"},
+{"code":"642","hi":"तीतरो","en":"Titro"},
+{"code":"635","hi":"देवबन्द","en":"Devband"},
+{"code":"637","hi":"नकुड़","en":"Nakur"},
+{"code":"638","hi":"नानौता","en":"Nanauta"},
+{"code":"633","hi":"बेहट","en":"Behat"},
+{"code":"639","hi":"रामपुर मनिहारन","en":"Rampur Maniharan"},
+{"code":"641","hi":"सरसावा","en":"Sarsava"},
+{"code":"1","hi":"सहारनपुर","en":"Saharanpur"},
+{"code":"640","hi":"सहारनपुर","en":"Saharanpur"}
+    ]
+  }
+}

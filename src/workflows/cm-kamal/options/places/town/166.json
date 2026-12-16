@@ -1,0 +1,86 @@
+{
+  "tehsils": [
+{"code":"856","hi":"मोंठ","en":"Month"},
+{"code":"857","hi":"गरौ ठा","en":"Garau Tha"},
+{"code":"858","hi":"टहरौली","en":"Tahrauli"},
+{"code":"859","hi":"मऊरानीपुर","en":"Muranipur"},
+{"code":"860","hi":"झांसी","en":"Jhansi"}
+  ],
+  "townBodies": {
+    "856": [
+{"code":"341","hi":"अरीच","en":"Arich"},
+{"code":"345","hi":"कटेरा","en":"Katera"},
+{"code":"347","hi":"गरौठा","en":"Garautha"},
+{"code":"338","hi":"गुरसराय","en":"Gurasray"},
+{"code":"336","hi":"चिरगांव","en":"Chirgaon"},
+{"code":"335","hi":"झांसी","en":"Jhansi"},
+{"code":"343","hi":"तोड़ी फतेहपुर","en":"Tori Fatehpur"},
+{"code":"337","hi":"बरुवा सागर","en":"Baruva Sagar"},
+{"code":"342","hi":"बड़ागांव","en":"Baragaon"},
+{"code":"344","hi":"मंथ","en":"Manth"},
+{"code":"340","hi":"मऊरानीपुर","en":"Muranipur"},
+{"code":"346","hi":"रानीपुर","en":"Ranipur"},
+{"code":"339","hi":"समथर","en":"Samthar"}
+    ],
+    "857": [
+{"code":"341","hi":"अरीच","en":"Arich"},
+{"code":"345","hi":"कटेरा","en":"Katera"},
+{"code":"347","hi":"गरौठा","en":"Garautha"},
+{"code":"338","hi":"गुरसराय","en":"Gurasray"},
+{"code":"336","hi":"चिरगांव","en":"Chirgaon"},
+{"code":"335","hi":"झांसी","en":"Jhansi"},
+{"code":"343","hi":"तोड़ी फतेहपुर","en":"Tori Fatehpur"},
+{"code":"337","hi":"बरुवा सागर","en":"Baruva Sagar"},
+{"code":"342","hi":"बड़ागांव","en":"Baragaon"},
+{"code":"344","hi":"मंथ","en":"Manth"},
+{"code":"340","hi":"मऊरानीपुर","en":"Muranipur"},
+{"code":"346","hi":"रानीपुर","en":"Ranipur"},
+{"code":"339","hi":"समथर","en":"Samthar"}
+    ],
+    "858": [
+{"code":"341","hi":"अरीच","en":"Arich"},
+{"code":"345","hi":"कटेरा","en":"Katera"},
+{"code":"347","hi":"गरौठा","en":"Garautha"},
+{"code":"338","hi":"गुरसराय","en":"Gurasray"},
+{"code":"336","hi":"चिरगांव","en":"Chirgaon"},
+{"code":"335","hi":"झांसी","en":"Jhansi"},
+{"code":"343","hi":"तोड़ी फतेहपुर","en":"Tori Fatehpur"},
+{"code":"337","hi":"बरुवा सागर","en":"Baruva Sagar"},
+{"code":"342","hi":"बड़ागांव","en":"Baragaon"},
+{"code":"344","hi":"मंथ","en":"Manth"},
+{"code":"340","hi":"मऊरानीपुर","en":"Muranipur"},
+{"code":"346","hi":"रानीपुर","en":"Ranipur"},
+{"code":"339","hi":"समथर","en":"Samthar"}
+    ],
+    "859": [
+{"code":"341","hi":"अरीच","en":"Arich"},
+{"code":"345","hi":"कटेरा","en":"Katera"},
+{"code":"347","hi":"गरौठा","en":"Garautha"},
+{"code":"338","hi":"गुरसराय","en":"Gurasray"},
+{"code":"336","hi":"चिरगांव","en":"Chirgaon"},
+{"code":"335","hi":"झांसी","en":"Jhansi"},
+{"code":"343","hi":"तोड़ी फतेहपुर","en":"Tori Fatehpur"},
+{"code":"337","hi":"बरुवा सागर","en":"Baruva Sagar"},
+{"code":"342","hi":"बड़ागांव","en":"Baragaon"},
+{"code":"344","hi":"मंथ","en":"Manth"},
+{"code":"340","hi":"मऊरानीपुर","en":"Muranipur"},
+{"code":"346","hi":"रानीपुर","en":"Ranipur"},
+{"code":"339","hi":"समथर","en":"Samthar"}
+    ],
+    "860": [
+{"code":"341","hi":"अरीच","en":"Arich"},
+{"code":"345","hi":"कटेरा","en":"Katera"},
+{"code":"347","hi":"गरौठा","en":"Garautha"},
+{"code":"338","hi":"गुरसराय","en":"Gurasray"},
+{"code":"336","hi":"चिरगांव","en":"Chirgaon"},
+{"code":"335","hi":"झांसी","en":"Jhansi"},
+{"code":"343","hi":"तोड़ी फतेहपुर","en":"Tori Fatehpur"},
+{"code":"337","hi":"बरुवा सागर","en":"Baruva Sagar"},
+{"code":"342","hi":"बड़ागांव","en":"Baragaon"},
+{"code":"344","hi":"मंथ","en":"Manth"},
+{"code":"340","hi":"मऊरानीपुर","en":"Muranipur"},
+{"code":"346","hi":"रानीपुर","en":"Ranipur"},
+{"code":"339","hi":"समथर","en":"Samthar"}
+    ]
+  }
+}

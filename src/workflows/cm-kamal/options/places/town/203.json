@@ -1,0 +1,34 @@
+{
+  "tehsils": [
+{"code":"824","hi":"तिलोई","en":"Tiloi"},
+{"code":"912","hi":"मुसाफिरखाना","en":"Musaphirkhana"},
+{"code":"913","hi":"गौरीगंज","en":"Gauriganj"},
+{"code":"914","hi":"अमेठी","en":"Amethi"}
+  ],
+  "townBodies": {
+    "824": [
+{"code":"1008","hi":"अमेठी","en":"Amethi"},
+{"code":"1011","hi":"गौरीगंज","en":"Gauriganj"},
+{"code":"1010","hi":"जायस","en":"Jayas"},
+{"code":"1057","hi":"नगर पंचायत मुसाफिरखाना","en":"Nagar Panchayat Musaphirkhana"}
+    ],
+    "912": [
+{"code":"1008","hi":"अमेठी","en":"Amethi"},
+{"code":"1011","hi":"गौरीगंज","en":"Gauriganj"},
+{"code":"1010","hi":"जायस","en":"Jayas"},
+{"code":"1057","hi":"नगर पंचायत मुसाफिरखाना","en":"Nagar Panchayat Musaphirkhana"}
+    ],
+    "913": [
+{"code":"1008","hi":"अमेठी","en":"Amethi"},
+{"code":"1011","hi":"गौरीगंज","en":"Gauriganj"},
+{"code":"1010","hi":"जायस","en":"Jayas"},
+{"code":"1057","hi":"नगर पंचायत मुसाफिरखाना","en":"Nagar Panchayat Musaphirkhana"}
+    ],
+    "914": [
+{"code":"1008","hi":"अमेठी","en":"Amethi"},
+{"code":"1011","hi":"गौरीगंज","en":"Gauriganj"},
+{"code":"1010","hi":"जायस","en":"Jayas"},
+{"code":"1057","hi":"नगर पंचायत मुसाफिरखाना","en":"Nagar Panchayat Musaphirkhana"}
+    ]
+  }
+}

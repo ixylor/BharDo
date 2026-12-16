@@ -1,0 +1,71 @@
+{
+  "tehsils": [
+{"code":"1041","hi":"सरोजनी नगर","en":"Sarojni Nagar"},
+{"code":"819","hi":"मलिहाबाद","en":"Malihabad"},
+{"code":"820","hi":"बख्शी का तालाब","en":"Bakhshi Ka Talab"},
+{"code":"821","hi":"लखनऊ","en":"Lakhnu"},
+{"code":"822","hi":"मोहनलालगंज","en":"Mohanlalganj"}
+  ],
+  "townBodies": {
+    "819": [
+{"code":"440","hi":"इटौंजा","en":"Itaunja"},
+{"code":"441","hi":"काकोरी","en":"Kakori"},
+{"code":"443","hi":"गोसैगंज","en":"Gosaiganj"},
+{"code":"446","hi":"नागरम","en":"Nagram"},
+{"code":"1066","hi":"बंथरा नगर पंचायत","en":"Banthara Nagar Panchayat"},
+{"code":"447","hi":"बक्शी का तालाब","en":"Bakshi Ka Talab"},
+{"code":"445","hi":"मलिहाबाद","en":"Malihabad"},
+{"code":"442","hi":"महोना","en":"Mahona"},
+{"code":"1067","hi":"मोहनलालगंज","en":"Mohanlalganj"},
+{"code":"439","hi":"लखनऊ","en":"Lakhnu"}
+    ],
+    "820": [
+{"code":"440","hi":"इटौंजा","en":"Itaunja"},
+{"code":"441","hi":"काकोरी","en":"Kakori"},
+{"code":"443","hi":"गोसैगंज","en":"Gosaiganj"},
+{"code":"446","hi":"नागरम","en":"Nagram"},
+{"code":"1066","hi":"बंथरा नगर पंचायत","en":"Banthara Nagar Panchayat"},
+{"code":"447","hi":"बक्शी का तालाब","en":"Bakshi Ka Talab"},
+{"code":"445","hi":"मलिहाबाद","en":"Malihabad"},
+{"code":"442","hi":"महोना","en":"Mahona"},
+{"code":"1067","hi":"मोहनलालगंज","en":"Mohanlalganj"},
+{"code":"439","hi":"लखनऊ","en":"Lakhnu"}
+    ],
+    "821": [
+{"code":"440","hi":"इटौंजा","en":"Itaunja"},
+{"code":"441","hi":"काकोरी","en":"Kakori"},
+{"code":"443","hi":"गोसैगंज","en":"Gosaiganj"},
+{"code":"446","hi":"नागरम","en":"Nagram"},
+{"code":"1066","hi":"बंथरा नगर पंचायत","en":"Banthara Nagar Panchayat"},
+{"code":"447","hi":"बक्शी का तालाब","en":"Bakshi Ka Talab"},
+{"code":"445","hi":"मलिहाबाद","en":"Malihabad"},
+{"code":"442","hi":"महोना","en":"Mahona"},
+{"code":"1067","hi":"मोहनलालगंज","en":"Mohanlalganj"},
+{"code":"439","hi":"लखनऊ","en":"Lakhnu"}
+    ],
+    "822": [
+{"code":"440","hi":"इटौंजा","en":"Itaunja"},
+{"code":"441","hi":"काकोरी","en":"Kakori"},
+{"code":"443","hi":"गोसैगंज","en":"Gosaiganj"},
+{"code":"446","hi":"नागरम","en":"Nagram"},
+{"code":"1066","hi":"बंथरा नगर पंचायत","en":"Banthara Nagar Panchayat"},
+{"code":"447","hi":"बक्शी का तालाब","en":"Bakshi Ka Talab"},
+{"code":"445","hi":"मलिहाबाद","en":"Malihabad"},
+{"code":"442","hi":"महोना","en":"Mahona"},
+{"code":"1067","hi":"मोहनलालगंज","en":"Mohanlalganj"},
+{"code":"439","hi":"लखनऊ","en":"Lakhnu"}
+    ],
+    "1041": [
+{"code":"440","hi":"इटौंजा","en":"Itaunja"},
+{"code":"441","hi":"काकोरी","en":"Kakori"},
+{"code":"443","hi":"गोसैगंज","en":"Gosaiganj"},
+{"code":"446","hi":"नागरम","en":"Nagram"},
+{"code":"1066","hi":"बंथरा नगर पंचायत","en":"Banthara Nagar Panchayat"},
+{"code":"447","hi":"बक्शी का तालाब","en":"Bakshi Ka Talab"},
+{"code":"445","hi":"मलिहाबाद","en":"Malihabad"},
+{"code":"442","hi":"महोना","en":"Mahona"},
+{"code":"1067","hi":"मोहनलालगंज","en":"Mohanlalganj"},
+{"code":"439","hi":"लखनऊ","en":"Lakhnu"}
+    ]
+  }
+}

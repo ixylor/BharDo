@@ -1,0 +1,27 @@
+{
+  "tehsils": [
+{"code":"1035","hi":"राजा तालाब","en":"Raja Talab"},
+{"code":"995","hi":"पिण्डरा","en":"Pindara"},
+{"code":"996","hi":"सदर","en":"Sadar"}
+  ],
+  "townBodies": {
+    "995": [
+{"code":"603","hi":"गंगापुर","en":"Gangapur"},
+{"code":"602","hi":"रामनगर","en":"Ramnagar"},
+{"code":"601","hi":"वाराणसी","en":"Varansi"},
+{"code":"2015","hi":"सुजबदा","en":"Sujabda"}
+    ],
+    "996": [
+{"code":"603","hi":"गंगापुर","en":"Gangapur"},
+{"code":"602","hi":"रामनगर","en":"Ramnagar"},
+{"code":"601","hi":"वाराणसी","en":"Varansi"},
+{"code":"2015","hi":"सुजबदा","en":"Sujabda"}
+    ],
+    "1035": [
+{"code":"603","hi":"गंगापुर","en":"Gangapur"},
+{"code":"602","hi":"रामनगर","en":"Ramnagar"},
+{"code":"601","hi":"वाराणसी","en":"Varansi"},
+{"code":"2015","hi":"सुजबदा","en":"Sujabda"}
+    ]
+  }
+}

@@ -103,7 +103,7 @@ test("creates a new rural EPIC record from piped input and stores canonical Hind
   assert.equal(record.address.current.district.hi, "लखनऊ");
   assert.equal(record.address.current.tehsil.hi, "नमूना तहसील");
   assert.equal(record.address.current.block.hi, "नमूना ब्लॉक");
-  assert.equal(record.address.current.village.hi, "फ़र्ज़ी गाँव".normalize("NFC"));
+  assert.equal(record.address.current.village.hi, "फ़र्ज़ी गाँव");
   assert.doesNotMatch(result.output, /\p{Script=Devanagari}/u);
   assert.deepEqual(record.name, { firstName: "Sima", middleName: "Devi", lastName: "Example" });
   assert.equal(record.documents.aadhaar.name, "Sima Devi Example");
@@ -388,7 +388,7 @@ test("a hung public request times out and the interview retries it once", async 
   assert.ok(log[1].at - log[0].at >= 4900);
 });
 
-test("the interview prefers bundled lists, refreshes from the fixture, and keeps the cache outside the form", async (t) => {
+test("the interview uses bundled, cached, live and typed options in order and refresh bypasses stored lists", async (t) => {
   const s = await workspace(t);
   const options = join(s.cwd, "src", "workflows", "cm-kamal", "options", "sectors.json");
   const bundled = JSON.stringify({ sectors: [{ code: "99", hi: "नमूना", en: "Bundled sector" }] });
@@ -413,7 +413,7 @@ test("the interview prefers bundled lists, refreshes from the fixture, and keeps
   assert.equal((await edit("bundled-again", "1")).form.codes.sector, "99");
   assert.equal(s.fixture.publicRequests.length, 1);
 
-  await rm(options);
+  await writeFile(options, '{"sectors":[]}');
   s.fixture.setPublicFailure(true);
   assert.equal((await edit("cached", "1")).form.codes.sector, "1");
   assert.equal(s.fixture.publicRequests.length, 1);
@@ -421,6 +421,35 @@ test("the interview prefers bundled lists, refreshes from the fixture, and keeps
   assert.equal(typed.form.sector, "Temporary sector");
   assert.equal(typed.form.codes.sector, undefined);
   assert.equal(s.fixture.publicRequests.length, 3);
+
+  const cache = join(s.cwd, "data", "cache");
+  const [saved] = await readdir(cache);
+  await writeFile(join(cache, saved), JSON.stringify({ time: Date.now(), options: [] }));
+  s.fixture.setPublicFailure(false);
+  assert.equal((await edit("empty-stored-lists", "1")).form.codes.sector, "1");
+  assert.equal(s.fixture.publicRequests.length, 4);
+});
+
+test("a bundled district and its tehsils are picked without a public request or reading another district", async (t) => {
+  const s = await workspace(t);
+  const places = "src/workflows/cm-kamal/options/places";
+  const target = join(s.cwd, places);
+  await mkdir(join(target, "rural"), { recursive: true });
+  await cp(join(root, places, "index.json"), join(target, "index.json"));
+  await cp(join(root, places, "rural", "198.json"), join(target, "rural", "198.json"));
+  await writeFile(join(target, "rural", "160.json"), "invalid JSON");
+  const record = await fullRecord();
+  delete record.address.current.district;
+  delete record.address.current.tehsil;
+  await s.store("bundled-district", record);
+  const picked = await s.run(["bundled-district"], ["Bhadohi", "1", "Bhadohi", "Abhauli", "Surahan", "1"]);
+  assert.equal(picked.status, 0, picked.output);
+  const { address, forms } = await s.read("bundled-district");
+  assert.deepEqual(address.current.district, { hi: "भदोही", en: "Bhadohi" });
+  assert.deepEqual(address.current.tehsil, { hi: "भदोही", en: "Bhadohi" });
+  assert.deepEqual(address.current.village, { hi: "सुरहन", en: "Surhan" });
+  assert.equal(forms["cm-kamal"].codes.district, "198");
+  assert.equal(s.fixture.publicRequests.length, 0);
 });
 
 test("a saved public address cache from before the move still works", async (t) => {

@@ -3,7 +3,7 @@ import { mkdir, readFile, rename, unlink, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import "./option-text.js";
 
-const { bilingual, matchStored, normalText } = globalThis.BharDo.optionTools;
+const { bilingual, cleanLabel, matchStored, normalText } = globalThis.BharDo.optionTools;
 const files = new Map();
 const lifetime = 30 * 24 * 60 * 60 * 1000;
 const segment = (value) => typeof value === "string" && /^[a-z0-9_-]+$/i.test(value);
@@ -65,7 +65,7 @@ async function readCache(path) {
     const age = Date.now() - time;
     if (age >= 0 && age < lifetime && Array.isArray(options) && options.length &&
         options.every((option) => bilingual(option) && typeof (option.code ?? option.value) === "string")) {
-      return options.map(({ code, value, hi, en }) => ({ code: code ?? value, hi: normalText(hi), en: normalText(en) }));
+      return options.map(({ code, value, hi, en }) => ({ code: code ?? value, hi: cleanLabel(hi), en: cleanLabel(en) }));
     }
   } catch {
     // An unavailable cache is a miss.
@@ -104,7 +104,7 @@ export function openOptions(form, { refresh = false, directory = resolve("data",
   function cachePath(field, { parentCodes, choices }) {
     const keys = Object.hasOwn(ancestors, field) ? ancestors[field] : Object.keys(parentCodes).sort();
     const identity = keys
-      .map((key) => [key, parentCodes[key], choices[key]?.hi]);
+      .map((key) => [key, parentCodes[key], choices[key]?.hi && normalText(choices[key].hi)]);
     return cacheFile([form.id, field, identity]);
   }
 

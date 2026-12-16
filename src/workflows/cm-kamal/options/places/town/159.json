@@ -1,0 +1,42 @@
+{
+  "tehsils": [
+{"code":"830","hi":"कायमगंज","en":"Kayamganj"},
+{"code":"831","hi":"अमृतपुर","en":"Amritpur"},
+{"code":"832","hi":"र्फरुखाबाद","en":"Rpharukhabad"}
+  ],
+  "townBodies": {
+    "830": [
+{"code":"282","hi":"कमालगंज","en":"Kamalganj"},
+{"code":"284","hi":"कम्पिल","en":"Kampil"},
+{"code":"280","hi":"कायमगंज","en":"Kayamganj"},
+{"code":"2050","hi":"खिमसेपुर","en":"Khimsepur"},
+{"code":"1082","hi":"नवाबगंज","en":"Navabganj"},
+{"code":"281","hi":"फर्रुखाबाद","en":"Pharrukhabad"},
+{"code":"285","hi":"मोहम्मदाबाद","en":"Mohammadabad"},
+{"code":"283","hi":"शमसाबाद","en":"Shamsabad"},
+{"code":"2077","hi":"संकिसा बसंतपुर","en":"Sankisa Basantpur"}
+    ],
+    "831": [
+{"code":"282","hi":"कमालगंज","en":"Kamalganj"},
+{"code":"284","hi":"कम्पिल","en":"Kampil"},
+{"code":"280","hi":"कायमगंज","en":"Kayamganj"},
+{"code":"2050","hi":"खिमसेपुर","en":"Khimsepur"},
+{"code":"1082","hi":"नवाबगंज","en":"Navabganj"},
+{"code":"281","hi":"फर्रुखाबाद","en":"Pharrukhabad"},
+{"code":"285","hi":"मोहम्मदाबाद","en":"Mohammadabad"},
+{"code":"283","hi":"शमसाबाद","en":"Shamsabad"},
+{"code":"2077","hi":"संकिसा बसंतपुर","en":"Sankisa Basantpur"}
+    ],
+    "832": [
+{"code":"282","hi":"कमालगंज","en":"Kamalganj"},
+{"code":"284","hi":"कम्पिल","en":"Kampil"},
+{"code":"280","hi":"कायमगंज","en":"Kayamganj"},
+{"code":"2050","hi":"खिमसेपुर","en":"Khimsepur"},
+{"code":"1082","hi":"नवाबगंज","en":"Navabganj"},
+{"code":"281","hi":"फर्रुखाबाद","en":"Pharrukhabad"},
+{"code":"285","hi":"मोहम्मदाबाद","en":"Mohammadabad"},
+{"code":"283","hi":"शमसाबाद","en":"Shamsabad"},
+{"code":"2077","hi":"संकिसा बसंतपुर","en":"Sankisa Basantpur"}
+    ]
+  }
+}

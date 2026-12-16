@@ -1,0 +1,33 @@
+{
+  "tehsils": [
+{"code":"742","hi":"दादरी","en":"Dadri"},
+{"code":"743","hi":"सदर तहसील","en":"Sadar Tahsil"},
+{"code":"744","hi":"जेवर","en":"Jevar"}
+  ],
+  "townBodies": {
+    "742": [
+{"code":"66","hi":"जहांगीरपुर","en":"Jahangirpur"},
+{"code":"65","hi":"जेवर","en":"Jevar"},
+{"code":"62","hi":"दनकौर","en":"Dankaur"},
+{"code":"61","hi":"दादरी","en":"Dadri"},
+{"code":"64","hi":"बिलासपुर","en":"Bilaspur"},
+{"code":"63","hi":"रबुपुरा","en":"Rabupura"}
+    ],
+    "743": [
+{"code":"66","hi":"जहांगीरपुर","en":"Jahangirpur"},
+{"code":"65","hi":"जेवर","en":"Jevar"},
+{"code":"62","hi":"दनकौर","en":"Dankaur"},
+{"code":"61","hi":"दादरी","en":"Dadri"},
+{"code":"64","hi":"बिलासपुर","en":"Bilaspur"},
+{"code":"63","hi":"रबुपुरा","en":"Rabupura"}
+    ],
+    "744": [
+{"code":"66","hi":"जहांगीरपुर","en":"Jahangirpur"},
+{"code":"65","hi":"जेवर","en":"Jevar"},
+{"code":"62","hi":"दनकौर","en":"Dankaur"},
+{"code":"61","hi":"दादरी","en":"Dadri"},
+{"code":"64","hi":"बिलासपुर","en":"Bilaspur"},
+{"code":"63","hi":"रबुपुरा","en":"Rabupura"}
+    ]
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "tehsils": [
+{"code":"975","hi":"बेल्थरा रोड","en":"Belthara Rod"},
+{"code":"976","hi":"सिकन्दरपुर","en":"Sikandarpur"},
+{"code":"977","hi":"रसड़ा","en":"Rasra"},
+{"code":"978","hi":"बलिया सदर","en":"Baliya Sadar"},
+{"code":"979","hi":"बाँसडीह","en":"Bansadih"},
+{"code":"980","hi":"बैरिया","en":"Bairiya"}
+  ],
+  "townBodies": {
+    "975": [
+{"code":"582","hi":"चित्बदागाँव","en":"Chitbadagaon"},
+{"code":"1091","hi":"नागराा","en":"Nagraa"},
+{"code":"587","hi":"बंस्दिः","en":"Bansdih"},
+{"code":"581","hi":"बलिया","en":"Baliya"},
+{"code":"583","hi":"बेल्थारा रोड","en":"Belthara Rod"},
+{"code":"1063","hi":"बैरिया","en":"Bairiya"},
+{"code":"586","hi":"मनियर","en":"Maniyar"},
+{"code":"2005","hi":"रसतर कल","en":"Rastar Kal"},
+{"code":"580","hi":"रसरा","en":"Rasra"},
+{"code":"585","hi":"रेवती","en":"Revti"},
+{"code":"584","hi":"सहतवार","en":"Sahatvar"},
+{"code":"588","hi":"सिकंदरपुर","en":"Sikandarpur"}
+    ],
+    "976": [
+{"code":"582","hi":"चित्बदागाँव","en":"Chitbadagaon"},
+{"code":"1091","hi":"नागराा","en":"Nagraa"},
+{"code":"587","hi":"बंस्दिः","en":"Bansdih"},
+{"code":"581","hi":"बलिया","en":"Baliya"},
+{"code":"583","hi":"बेल्थारा रोड","en":"Belthara Rod"},
+{"code":"1063","hi":"बैरिया","en":"Bairiya"},
+{"code":"586","hi":"मनियर","en":"Maniyar"},
+{"code":"2005","hi":"रसतर कल","en":"Rastar Kal"},
+{"code":"580","hi":"रसरा","en":"Rasra"},
+{"code":"585","hi":"रेवती","en":"Revti"},
+{"code":"584","hi":"सहतवार","en":"Sahatvar"},
+{"code":"588","hi":"सिकंदरपुर","en":"Sikandarpur"}
+    ],
+    "977": [
+{"code":"582","hi":"चित्बदागाँव","en":"Chitbadagaon"},
+{"code":"1091","hi":"नागराा","en":"Nagraa"},
+{"code":"587","hi":"बंस्दिः","en":"Bansdih"},
+{"code":"581","hi":"बलिया","en":"Baliya"},
+{"code":"583","hi":"बेल्थारा रोड","en":"Belthara Rod"},
+{"code":"1063","hi":"बैरिया","en":"Bairiya"},
+{"code":"586","hi":"मनियर","en":"Maniyar"},
+{"code":"2005","hi":"रसतर कल","en":"Rastar Kal"},
+{"code":"580","hi":"रसरा","en":"Rasra"},
+{"code":"585","hi":"रेवती","en":"Revti"},
+{"code":"584","hi":"सहतवार","en":"Sahatvar"},
+{"code":"588","hi":"सिकंदरपुर","en":"Sikandarpur"}
+    ],
+    "978": [
+{"code":"582","hi":"चित्बदागाँव","en":"Chitbadagaon"},
+{"code":"1091","hi":"नागराा","en":"Nagraa"},
+{"code":"587","hi":"बंस्दिः","en":"Bansdih"},
+{"code":"581","hi":"बलिया","en":"Baliya"},
+{"code":"583","hi":"बेल्थारा रोड","en":"Belthara Rod"},
+{"code":"1063","hi":"बैरिया","en":"Bairiya"},
+{"code":"586","hi":"मनियर","en":"Maniyar"},
+{"code":"2005","hi":"रसतर कल","en":"Rastar Kal"},
+{"code":"580","hi":"रसरा","en":"Rasra"},
+{"code":"585","hi":"रेवती","en":"Revti"},
+{"code":"584","hi":"सहतवार","en":"Sahatvar"},
+{"code":"588","hi":"सिकंदरपुर","en":"Sikandarpur"}
+    ],
+    "979": [
+{"code":"582","hi":"चित्बदागाँव","en":"Chitbadagaon"},
+{"code":"1091","hi":"नागराा","en":"Nagraa"},
+{"code":"587","hi":"बंस्दिः","en":"Bansdih"},
+{"code":"581","hi":"बलिया","en":"Baliya"},
+{"code":"583","hi":"बेल्थारा रोड","en":"Belthara Rod"},
+{"code":"1063","hi":"बैरिया","en":"Bairiya"},
+{"code":"586","hi":"मनियर","en":"Maniyar"},
+{"code":"2005","hi":"रसतर कल","en":"Rastar Kal"},
+{"code":"580","hi":"रसरा","en":"Rasra"},
+{"code":"585","hi":"रेवती","en":"Revti"},
+{"code":"584","hi":"सहतवार","en":"Sahatvar"},
+{"code":"588","hi":"सिकंदरपुर","en":"Sikandarpur"}
+    ],
+    "980": [
+{"code":"582","hi":"चित्बदागाँव","en":"Chitbadagaon"},
+{"code":"1091","hi":"नागराा","en":"Nagraa"},
+{"code":"587","hi":"बंस्दिः","en":"Bansdih"},
+{"code":"581","hi":"बलिया","en":"Baliya"},
+{"code":"583","hi":"बेल्थारा रोड","en":"Belthara Rod"},
+{"code":"1063","hi":"बैरिया","en":"Bairiya"},
+{"code":"586","hi":"मनियर","en":"Maniyar"},
+{"code":"2005","hi":"रसतर कल","en":"Rastar Kal"},
+{"code":"580","hi":"रसरा","en":"Rasra"},
+{"code":"585","hi":"रेवती","en":"Revti"},
+{"code":"584","hi":"सहतवार","en":"Sahatvar"},
+{"code":"588","hi":"सिकंदरपुर","en":"Sikandarpur"}
+    ]
+  }
+}

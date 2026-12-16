@@ -1,0 +1,54 @@
+{
+  "tehsils": [
+{"code":"1056","hi":"नौगावां सादात","en":"Naugavan Sadat"},
+{"code":"729","hi":"धनौरा","en":"Dhanaura"},
+{"code":"730","hi":"अमरोहा","en":"Amroha"},
+{"code":"731","hi":"हसनपुर","en":"Hasanpur"}
+  ],
+  "townBodies": {
+    "729": [
+{"code":"106","hi":"अमरोहा","en":"Amroha"},
+{"code":"112","hi":"उझारी","en":"Ujhari"},
+{"code":"111","hi":"गजरौला","en":"Gajraula"},
+{"code":"110","hi":"जोया","en":"Joya"},
+{"code":"108","hi":"धनौरा","en":"Dhanaura"},
+{"code":"113","hi":"नौगावां सादत","en":"Naugavan Sadat"},
+{"code":"109","hi":"बछरावां","en":"Bachhravan"},
+{"code":"2001","hi":"सैयद नगली","en":"Saiyad Nagli"},
+{"code":"107","hi":"हसनपुर","en":"Hasanpur"}
+    ],
+    "730": [
+{"code":"106","hi":"अमरोहा","en":"Amroha"},
+{"code":"112","hi":"उझारी","en":"Ujhari"},
+{"code":"111","hi":"गजरौला","en":"Gajraula"},
+{"code":"110","hi":"जोया","en":"Joya"},
+{"code":"108","hi":"धनौरा","en":"Dhanaura"},
+{"code":"113","hi":"नौगावां सादत","en":"Naugavan Sadat"},
+{"code":"109","hi":"बछरावां","en":"Bachhravan"},
+{"code":"2001","hi":"सैयद नगली","en":"Saiyad Nagli"},
+{"code":"107","hi":"हसनपुर","en":"Hasanpur"}
+    ],
+    "731": [
+{"code":"106","hi":"अमरोहा","en":"Amroha"},
+{"code":"112","hi":"उझारी","en":"Ujhari"},
+{"code":"111","hi":"गजरौला","en":"Gajraula"},
+{"code":"110","hi":"जोया","en":"Joya"},
+{"code":"108","hi":"धनौरा","en":"Dhanaura"},
+{"code":"113","hi":"नौगावां सादत","en":"Naugavan Sadat"},
+{"code":"109","hi":"बछरावां","en":"Bachhravan"},
+{"code":"2001","hi":"सैयद नगली","en":"Saiyad Nagli"},
+{"code":"107","hi":"हसनपुर","en":"Hasanpur"}
+    ],
+    "1056": [
+{"code":"106","hi":"अमरोहा","en":"Amroha"},
+{"code":"112","hi":"उझारी","en":"Ujhari"},
+{"code":"111","hi":"गजरौला","en":"Gajraula"},
+{"code":"110","hi":"जोया","en":"Joya"},
+{"code":"108","hi":"धनौरा","en":"Dhanaura"},
+{"code":"113","hi":"नौगावां सादत","en":"Naugavan Sadat"},
+{"code":"109","hi":"बछरावां","en":"Bachhravan"},
+{"code":"2001","hi":"सैयद नगली","en":"Saiyad Nagli"},
+{"code":"107","hi":"हसनपुर","en":"Hasanpur"}
+    ]
+  }
+}

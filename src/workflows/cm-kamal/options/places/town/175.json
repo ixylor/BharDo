@@ -1,0 +1,102 @@
+{
+  "tehsils": [
+{"code":"888","hi":"सोरांव","en":"Soranv"},
+{"code":"889","hi":"फूलपुर","en":"Phulpur"},
+{"code":"890","hi":"सदर","en":"Sadar"},
+{"code":"891","hi":"बारा","en":"Bara"},
+{"code":"892","hi":"करछना","en":"Karachhna"},
+{"code":"893","hi":"हंडिया","en":"Handiya"},
+{"code":"894","hi":"मेजा","en":"Meja"},
+{"code":"895","hi":"कोरांव","en":"Koranv"}
+  ],
+  "townBodies": {
+    "888": [
+{"code":"385","hi":"अलाहाबाद","en":"Alahabad"},
+{"code":"391","hi":"कोराओं","en":"Koraon"},
+{"code":"389","hi":"फूलपुर","en":"Phulpur"},
+{"code":"393","hi":"भारतगंज","en":"Bharatganj"},
+{"code":"394","hi":"माऊएमा","en":"Mauema"},
+{"code":"387","hi":"लालगोपाल गंज","en":"Lalgopal Ganj"},
+{"code":"390","hi":"शंकर गढ़","en":"Shankar Garh"},
+{"code":"386","hi":"सिरसा","en":"Sirsa"},
+{"code":"392","hi":"हंडिया","en":"Handiya"}
+    ],
+    "889": [
+{"code":"385","hi":"अलाहाबाद","en":"Alahabad"},
+{"code":"391","hi":"कोराओं","en":"Koraon"},
+{"code":"389","hi":"फूलपुर","en":"Phulpur"},
+{"code":"393","hi":"भारतगंज","en":"Bharatganj"},
+{"code":"394","hi":"माऊएमा","en":"Mauema"},
+{"code":"387","hi":"लालगोपाल गंज","en":"Lalgopal Ganj"},
+{"code":"390","hi":"शंकर गढ़","en":"Shankar Garh"},
+{"code":"386","hi":"सिरसा","en":"Sirsa"},
+{"code":"392","hi":"हंडिया","en":"Handiya"}
+    ],
+    "890": [
+{"code":"385","hi":"अलाहाबाद","en":"Alahabad"},
+{"code":"391","hi":"कोराओं","en":"Koraon"},
+{"code":"389","hi":"फूलपुर","en":"Phulpur"},
+{"code":"393","hi":"भारतगंज","en":"Bharatganj"},
+{"code":"394","hi":"माऊएमा","en":"Mauema"},
+{"code":"387","hi":"लालगोपाल गंज","en":"Lalgopal Ganj"},
+{"code":"390","hi":"शंकर गढ़","en":"Shankar Garh"},
+{"code":"386","hi":"सिरसा","en":"Sirsa"},
+{"code":"392","hi":"हंडिया","en":"Handiya"}
+    ],
+    "891": [
+{"code":"385","hi":"अलाहाबाद","en":"Alahabad"},
+{"code":"391","hi":"कोराओं","en":"Koraon"},
+{"code":"389","hi":"फूलपुर","en":"Phulpur"},
+{"code":"393","hi":"भारतगंज","en":"Bharatganj"},
+{"code":"394","hi":"माऊएमा","en":"Mauema"},
+{"code":"387","hi":"लालगोपाल गंज","en":"Lalgopal Ganj"},
+{"code":"390","hi":"शंकर गढ़","en":"Shankar Garh"},
+{"code":"386","hi":"सिरसा","en":"Sirsa"},
+{"code":"392","hi":"हंडिया","en":"Handiya"}
+    ],
+    "892": [
+{"code":"385","hi":"अलाहाबाद","en":"Alahabad"},
+{"code":"391","hi":"कोराओं","en":"Koraon"},
+{"code":"389","hi":"फूलपुर","en":"Phulpur"},
+{"code":"393","hi":"भारतगंज","en":"Bharatganj"},
+{"code":"394","hi":"माऊएमा","en":"Mauema"},
+{"code":"387","hi":"लालगोपाल गंज","en":"Lalgopal Ganj"},
+{"code":"390","hi":"शंकर गढ़","en":"Shankar Garh"},
+{"code":"386","hi":"सिरसा","en":"Sirsa"},
+{"code":"392","hi":"हंडिया","en":"Handiya"}
+    ],
+    "893": [
+{"code":"385","hi":"अलाहाबाद","en":"Alahabad"},
+{"code":"391","hi":"कोराओं","en":"Koraon"},
+{"code":"389","hi":"फूलपुर","en":"Phulpur"},
+{"code":"393","hi":"भारतगंज","en":"Bharatganj"},
+{"code":"394","hi":"माऊएमा","en":"Mauema"},
+{"code":"387","hi":"लालगोपाल गंज","en":"Lalgopal Ganj"},
+{"code":"390","hi":"शंकर गढ़","en":"Shankar Garh"},
+{"code":"386","hi":"सिरसा","en":"Sirsa"},
+{"code":"392","hi":"हंडिया","en":"Handiya"}
+    ],
+    "894": [
+{"code":"385","hi":"अलाहाबाद","en":"Alahabad"},
+{"code":"391","hi":"कोराओं","en":"Koraon"},
+{"code":"389","hi":"फूलपुर","en":"Phulpur"},
+{"code":"393","hi":"भारतगंज","en":"Bharatganj"},
+{"code":"394","hi":"माऊएमा","en":"Mauema"},
+{"code":"387","hi":"लालगोपाल गंज","en":"Lalgopal Ganj"},
+{"code":"390","hi":"शंकर गढ़","en":"Shankar Garh"},
+{"code":"386","hi":"सिरसा","en":"Sirsa"},
+{"code":"392","hi":"हंडिया","en":"Handiya"}
+    ],
+    "895": [
+{"code":"385","hi":"अलाहाबाद","en":"Alahabad"},
+{"code":"391","hi":"कोराओं","en":"Koraon"},
+{"code":"389","hi":"फूलपुर","en":"Phulpur"},
+{"code":"393","hi":"भारतगंज","en":"Bharatganj"},
+{"code":"394","hi":"माऊएमा","en":"Mauema"},
+{"code":"387","hi":"लालगोपाल गंज","en":"Lalgopal Ganj"},
+{"code":"390","hi":"शंकर गढ़","en":"Shankar Garh"},
+{"code":"386","hi":"सिरसा","en":"Sirsa"},
+{"code":"392","hi":"हंडिया","en":"Handiya"}
+    ]
+  }
+}

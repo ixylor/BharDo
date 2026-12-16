@@ -1,0 +1,96 @@
+{
+  "tehsils": [
+{"code":"765","hi":"एत्मादपुर","en":"Etmadpur"},
+{"code":"766","hi":"आगरा","en":"Agra"},
+{"code":"767","hi":"किरावली","en":"Kiravli"},
+{"code":"768","hi":"खेरागढ़","en":"Kheragarh"},
+{"code":"769","hi":"फतेहाबाद","en":"Phatehabad"},
+{"code":"770","hi":"बाह","en":"Bah"}
+  ],
+  "townBodies": {
+    "765": [
+{"code":"238","hi":"अछनेरा","en":"Achhnera"},
+{"code":"233","hi":"आगरा","en":"Agra"},
+{"code":"236","hi":"इत्मदपुर","en":"Itmadpur"},
+{"code":"241","hi":"किरावली","en":"Kiravli"},
+{"code":"242","hi":"खैरागढ़","en":"Khairagarh"},
+{"code":"243","hi":"जगनेर","en":"Jagner"},
+{"code":"244","hi":"दयालबाघ","en":"Dayalbagh"},
+{"code":"239","hi":"पिनाहट","en":"Pinahat"},
+{"code":"234","hi":"फतेहपुर सिकरी","en":"Fatehpur Sikri"},
+{"code":"240","hi":"फतेहाबाद","en":"Phatehabad"},
+{"code":"237","hi":"बाह","en":"Bah"},
+{"code":"235","hi":"शमशाबाद","en":"Shamshabad"}
+    ],
+    "766": [
+{"code":"238","hi":"अछनेरा","en":"Achhnera"},
+{"code":"233","hi":"आगरा","en":"Agra"},
+{"code":"236","hi":"इत्मदपुर","en":"Itmadpur"},
+{"code":"241","hi":"किरावली","en":"Kiravli"},
+{"code":"242","hi":"खैरागढ़","en":"Khairagarh"},
+{"code":"243","hi":"जगनेर","en":"Jagner"},
+{"code":"244","hi":"दयालबाघ","en":"Dayalbagh"},
+{"code":"239","hi":"पिनाहट","en":"Pinahat"},
+{"code":"234","hi":"फतेहपुर सिकरी","en":"Fatehpur Sikri"},
+{"code":"240","hi":"फतेहाबाद","en":"Phatehabad"},
+{"code":"237","hi":"बाह","en":"Bah"},
+{"code":"235","hi":"शमशाबाद","en":"Shamshabad"}
+    ],
+    "767": [
+{"code":"238","hi":"अछनेरा","en":"Achhnera"},
+{"code":"233","hi":"आगरा","en":"Agra"},
+{"code":"236","hi":"इत्मदपुर","en":"Itmadpur"},
+{"code":"241","hi":"किरावली","en":"Kiravli"},
+{"code":"242","hi":"खैरागढ़","en":"Khairagarh"},
+{"code":"243","hi":"जगनेर","en":"Jagner"},
+{"code":"244","hi":"दयालबाघ","en":"Dayalbagh"},
+{"code":"239","hi":"पिनाहट","en":"Pinahat"},
+{"code":"234","hi":"फतेहपुर सिकरी","en":"Fatehpur Sikri"},
+{"code":"240","hi":"फतेहाबाद","en":"Phatehabad"},
+{"code":"237","hi":"बाह","en":"Bah"},
+{"code":"235","hi":"शमशाबाद","en":"Shamshabad"}
+    ],
+    "768": [
+{"code":"238","hi":"अछनेरा","en":"Achhnera"},
+{"code":"233","hi":"आगरा","en":"Agra"},
+{"code":"236","hi":"इत्मदपुर","en":"Itmadpur"},
+{"code":"241","hi":"किरावली","en":"Kiravli"},
+{"code":"242","hi":"खैरागढ़","en":"Khairagarh"},
+{"code":"243","hi":"जगनेर","en":"Jagner"},
+{"code":"244","hi":"दयालबाघ","en":"Dayalbagh"},
+{"code":"239","hi":"पिनाहट","en":"Pinahat"},
+{"code":"234","hi":"फतेहपुर सिकरी","en":"Fatehpur Sikri"},
+{"code":"240","hi":"फतेहाबाद","en":"Phatehabad"},
+{"code":"237","hi":"बाह","en":"Bah"},
+{"code":"235","hi":"शमशाबाद","en":"Shamshabad"}
+    ],
+    "769": [
+{"code":"238","hi":"अछनेरा","en":"Achhnera"},
+{"code":"233","hi":"आगरा","en":"Agra"},
+{"code":"236","hi":"इत्मदपुर","en":"Itmadpur"},
+{"code":"241","hi":"किरावली","en":"Kiravli"},
+{"code":"242","hi":"खैरागढ़","en":"Khairagarh"},
+{"code":"243","hi":"जगनेर","en":"Jagner"},
+{"code":"244","hi":"दयालबाघ","en":"Dayalbagh"},
+{"code":"239","hi":"पिनाहट","en":"Pinahat"},
+{"code":"234","hi":"फतेहपुर सिकरी","en":"Fatehpur Sikri"},
+{"code":"240","hi":"फतेहाबाद","en":"Phatehabad"},
+{"code":"237","hi":"बाह","en":"Bah"},
+{"code":"235","hi":"शमशाबाद","en":"Shamshabad"}
+    ],
+    "770": [
+{"code":"238","hi":"अछनेरा","en":"Achhnera"},
+{"code":"233","hi":"आगरा","en":"Agra"},
+{"code":"236","hi":"इत्मदपुर","en":"Itmadpur"},
+{"code":"241","hi":"किरावली","en":"Kiravli"},
+{"code":"242","hi":"खैरागढ़","en":"Khairagarh"},
+{"code":"243","hi":"जगनेर","en":"Jagner"},
+{"code":"244","hi":"दयालबाघ","en":"Dayalbagh"},
+{"code":"239","hi":"पिनाहट","en":"Pinahat"},
+{"code":"234","hi":"फतेहपुर सिकरी","en":"Fatehpur Sikri"},
+{"code":"240","hi":"फतेहाबाद","en":"Phatehabad"},
+{"code":"237","hi":"बाह","en":"Bah"},
+{"code":"235","hi":"शमशाबाद","en":"Shamshabad"}
+    ]
+  }
+}

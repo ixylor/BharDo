@@ -1,0 +1,84 @@
+{
+  "tehsils": [
+{"code":"823","hi":"महराजगंज","en":"Mahrajganj"},
+{"code":"825","hi":"रायबरेली","en":"Rayabreli"},
+{"code":"826","hi":"लाल गंज","en":"Lal Ganj"},
+{"code":"827","hi":"डलमऊ","en":"Dalmu"},
+{"code":"828","hi":"ऊँचाहार","en":"Unchahar"},
+{"code":"829","hi":"सलोन","en":"Salon"}
+  ],
+  "townBodies": {
+    "823": [
+{"code":"404","hi":"उन्चाहर","en":"Unchahar"},
+{"code":"406","hi":"दल्माऊ","en":"Dalmau"},
+{"code":"2052","hi":"नसीराबाद","en":"Nasirabad"},
+{"code":"471","hi":"परसदेपुर","en":"Parasdepur"},
+{"code":"403","hi":"बछरावां","en":"Bachhravan"},
+{"code":"405","hi":"महराजगंज","en":"Mahrajganj"},
+{"code":"402","hi":"रायबरेली","en":"Rayabreli"},
+{"code":"407","hi":"लालगंज","en":"Lalganj"},
+{"code":"2051","hi":"शिवगढ़","en":"Shivgarh"},
+{"code":"470","hi":"सैलून","en":"Sailun"}
+    ],
+    "825": [
+{"code":"404","hi":"उन्चाहर","en":"Unchahar"},
+{"code":"406","hi":"दल्माऊ","en":"Dalmau"},
+{"code":"2052","hi":"नसीराबाद","en":"Nasirabad"},
+{"code":"471","hi":"परसदेपुर","en":"Parasdepur"},
+{"code":"403","hi":"बछरावां","en":"Bachhravan"},
+{"code":"405","hi":"महराजगंज","en":"Mahrajganj"},
+{"code":"402","hi":"रायबरेली","en":"Rayabreli"},
+{"code":"407","hi":"लालगंज","en":"Lalganj"},
+{"code":"2051","hi":"शिवगढ़","en":"Shivgarh"},
+{"code":"470","hi":"सैलून","en":"Sailun"}
+    ],
+    "826": [
+{"code":"404","hi":"उन्चाहर","en":"Unchahar"},
+{"code":"406","hi":"दल्माऊ","en":"Dalmau"},
+{"code":"2052","hi":"नसीराबाद","en":"Nasirabad"},
+{"code":"471","hi":"परसदेपुर","en":"Parasdepur"},
+{"code":"403","hi":"बछरावां","en":"Bachhravan"},
+{"code":"405","hi":"महराजगंज","en":"Mahrajganj"},
+{"code":"402","hi":"रायबरेली","en":"Rayabreli"},
+{"code":"407","hi":"लालगंज","en":"Lalganj"},
+{"code":"2051","hi":"शिवगढ़","en":"Shivgarh"},
+{"code":"470","hi":"सैलून","en":"Sailun"}
+    ],
+    "827": [
+{"code":"404","hi":"उन्चाहर","en":"Unchahar"},
+{"code":"406","hi":"दल्माऊ","en":"Dalmau"},
+{"code":"2052","hi":"नसीराबाद","en":"Nasirabad"},
+{"code":"471","hi":"परसदेपुर","en":"Parasdepur"},
+{"code":"403","hi":"बछरावां","en":"Bachhravan"},
+{"code":"405","hi":"महराजगंज","en":"Mahrajganj"},
+{"code":"402","hi":"रायबरेली","en":"Rayabreli"},
+{"code":"407","hi":"लालगंज","en":"Lalganj"},
+{"code":"2051","hi":"शिवगढ़","en":"Shivgarh"},
+{"code":"470","hi":"सैलून","en":"Sailun"}
+    ],
+    "828": [
+{"code":"404","hi":"उन्चाहर","en":"Unchahar"},
+{"code":"406","hi":"दल्माऊ","en":"Dalmau"},
+{"code":"2052","hi":"नसीराबाद","en":"Nasirabad"},
+{"code":"471","hi":"परसदेपुर","en":"Parasdepur"},
+{"code":"403","hi":"बछरावां","en":"Bachhravan"},
+{"code":"405","hi":"महराजगंज","en":"Mahrajganj"},
+{"code":"402","hi":"रायबरेली","en":"Rayabreli"},
+{"code":"407","hi":"लालगंज","en":"Lalganj"},
+{"code":"2051","hi":"शिवगढ़","en":"Shivgarh"},
+{"code":"470","hi":"सैलून","en":"Sailun"}
+    ],
+    "829": [
+{"code":"404","hi":"उन्चाहर","en":"Unchahar"},
+{"code":"406","hi":"दल्माऊ","en":"Dalmau"},
+{"code":"2052","hi":"नसीराबाद","en":"Nasirabad"},
+{"code":"471","hi":"परसदेपुर","en":"Parasdepur"},
+{"code":"403","hi":"बछरावां","en":"Bachhravan"},
+{"code":"405","hi":"महराजगंज","en":"Mahrajganj"},
+{"code":"402","hi":"रायबरेली","en":"Rayabreli"},
+{"code":"407","hi":"लालगंज","en":"Lalganj"},
+{"code":"2051","hi":"शिवगढ़","en":"Shivgarh"},
+{"code":"470","hi":"सैलून","en":"Sailun"}
+    ]
+  }
+}

@@ -77,6 +77,10 @@ async function session(t, sid, failure = "", assisted = false) {
   fixture.configure(sid, failure);
   const form = await context.newPage();
   const panel = await context.newPage();
+  const placeRequests = [];
+  form.on("request", (request) => {
+    if (new URL(request.url()).pathname.includes("/options/places/")) placeRequests.push(request.url());
+  });
   t.after(async () => {
     await panel.close();
     await form.close();
@@ -89,7 +93,7 @@ async function session(t, sid, failure = "", assisted = false) {
   const tabId = await worker.evaluate(async (url) => (await chrome.tabs.query({})).find((tab) => tab.url === url).id, url);
   await panel.locator('#record option[value="rural-epic"]').waitFor({ state: "attached" });
   assert.equal(await panel.evaluate(async () => (await chrome.tabs.query({ active: true, currentWindow: true }))[0]?.id), tabId);
-  return { form, panel, tabId, sid, url };
+  return { form, panel, tabId, sid, url, placeRequests };
 }
 
 async function waitRun({ panel, tabId }, status, id, { awaitingReload, timeout = 15000 } = {}) {
@@ -167,6 +171,7 @@ async function verifyEpic(s) {
   const { form } = s;
   await waitRun(s, "waiting-human", "epic-verify");
   assert.equal(await form.locator("#voter-details input").count(), 0);
+  assert.doesNotMatch(await s.panel.locator("#unknown").textContent(), /Neither/);
   await form.locator("#verify-epic").click();
   const run = await waitRun(s, "waiting-human", "voter-declaration");
   assert.equal(await form.locator("#MainContent_txtEpicBoothNo").inputValue(), run.values.booth ?? "");
@@ -238,6 +243,7 @@ test("rural EPIC runs through every human pause and remembers the selected name 
   const entry = history.find(({ id }) => id === finished.id);
   assert.deepEqual(entry.choices, { name: "voter" });
   assert.doesNotMatch(JSON.stringify(entry), /Seema|000000000001|6000000001|आगरा/);
+  assert.deepEqual(s.placeRequests, []);
 });
 
 test("one async failure falls back to a reload and resumes the interrupted step", { timeout: 35000 }, async (t) => {

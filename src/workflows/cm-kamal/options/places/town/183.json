@@ -1,0 +1,58 @@
+{
+  "tehsils": [
+{"code":"928","hi":"गोण्डा","en":"Gonda"},
+{"code":"929","hi":"करनैलगंज","en":"Karnailganj"},
+{"code":"930","hi":"तरबगंज","en":"Tarabganj"},
+{"code":"931","hi":"मनकापुर","en":"Mankapur"}
+  ],
+  "townBodies": {
+    "928": [
+{"code":"487","hi":"कटरा","en":"Katra"},
+{"code":"486","hi":"कोलोनेलगंज","en":"Kolonelganj"},
+{"code":"489","hi":"खरगुपुर","en":"Khargupur"},
+{"code":"484","hi":"गोंडा","en":"Gonda"},
+{"code":"2065","hi":"तरबगंज","en":"Tarabganj"},
+{"code":"2063","hi":"धानेपुर","en":"Dhanepur"},
+{"code":"485","hi":"नवाबगंज","en":"Navabganj"},
+{"code":"1044","hi":"परसपुर","en":"Paraspur"},
+{"code":"2064","hi":"बेलसर","en":"Belsar"},
+{"code":"488","hi":"मनकापुर","en":"Mankapur"}
+    ],
+    "929": [
+{"code":"487","hi":"कटरा","en":"Katra"},
+{"code":"486","hi":"कोलोनेलगंज","en":"Kolonelganj"},
+{"code":"489","hi":"खरगुपुर","en":"Khargupur"},
+{"code":"484","hi":"गोंडा","en":"Gonda"},
+{"code":"2065","hi":"तरबगंज","en":"Tarabganj"},
+{"code":"2063","hi":"धानेपुर","en":"Dhanepur"},
+{"code":"485","hi":"नवाबगंज","en":"Navabganj"},
+{"code":"1044","hi":"परसपुर","en":"Paraspur"},
+{"code":"2064","hi":"बेलसर","en":"Belsar"},
+{"code":"488","hi":"मनकापुर","en":"Mankapur"}
+    ],
+    "930": [
+{"code":"487","hi":"कटरा","en":"Katra"},
+{"code":"486","hi":"कोलोनेलगंज","en":"Kolonelganj"},
+{"code":"489","hi":"खरगुपुर","en":"Khargupur"},
+{"code":"484","hi":"गोंडा","en":"Gonda"},
+{"code":"2065","hi":"तरबगंज","en":"Tarabganj"},
+{"code":"2063","hi":"धानेपुर","en":"Dhanepur"},
+{"code":"485","hi":"नवाबगंज","en":"Navabganj"},
+{"code":"1044","hi":"परसपुर","en":"Paraspur"},
+{"code":"2064","hi":"बेलसर","en":"Belsar"},
+{"code":"488","hi":"मनकापुर","en":"Mankapur"}
+    ],
+    "931": [
+{"code":"487","hi":"कटरा","en":"Katra"},
+{"code":"486","hi":"कोलोनेलगंज","en":"Kolonelganj"},
+{"code":"489","hi":"खरगुपुर","en":"Khargupur"},
+{"code":"484","hi":"गोंडा","en":"Gonda"},
+{"code":"2065","hi":"तरबगंज","en":"Tarabganj"},
+{"code":"2063","hi":"धानेपुर","en":"Dhanepur"},
+{"code":"485","hi":"नवाबगंज","en":"Navabganj"},
+{"code":"1044","hi":"परसपुर","en":"Paraspur"},
+{"code":"2064","hi":"बेलसर","en":"Belsar"},
+{"code":"488","hi":"मनकापुर","en":"Mankapur"}
+    ]
+  }
+}

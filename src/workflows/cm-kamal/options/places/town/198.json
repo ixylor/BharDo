@@ -1,0 +1,36 @@
+{
+  "tehsils": [
+{"code":"997","hi":"भदोही","en":"Bhadohi"},
+{"code":"998","hi":"ज्ञानपुर","en":"Gyanpur"},
+{"code":"999","hi":"औराई्","en":"Aurai"}
+  ],
+  "townBodies": {
+    "997": [
+{"code":"616","hi":"खमरिया","en":"Khamriya"},
+{"code":"613","hi":"गोपीगंज","en":"Gopiganj"},
+{"code":"614","hi":"घोसिया","en":"Ghosiya"},
+{"code":"615","hi":"ज्ञानपुर","en":"Gyanpur"},
+{"code":"617","hi":"नई बाजार","en":"Ni Bajar"},
+{"code":"612","hi":"भदोही","en":"Bhadohi"},
+{"code":"618","hi":"सुरियावा","en":"Suriyava"}
+    ],
+    "998": [
+{"code":"616","hi":"खमरिया","en":"Khamriya"},
+{"code":"613","hi":"गोपीगंज","en":"Gopiganj"},
+{"code":"614","hi":"घोसिया","en":"Ghosiya"},
+{"code":"615","hi":"ज्ञानपुर","en":"Gyanpur"},
+{"code":"617","hi":"नई बाजार","en":"Ni Bajar"},
+{"code":"612","hi":"भदोही","en":"Bhadohi"},
+{"code":"618","hi":"सुरियावा","en":"Suriyava"}
+    ],
+    "999": [
+{"code":"616","hi":"खमरिया","en":"Khamriya"},
+{"code":"613","hi":"गोपीगंज","en":"Gopiganj"},
+{"code":"614","hi":"घोसिया","en":"Ghosiya"},
+{"code":"615","hi":"ज्ञानपुर","en":"Gyanpur"},
+{"code":"617","hi":"नई बाजार","en":"Ni Bajar"},
+{"code":"612","hi":"भदोही","en":"Bhadohi"},
+{"code":"618","hi":"सुरियावा","en":"Suriyava"}
+    ]
+  }
+}

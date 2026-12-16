@@ -36,7 +36,7 @@ You can also create `data/customer/1.json` by hand. The supplied samples appear 
 }
 ```
 
-Use **Refresh** in the side panel to pick up new or edited records. Customer files are gitignored. The terminal script uses the form's bundled options first, then a cached public list or the live form, then a temporary typed answer. CM-KAMAL ships sectors and businesses. Place lists currently come from the public form and are cached for 30 days in `data/cache/`. Use `npm run customer -- --refresh` to request live lists, bypassing bundled and cached lists. The script sends no customer details. The run is kept in browser session storage, and local history keeps the last 200 runs with step outcomes and document choice sources.
+Use **Refresh** in the side panel to pick up new or edited records. Customer files are gitignored. CM-KAMAL ships sectors, businesses and place lists for rural areas, towns and city corporations. The terminal script tries the bundled list, a saved public list from the last 30 days, then the live form. If all three are missing or empty, it offers a temporary typed answer. Use `npm run customer -- --refresh` to bypass both stored sources. The script sends no customer details. The extension uses the saved choice and the options on the page. The run is kept in browser session storage, and local history keeps the last 200 runs with step outcomes and document choice sources.
 
 ## Use and recover
 

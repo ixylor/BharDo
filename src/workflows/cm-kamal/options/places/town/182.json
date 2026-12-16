@@ -1,0 +1,36 @@
+{
+  "tehsils": [
+{"code":"925","hi":"बलरामपुर","en":"Balrampur"},
+{"code":"926","hi":"तुलसीपुर","en":"Tulsipur"},
+{"code":"927","hi":"उतरौला","en":"Utraula"}
+  ],
+  "townBodies": {
+    "925": [
+{"code":"479","hi":"इकौना","en":"Ikauna"},
+{"code":"481","hi":"उतरौला","en":"Utraula"},
+{"code":"2075","hi":"गौसडी","en":"Gausdi"},
+{"code":"482","hi":"तुलसीपुर","en":"Tulsipur"},
+{"code":"483","hi":"पचपेद्वा","en":"Pachpedva"},
+{"code":"480","hi":"बलरामपुर","en":"Balrampur"},
+{"code":"478","hi":"भींगा","en":"Bhinga"}
+    ],
+    "926": [
+{"code":"479","hi":"इकौना","en":"Ikauna"},
+{"code":"481","hi":"उतरौला","en":"Utraula"},
+{"code":"2075","hi":"गौसडी","en":"Gausdi"},
+{"code":"482","hi":"तुलसीपुर","en":"Tulsipur"},
+{"code":"483","hi":"पचपेद्वा","en":"Pachpedva"},
+{"code":"480","hi":"बलरामपुर","en":"Balrampur"},
+{"code":"478","hi":"भींगा","en":"Bhinga"}
+    ],
+    "927": [
+{"code":"479","hi":"इकौना","en":"Ikauna"},
+{"code":"481","hi":"उतरौला","en":"Utraula"},
+{"code":"2075","hi":"गौसडी","en":"Gausdi"},
+{"code":"482","hi":"तुलसीपुर","en":"Tulsipur"},
+{"code":"483","hi":"पचपेद्वा","en":"Pachpedva"},
+{"code":"480","hi":"बलरामपुर","en":"Balrampur"},
+{"code":"478","hi":"भींगा","en":"Bhinga"}
+    ]
+  }
+}

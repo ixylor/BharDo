@@ -1,0 +1,81 @@
+{
+  "tehsils": [
+{"code":"1060","hi":"कलान","en":"Kalan"},
+{"code":"793","hi":"पुवायाँ","en":"Puvayan"},
+{"code":"794","hi":"तिलहर","en":"Tilhar"},
+{"code":"795","hi":"सदर","en":"Sadar"},
+{"code":"796","hi":"जलालाबाद","en":"Jalalabad"}
+  ],
+  "townBodies": {
+    "793": [
+{"code":"170","hi":"अल्हागंज","en":"Alhaganj"},
+{"code":"173","hi":"कंथ","en":"Kanth"},
+{"code":"174","hi":"कतरा","en":"Katra"},
+{"code":"2014","hi":"कलाँ","en":"Kalan"},
+{"code":"175","hi":"खुटर","en":"Khutar"},
+{"code":"172","hi":"खुदा गंज","en":"Khuda Ganj"},
+{"code":"167","hi":"जलालाबाद","en":"Jalalabad"},
+{"code":"166","hi":"तिलहर","en":"Tilhar"},
+{"code":"2043","hi":"निगोही","en":"Nigohi"},
+{"code":"169","hi":"पुवायां","en":"Puvayan"},
+{"code":"2042","hi":"बाँदा","en":"Banda"},
+{"code":"1060","hi":"शाहजहाँपुर","en":"Shahajhanpur"}
+    ],
+    "794": [
+{"code":"170","hi":"अल्हागंज","en":"Alhaganj"},
+{"code":"173","hi":"कंथ","en":"Kanth"},
+{"code":"174","hi":"कतरा","en":"Katra"},
+{"code":"2014","hi":"कलाँ","en":"Kalan"},
+{"code":"175","hi":"खुटर","en":"Khutar"},
+{"code":"172","hi":"खुदा गंज","en":"Khuda Ganj"},
+{"code":"167","hi":"जलालाबाद","en":"Jalalabad"},
+{"code":"166","hi":"तिलहर","en":"Tilhar"},
+{"code":"2043","hi":"निगोही","en":"Nigohi"},
+{"code":"169","hi":"पुवायां","en":"Puvayan"},
+{"code":"2042","hi":"बाँदा","en":"Banda"},
+{"code":"1060","hi":"शाहजहाँपुर","en":"Shahajhanpur"}
+    ],
+    "795": [
+{"code":"170","hi":"अल्हागंज","en":"Alhaganj"},
+{"code":"173","hi":"कंथ","en":"Kanth"},
+{"code":"174","hi":"कतरा","en":"Katra"},
+{"code":"2014","hi":"कलाँ","en":"Kalan"},
+{"code":"175","hi":"खुटर","en":"Khutar"},
+{"code":"172","hi":"खुदा गंज","en":"Khuda Ganj"},
+{"code":"167","hi":"जलालाबाद","en":"Jalalabad"},
+{"code":"166","hi":"तिलहर","en":"Tilhar"},
+{"code":"2043","hi":"निगोही","en":"Nigohi"},
+{"code":"169","hi":"पुवायां","en":"Puvayan"},
+{"code":"2042","hi":"बाँदा","en":"Banda"},
+{"code":"1060","hi":"शाहजहाँपुर","en":"Shahajhanpur"}
+    ],
+    "796": [
+{"code":"170","hi":"अल्हागंज","en":"Alhaganj"},
+{"code":"173","hi":"कंथ","en":"Kanth"},
+{"code":"174","hi":"कतरा","en":"Katra"},
+{"code":"2014","hi":"कलाँ","en":"Kalan"},
+{"code":"175","hi":"खुटर","en":"Khutar"},
+{"code":"172","hi":"खुदा गंज","en":"Khuda Ganj"},
+{"code":"167","hi":"जलालाबाद","en":"Jalalabad"},
+{"code":"166","hi":"तिलहर","en":"Tilhar"},
+{"code":"2043","hi":"निगोही","en":"Nigohi"},
+{"code":"169","hi":"पुवायां","en":"Puvayan"},
+{"code":"2042","hi":"बाँदा","en":"Banda"},
+{"code":"1060","hi":"शाहजहाँपुर","en":"Shahajhanpur"}
+    ],
+    "1060": [
+{"code":"170","hi":"अल्हागंज","en":"Alhaganj"},
+{"code":"173","hi":"कंथ","en":"Kanth"},
+{"code":"174","hi":"कतरा","en":"Katra"},
+{"code":"2014","hi":"कलाँ","en":"Kalan"},
+{"code":"175","hi":"खुटर","en":"Khutar"},
+{"code":"172","hi":"खुदा गंज","en":"Khuda Ganj"},
+{"code":"167","hi":"जलालाबाद","en":"Jalalabad"},
+{"code":"166","hi":"तिलहर","en":"Tilhar"},
+{"code":"2043","hi":"निगोही","en":"Nigohi"},
+{"code":"169","hi":"पुवायां","en":"Puvayan"},
+{"code":"2042","hi":"बाँदा","en":"Banda"},
+{"code":"1060","hi":"शाहजहाँपुर","en":"Shahajhanpur"}
+    ]
+  }
+}

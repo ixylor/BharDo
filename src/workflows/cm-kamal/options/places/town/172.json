@@ -1,0 +1,45 @@
+{
+  "tehsils": [
+{"code":"877","hi":"बिन्दकी","en":"Bindaki"},
+{"code":"878","hi":"फतेहपुर सदर","en":"Fatehpur Sadar"},
+{"code":"879","hi":"खागा","en":"Khaga"}
+  ],
+  "townBodies": {
+    "877": [
+{"code":"2008","hi":"असोथर","en":"Asothar"},
+{"code":"2062","hi":"कारीकान धाता","en":"Karikan Dhata"},
+{"code":"376","hi":"किशुनपुर","en":"Kishunpur"},
+{"code":"375","hi":"कोड़ाजहानाबाद","en":"Korajhanabad"},
+{"code":"2061","hi":"खखरेरू","en":"Khakhreru"},
+{"code":"373","hi":"खागा","en":"Khaga"},
+{"code":"371","hi":"फतेहपुर","en":"Fatehpur"},
+{"code":"374","hi":"बहुवा","en":"Bahuva"},
+{"code":"372","hi":"बिंदकी","en":"Bindaki"},
+{"code":"377","hi":"हथगाम","en":"Hathgam"}
+    ],
+    "878": [
+{"code":"2008","hi":"असोथर","en":"Asothar"},
+{"code":"2062","hi":"कारीकान धाता","en":"Karikan Dhata"},
+{"code":"376","hi":"किशुनपुर","en":"Kishunpur"},
+{"code":"375","hi":"कोड़ाजहानाबाद","en":"Korajhanabad"},
+{"code":"2061","hi":"खखरेरू","en":"Khakhreru"},
+{"code":"373","hi":"खागा","en":"Khaga"},
+{"code":"371","hi":"फतेहपुर","en":"Fatehpur"},
+{"code":"374","hi":"बहुवा","en":"Bahuva"},
+{"code":"372","hi":"बिंदकी","en":"Bindaki"},
+{"code":"377","hi":"हथगाम","en":"Hathgam"}
+    ],
+    "879": [
+{"code":"2008","hi":"असोथर","en":"Asothar"},
+{"code":"2062","hi":"कारीकान धाता","en":"Karikan Dhata"},
+{"code":"376","hi":"किशुनपुर","en":"Kishunpur"},
+{"code":"375","hi":"कोड़ाजहानाबाद","en":"Korajhanabad"},
+{"code":"2061","hi":"खखरेरू","en":"Khakhreru"},
+{"code":"373","hi":"खागा","en":"Khaga"},
+{"code":"371","hi":"फतेहपुर","en":"Fatehpur"},
+{"code":"374","hi":"बहुवा","en":"Bahuva"},
+{"code":"372","hi":"बिंदकी","en":"Bindaki"},
+{"code":"377","hi":"हथगाम","en":"Hathgam"}
+    ]
+  }
+}

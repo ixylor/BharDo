@@ -1,0 +1,96 @@
+{
+  "tehsils": [
+{"code":"723","hi":"स्वार","en":"Svar"},
+{"code":"724","hi":"टाण्डा","en":"Tanda"},
+{"code":"725","hi":"बिलासपुर","en":"Bilaspur"},
+{"code":"726","hi":"सदर","en":"Sadar"},
+{"code":"727","hi":"शाहवाद","en":"Shahvad"},
+{"code":"728","hi":"मिलक","en":"Milak"}
+  ],
+  "townBodies": {
+    "723": [
+{"code":"128","hi":"केमरी","en":"Kemri"},
+{"code":"121","hi":"टाण्डा","en":"Tanda"},
+{"code":"1097","hi":"दरियाल","en":"Dariyal"},
+{"code":"1098","hi":"नरपतनगर डूंडावाला","en":"Narpatnagar Dundavala"},
+{"code":"124","hi":"बिलासपुर","en":"Bilaspur"},
+{"code":"127","hi":"मसवासी","en":"Masvasi"},
+{"code":"123","hi":"मिलक","en":"Milak"},
+{"code":"125","hi":"रामपुर","en":"Rampur"},
+{"code":"126","hi":"शाहबाद","en":"Shahbad"},
+{"code":"1096","hi":"सैफिनी","en":"Saiphini"},
+{"code":"122","hi":"स्वार","en":"Svar"},
+{"code":"1040","hi":"1040","en":"1040"}
+    ],
+    "724": [
+{"code":"128","hi":"केमरी","en":"Kemri"},
+{"code":"121","hi":"टाण्डा","en":"Tanda"},
+{"code":"1097","hi":"दरियाल","en":"Dariyal"},
+{"code":"1098","hi":"नरपतनगर डूंडावाला","en":"Narpatnagar Dundavala"},
+{"code":"124","hi":"बिलासपुर","en":"Bilaspur"},
+{"code":"127","hi":"मसवासी","en":"Masvasi"},
+{"code":"123","hi":"मिलक","en":"Milak"},
+{"code":"125","hi":"रामपुर","en":"Rampur"},
+{"code":"126","hi":"शाहबाद","en":"Shahbad"},
+{"code":"1096","hi":"सैफिनी","en":"Saiphini"},
+{"code":"122","hi":"स्वार","en":"Svar"},
+{"code":"1040","hi":"1040","en":"1040"}
+    ],
+    "725": [
+{"code":"128","hi":"केमरी","en":"Kemri"},
+{"code":"121","hi":"टाण्डा","en":"Tanda"},
+{"code":"1097","hi":"दरियाल","en":"Dariyal"},
+{"code":"1098","hi":"नरपतनगर डूंडावाला","en":"Narpatnagar Dundavala"},
+{"code":"124","hi":"बिलासपुर","en":"Bilaspur"},
+{"code":"127","hi":"मसवासी","en":"Masvasi"},
+{"code":"123","hi":"मिलक","en":"Milak"},
+{"code":"125","hi":"रामपुर","en":"Rampur"},
+{"code":"126","hi":"शाहबाद","en":"Shahbad"},
+{"code":"1096","hi":"सैफिनी","en":"Saiphini"},
+{"code":"122","hi":"स्वार","en":"Svar"},
+{"code":"1040","hi":"1040","en":"1040"}
+    ],
+    "726": [
+{"code":"128","hi":"केमरी","en":"Kemri"},
+{"code":"121","hi":"टाण्डा","en":"Tanda"},
+{"code":"1097","hi":"दरियाल","en":"Dariyal"},
+{"code":"1098","hi":"नरपतनगर डूंडावाला","en":"Narpatnagar Dundavala"},
+{"code":"124","hi":"बिलासपुर","en":"Bilaspur"},
+{"code":"127","hi":"मसवासी","en":"Masvasi"},
+{"code":"123","hi":"मिलक","en":"Milak"},
+{"code":"125","hi":"रामपुर","en":"Rampur"},
+{"code":"126","hi":"शाहबाद","en":"Shahbad"},
+{"code":"1096","hi":"सैफिनी","en":"Saiphini"},
+{"code":"122","hi":"स्वार","en":"Svar"},
+{"code":"1040","hi":"1040","en":"1040"}
+    ],
+    "727": [
+{"code":"128","hi":"केमरी","en":"Kemri"},
+{"code":"121","hi":"टाण्डा","en":"Tanda"},
+{"code":"1097","hi":"दरियाल","en":"Dariyal"},
+{"code":"1098","hi":"नरपतनगर डूंडावाला","en":"Narpatnagar Dundavala"},
+{"code":"124","hi":"बिलासपुर","en":"Bilaspur"},
+{"code":"127","hi":"मसवासी","en":"Masvasi"},
+{"code":"123","hi":"मिलक","en":"Milak"},
+{"code":"125","hi":"रामपुर","en":"Rampur"},
+{"code":"126","hi":"शाहबाद","en":"Shahbad"},
+{"code":"1096","hi":"सैफिनी","en":"Saiphini"},
+{"code":"122","hi":"स्वार","en":"Svar"},
+{"code":"1040","hi":"1040","en":"1040"}
+    ],
+    "728": [
+{"code":"128","hi":"केमरी","en":"Kemri"},
+{"code":"121","hi":"टाण्डा","en":"Tanda"},
+{"code":"1097","hi":"दरियाल","en":"Dariyal"},
+{"code":"1098","hi":"नरपतनगर डूंडावाला","en":"Narpatnagar Dundavala"},
+{"code":"124","hi":"बिलासपुर","en":"Bilaspur"},
+{"code":"127","hi":"मसवासी","en":"Masvasi"},
+{"code":"123","hi":"मिलक","en":"Milak"},
+{"code":"125","hi":"रामपुर","en":"Rampur"},
+{"code":"126","hi":"शाहबाद","en":"Shahbad"},
+{"code":"1096","hi":"सैफिनी","en":"Saiphini"},
+{"code":"122","hi":"स्वार","en":"Svar"},
+{"code":"1040","hi":"1040","en":"1040"}
+    ]
+  }
+}
