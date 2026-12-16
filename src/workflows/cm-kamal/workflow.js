@@ -106,7 +106,7 @@
         target("txtAltMobileReenter"), { format: "mobile", optional: true }),
       human("submit", "Review and submit", "Submission",
         "Type the captcha, review the application and submit it yourself. Choose Finish when you are done.", {
-          terminal: true, covers: ["input[id*=captcha i]", "input[name*=captcha i]"]
+          terminal: true, focusOnWait: true, covers: ["input[id*=captcha i]", "input[name*=captcha i]"]
       })
     ]
   };

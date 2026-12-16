@@ -5,7 +5,7 @@ import { randomUUID } from "node:crypto";
 import { resolve, join } from "node:path";
 import { dateParts, monthNumber, parseDate } from "../src/data/derive.js";
 import { disagreements, getPath, inspectRecord } from "../src/data/validate.js";
-import { filledQuestions, hasFact, missingQuestions, questionsFor, validateAnswer } from "../src/data/questions.js";
+import { filledQuestions, hasFact, validateAnswer, workflowQuestions } from "../src/data/questions.js";
 import { saveSelection } from "../src/data/selections.js";
 import { listWorkflows } from "../src/workflows/index.js";
 import { openOptions } from "../src/data/options.js";
@@ -84,7 +84,10 @@ function presentValue({ path, value, format }) {
 }
 
 async function choose(ask, label, options, allowBlank = false) {
-  for (const [index, option] of options.entries()) write("  " + (index + 1) + ". " + option.label);
+  for (const [index, option] of options.entries()) {
+    if (option.heading) write(option.heading);
+    write("  " + (index + 1) + ". " + option.label + (option.detail ?? ""));
+  }
   for (;;) {
     const answer = await ask(label + (allowBlank ? " (Enter to leave unchanged)" : ""));
     if (!answer && allowBlank) return undefined;
@@ -158,26 +161,48 @@ async function answerQuestion(ask, question, editing = false) {
   }
 }
 
-async function summary(id, workflow, record, picker) {
-  const inspection = inspectRecord(record, workflow);
-  const missing = missingQuestions(workflow, record);
-  const unresolved = [];
-  for (const step of workflow.steps) {
-    if (!step.list) continue;
-    for (const question of questionsFor(step, workflow, record)) {
-      if (hasFact(getPath(record, question.path)) && !await picker.resolved(question, record, true)) {
-        unresolved.push(question.label);
-      }
+function makePicker(workflow, refresh = false, ask) {
+  return optionPrompt(workflow, openOptions(workflow, { refresh }), ask, write, showHindi,
+    workflows.filter((other) => other !== workflow));
+}
+
+async function pendingQuestions(workflow, record, picker, asked = new Set()) {
+  const pending = [];
+  for (const question of workflowQuestions(workflow, record)) {
+    if (asked.has(question.path)) continue;
+    const known = hasFact(getPath(record, question.path));
+    if (!question.list || !known) {
+      if (!known) pending.push(question);
+    } else if (!await picker.resolved(question, record, true)) {
+      const reusable = await picker.reuse(question, record, true);
+      if (reusable?.picked) record = saveSelection(workflow, record, question, reusable.value, reusable.picked);
+      if (!reusable) pending.push(question);
     }
   }
+  return pending;
+}
+
+function detailCount(questions) {
+  const count = questions.length;
+  if (count && questions.every(({ optional }) => optional)) return "nothing missing, " + count + " optional";
+  return count + (count === 1 ? " detail needed" : " details needed");
+}
+
+async function summary(id, workflow, record, picker) {
+  const inspection = inspectRecord(record, workflow);
+  const pending = await pendingQuestions(workflow, record, picker);
   write(id + ".json · " + workflow.label);
-  if (!missing.length && !unresolved.length && !inspection.errors.length && !inspection.unavailable.length &&
+  if (!pending.length && !inspection.errors.length && !inspection.unavailable.length &&
       !inspection.missing.length) {
     write("  No details missing.");
   } else {
-    for (const question of missing) write("  Missing " + question.label + (question.optional ? " (optional)" : ""));
-    if (!missing.length) for (const message of inspection.missing) write("  " + message);
-    for (const label of unresolved) write("  " + label + " needs choosing from the list.");
+    for (const question of pending) {
+      if (hasFact(getPath(record, question.path))) write("  " + question.label + " needs choosing from the list.");
+      else write("  Missing " + question.label + (question.optional ? " (optional)" : ""));
+    }
+    if (!pending.some(({ path }) => !hasFact(getPath(record, path)))) {
+      for (const message of inspection.missing) write("  " + message);
+    }
   }
   for (const message of [...inspection.errors, ...inspection.unavailable, ...inspection.warnings]) write("  " + message);
   for (const { label, sources } of disagreements(record)) {
@@ -191,14 +216,18 @@ async function checkAll() {
   for (const id of ids) {
     const { record, error } = await readRecord(id);
     if (error) write(error);
-    else for (const workflow of workflows) await summary(id, workflow, record, optionPrompt(workflow, openOptions(workflow)));
+    else for (const workflow of workflows) await summary(id, workflow, record, makePicker(workflow));
   }
 }
 
 async function updateCustomer(ask, id, workflow, original, edit, refresh) {
   let record = tidy(original);
   if (JSON.stringify(record) !== JSON.stringify(original)) await saveRecord(id, record);
-  const picker = optionPrompt(workflow, openOptions(workflow, { refresh }), ask, write, showHindi);
+  const picker = makePicker(workflow, refresh, ask);
+  const pending = await pendingQuestions(workflow, record, picker);
+  const required = pending.filter(({ optional }) => !optional).length;
+  write(workflow.label + " · Customer " + id + " · " + detailCount(pending) +
+    " (" + required + " required, " + (pending.length - required) + " optional)");
   const answer = async (question, editing = false) => question.list
     ? picker.answer(question, record, editing)
     : { value: await answerQuestion(ask, question, editing) };
@@ -214,44 +243,77 @@ async function updateCustomer(ask, id, workflow, original, edit, refresh) {
     if (!fields.length) {
       write("This file has no filled fields to edit.");
     } else {
-      const selected = await choose(ask, "Field to edit", fields.map((question) => ({
-        label: question.label + " · " + presentValue(question), question
+      const selected = await choose(ask, "Field to edit", fields.map((question, index) => ({
+        label: question.label + " · " + presentValue(question), question,
+        heading: question.other && !fields[index - 1]?.other ? "Other details" : undefined
       })), true);
       if (selected) await save(selected.question, await answer(selected.question, true));
     }
   } else {
     const asked = new Set();
-    for (const step of workflow.steps) {
-      for (;;) {
-        let question;
-        for (const item of questionsFor(step, workflow, record)) {
-          if (asked.has(item.path)) continue;
-          if (item.list ? !await picker.resolved(item, record) : !hasFact(getPath(record, item.path))) {
-            question = item;
-            break;
-          }
+    let section;
+    let number = 0;
+    for (;;) {
+      const question = workflowQuestions(workflow, record).find((item) =>
+        !asked.has(item.path) && (item.list || !hasFact(getPath(record, item.path))));
+      if (!question) break;
+      asked.add(question.path);
+      if (question.list) {
+        if (await picker.resolved(question, record)) continue;
+        const reusable = await picker.reuse(question, record);
+        if (reusable) {
+          if (reusable.picked) await save(question, reusable);
+          continue;
         }
-        if (!question) break;
-        const result = await answer(question);
-        asked.add(question.path);
-        await save(question, result);
       }
+      if (section !== question.section) {
+        section = question.section;
+        if (section) write(section);
+      }
+      const remaining = await pendingQuestions(workflow, record, picker, asked);
+      number++;
+      write("[" + number + " of " + (number + remaining.length) + "]");
+      await save(question, await answer(question));
     }
   }
   await summary(id, workflow, record, picker);
 }
 
 async function main(args) {
-  const ids = args.filter((arg) => !arg.startsWith("--"));
-  const flags = args.filter((arg) => arg.startsWith("--"));
-  if (ids.length > 1 || flags.some((arg) => !["--edit", "--check", "--hindi", "--refresh"].includes(arg)) ||
-      (flags.includes("--check") && (ids.length || flags.includes("--edit") || flags.includes("--refresh")))) {
-    write("Usage: npm run customer -- [id] [--edit] [--hindi] [--refresh] or npm run customer -- --check");
+  const ids = [];
+  const flags = new Set();
+  let formId;
+  let invalidForm = false;
+  for (let index = 0; index < args.length; index++) {
+    const arg = args[index];
+    if (arg === "--form") {
+      const next = args[index + 1];
+      if (formId !== undefined || !next || next.startsWith("--")) {
+        invalidForm = true;
+        break;
+      }
+      formId = next;
+      index++;
+    } else if (arg.startsWith("--")) flags.add(arg);
+    else ids.push(arg);
+  }
+  if (invalidForm || ids.length > 1 || [...flags].some((arg) => !["--edit", "--check", "--hindi", "--refresh"].includes(arg)) ||
+      (flags.has("--check") && (ids.length || formId || flags.has("--edit") || flags.has("--refresh")))) {
+    write("Usage: npm run customer -- [id] [--form <id>] [--edit] [--hindi] [--refresh] or npm run customer -- --check");
     process.exitCode = 1;
     return;
   }
-  showHindi = flags.includes("--hindi");
-  if (flags.includes("--check")) return checkAll();
+  showHindi = flags.has("--hindi");
+  if (flags.has("--check")) return checkAll();
+  let workflow;
+  if (formId) {
+    workflow = workflows.find(({ id }) => id === formId);
+    if (!workflow) {
+      write("Unknown form " + formId + ". Valid form ids: " + workflows.map(({ id }) => id).join(", "));
+      process.exitCode = 1;
+      return;
+    }
+  }
 
   // The iterator retains lines that arrive while an earlier answer is being written.
   const terminal = createInterface({
@@ -280,9 +342,14 @@ async function main(args) {
       process.exitCode = 1;
       return;
     }
-    const workflow = ids.length && workflows.length === 1 ? workflows[0] :
-      (await choose(ask, "Form", workflows.map((item) => ({ label: item.label, id: item.id, workflow: item })))).workflow;
-    await updateCustomer(ask, id, workflow, record, flags.includes("--edit"), flags.includes("--refresh"));
+    if (!workflow) {
+      const options = await Promise.all(workflows.map(async (item) => ({
+        label: item.label, id: item.id, workflow: item,
+        detail: " (" + detailCount(await pendingQuestions(item, tidy(record), makePicker(item))) + ")"
+      })));
+      workflow = (await choose(ask, "Form", options)).workflow;
+    }
+    await updateCustomer(ask, id, workflow, record, flags.has("--edit"), flags.has("--refresh"));
   } finally {
     terminal.close();
     process.off("SIGINT", interrupt);

@@ -80,24 +80,25 @@ Workflows read these as `derived.*`. They are worked out when a run starts, from
 
 ## Adding and updating customers
 
-`npm run customer` asks for a customer's details in the terminal and writes `data/customer/<id>.json`. It asks **only for what the chosen form needs and the file does not already have**. If a form needs something new later, running it again asks just for that.
+`npm run customer` asks for a customer's details in the terminal and writes `data/customer/<id>.json`. Choose the customer first, then choose the form even when there is only one. The menu shows how many details each form still needs. After selection the script shows the form, customer, and separate required and optional counts. It reuses facts already saved for the customer across forms.
 
 ```
 npm run customer                 choose a customer (or new), then a form
-npm run customer -- 1            go straight to customer 1
+npm run customer -- 1            go straight to customer 1, then choose a form
+npm run customer -- 1 --form cm-kamal  skip the form prompt
 npm run customer -- 1 --edit     change details that are already filled in
 npm run customer -- 1 --hindi    show Hindi alongside English
 npm run customer -- 1 --refresh  get public option lists from the live form
-npm run customer -- --check      list every customer and what is missing, change nothing
+npm run customer -- --check      check every customer against every form without writing
 ```
 
 - **The workflow decides the questions.** Rural asks for block and village, a town uses `city` for the town body, and a city corporation uses `ward`. An EPIC number means no Form-6 number. Derived values name the facts they need, so `derived.fullName` leads to the name parts.
-- One question at a time, with the allowed values as a numbered list where there are any. Bad answers are explained and asked again.
+- Questions follow the workflow's section headings and field order. Progress such as `[3 of 9]` counts the details asked in this interview. The total updates as answers open or close branches. Bad answers are explained and asked again.
 - Optional questions say so; Enter skips. Skipping is not stored, so they are offered again next time.
 - For a form with a name `choice`, ask for the name on each document that form uses. Enter means "same as the main name" and stores that name.
 - **Dates are forgiving on input, strict in the file.** `2 Sep 1995`, `02/09/1995`, `2-9-1995` and `September` are all understood, day first. Stored as `dd: "02", mm: "09", yy: "1995"`. Month names written by hand in a file (`"mm": "Sep"`) also work everywhere dates are read. Two-digit years are refused, not guessed.
 - Every answer is saved at once (write a temporary file, then rename), so Ctrl+C never loses work or damages a file. Unknown fields already in the file are kept. A file that is not valid JSON is reported and left alone.
-- `--edit` lists filled fields by number, choose one to change. Aadhaar, PAN and bank numbers are shown masked.
+- `--edit` asks for the form unless you pass `--form`. It lists that form's filled fields first, followed by **Other details**. Choose a number to edit. Aadhaar, PAN and bank numbers are shown masked.
 - It ends with what is still missing, and any document names or dates of birth that disagree.
 - Customer details stay local. Only the terminal script reads public address lists over the network.
 

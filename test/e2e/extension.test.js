@@ -228,13 +228,29 @@ test("rural EPIC runs through every human pause and remembers the selected name 
   assert.equal(await form.locator("#MainContent_txtConfirmMobileReenter").inputValue(), "6000000001");
   assert.equal(await form.locator("#MainContent_txtAltMobile").inputValue(), "6000000002");
   assert.equal(await form.locator("#MainContent_txtAltMobileReenter").inputValue(), "6000000002");
-  assert.equal(await form.locator("#MainContent_txtCaptcha").inputValue(), "");
+  const captcha = form.locator("#MainContent_txtCaptcha");
+  await form.locator("#MainContent_txtCaptcha.bhardo-waiting:focus").waitFor();
+  assert.equal(await captcha.inputValue(), "");
+  assert.ok(await captcha.evaluate((element) => {
+    const { top, bottom } = element.getBoundingClientRect();
+    return top >= 0 && bottom <= innerHeight;
+  }), "the captcha is in view");
   await panelText(s, "Type the captcha");
   const automated = (await audit(s)).filter((event) => ["protected", "button"].includes(event.kind) && !event.trusted);
   assert.deepEqual(automated, []);
   assert.deepEqual((await audit(s)).filter(({ kind }) => kind === "button").map(({ id }) => id),
     ["helper-complete", "send-otp", "verify-epic"]);
-  await form.locator("#MainContent_txtCaptcha").fill("DEMO");
+  // A page update may replace the captcha. The outline follows it while focus stays with the operator.
+  const saveDraft = form.locator("#save-draft");
+  await saveDraft.focus();
+  await captcha.evaluate((element) => {
+    const replacement = element.cloneNode();
+    replacement.classList.remove("bhardo-waiting");
+    element.replaceWith(replacement);
+  });
+  await form.locator("#MainContent_txtCaptcha.bhardo-waiting").waitFor();
+  assert.equal(await saveDraft.evaluate((element) => element === document.activeElement), true);
+  await captcha.fill("DEMO");
   await waitRun(s, "waiting-human", "submit");
   await form.locator("#submit").click();
   await panel.getByRole("button", { name: "Finish", exact: true }).click();
@@ -422,9 +438,18 @@ for (const [type, record, step, control, code] of [
     assert.equal(await form.locator("#MainContent_" + control).inputValue(), code);
     assert.equal(await form.locator("#MainContent_" + (control === "ddlBlock" ? "ddlVillage" : "ddlBlock")).count(), 0);
     for (const id of declarationIds) await form.locator("#MainContent_" + id).check();
+    const name = form.locator("#MainContent_txtConfirmName");
+    await name.focus();
     const finalPause = await waitRun(s, "waiting-human", "submit");
     assert.equal(finalPause.steps["alt-mobile"].status, "skipped");
     assert.equal(finalPause.steps["alt-again"].status, "skipped");
+    await form.locator("#MainContent_txtCaptcha.bhardo-waiting").waitFor();
+    await panel.waitForFunction(async (tabId) => {
+      const key = "run:" + tabId;
+      return (await chrome.storage.session.get(key))[key]?.steps.submit.focusOffered;
+    }, s.tabId);
+    assert.equal(await name.evaluate((element) => element === document.activeElement), true);
+    assert.equal(await form.locator("#MainContent_txtCaptcha").inputValue(), "");
     await form.locator("#MainContent_txtCaptcha").fill("DEMO");
     await panel.getByRole("button", { name: "Finish", exact: true }).click();
     await waitRun(s, "finished");

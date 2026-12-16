@@ -71,6 +71,12 @@ async function fromContent(message, sender) {
     return runnerView(next);
   }
   if (run.needsCheck) return null;
+  if (message.type === "focus-on-wait") {
+    const state = run.steps[step.id];
+    if (!step.focusOnWait || run.status !== "waiting-human" || state.focusOffered) return null;
+    await save(tabId, { ...run, steps: { ...run.steps, [step.id]: { ...state, focusOffered: true } } }, run, false);
+    return true;
+  }
   if (message.type === "requests") return { pending: Object.keys(run.requests).length > 0 };
   if (message.type === "authorize" || message.type === "baseline") {
     if (run.status !== "running" || run.steps[step.id].status !== "running") return null;

@@ -1,7 +1,7 @@
 (() => {
   const { workflow, fields, operator } = globalThis.BharDo;
   const { blank, elements, field, find, holds, humanDone, matchOption, setField, stamp, syncTrigger, waitFor } = fields;
-  const { unknownFields, highlighter, manualState } = operator;
+  const { unknownFields, highlighter, focusForOperator, manualState } = operator;
   const { appliesTo } = globalThis.BharDo.optionTools;
   const steps = workflow.steps;
   const deadlines = [1200, 2800, 6500];
@@ -194,7 +194,14 @@
   }
 
   async function waitForOperator(step, run, signal) {
-    const highlight = highlighter(step);
+    let offerFocus = step.focusOnWait && !run.steps[step.id].focusOffered;
+    const highlight = highlighter(step, (element) => {
+      if (!offerFocus || element.matches(":disabled") || element.readOnly) return;
+      offerFocus = false;
+      void send("focus-on-wait", run).then((allowed) => {
+        if (allowed && !signal.aborted) focusForOperator(element);
+      }).catch(() => {});
+    });
     let reported = JSON.stringify(run.unknownFields);
     const scan = () => {
       highlight();

@@ -9,7 +9,7 @@ First form: UP Government CM-KAMAL application, `https://cmkamal.up.gov.in/Apply
 
 ## Rules that never bend
 
-1. **The operator does the human steps.** BharDo never ticks consent or declaration boxes, never types an OTP or captcha, and never presses send-OTP, verify, save-draft, reset or submit. It stops, says what is needed, and waits. The engine has no "click a button" action, and refuses to fill fields whose id or name contains `captcha` or `otp`.
+1. **The operator does the human steps.** BharDo never ticks consent or declaration boxes, never types an OTP or captcha, never reads captcha text, and never presses send-OTP, verify, save-draft, reset or submit. It stops, says what is needed, and waits. The engine has no "click a button" action, and refuses to fill fields whose id or name contains `captcha` or `otp`.
 2. **Real data stays out of git and off the network.** Everything in `data/` except `data/samples/` is gitignored. The extension reads its own files. The terminal script can also read the public CM-KAMAL address lists, using a fresh session and sending only public form state and address selection codes. It sends no customer details. Values are never logged.
 3. **Never guess.** If a field or option is missing, ambiguous, or does not keep its value, stop on that step and say which one.
 
@@ -121,7 +121,7 @@ ASP.NET WebForms, inspected 16 Dec 2026. Ids are prefixed `MainContent_`, except
    - Work: `ddlSector` → `ddlVyavsay`.
 4. **Human:** applicant reads and ticks the 8 declarations. If the Aadhaar and voter names differ, the instruction points this out, because declaration 7 is about exactly that. Done when all of `chkD1 chkD2 chkD3 chkD4 CheckBox1 chkD6 chkD5 CheckBox2` are checked.
 5. Fill `txtConfirmName` (`choice: "name"`, `prefer: "aadhaar"`), `txtConfirmMobile` and `txtConfirmMobileReenter` (`derived.aadhaarMobile`), and optional `txtAltMobile`, `txtAltMobileReenter` (`contact.alternateMobile`).
-6. **Human:** type the captcha, review everything and submit. Choose Finish in the panel when done.
+6. **Human:** type the captcha, review everything and submit. At **Review and submit**, BharDo scrolls to the captcha and outlines it. It offers focus once for the pause and leaves focus with the operator if they are already in an editable field. Choose Finish in the panel when done.
 
 The assisted page (`?mode=anya`) adds a helper-Aadhaar section before step 1. When `#MainContent_txtAsstAadhaar` is present, pause first for the operator to complete it; the operator's own Aadhaar is never stored in records. Applicant fields may be disabled until then.
 

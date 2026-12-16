@@ -19,8 +19,9 @@
     const labels = [];
     for (const input of inputs) {
       if (["hidden", "button", "submit", "reset", "image"].includes(input.type) ||
-          input.readOnly || input.matches(":disabled") || !visible(input) || !fields.blank(input) ||
-          known.some((selector) => input.matches(selector)) || handledGroup(input)) continue;
+          input.readOnly || input.matches(":disabled") || /captcha|otp/i.test(input.id + " " + input.name) ||
+          known.some((selector) => input.matches(selector)) || !visible(input) || !fields.blank(input) ||
+          handledGroup(input)) continue;
       if (input instanceof HTMLInputElement && input.closest(".sd-wrap, [role=listbox], .dropdown-menu") &&
           ["text", "search"].includes(input.type)) continue;
       const label = input.labels?.[0]?.textContent ?? input.getAttribute("aria-label") ??
@@ -37,17 +38,25 @@
       visible(trigger) ? trigger : undefined;
   }
 
-  function highlighter(step) {
+  function highlighter(step, onHighlight) {
     let current;
     return (clear = false) => {
       const next = clear ? undefined : fields.elements(step).map(displayNode).find(Boolean);
-      if (next === current) return;
-      current?.classList.remove("bhardo-waiting");
-      current = next;
-      if (!current) return;
-      current.classList.add("bhardo-waiting");
-      current.scrollIntoView({ block: "center", inline: "nearest" });
+      if (next !== current) {
+        current?.classList.remove("bhardo-waiting");
+        current = next;
+        current?.classList.add("bhardo-waiting");
+        current?.scrollIntoView({ block: "center", inline: "nearest" });
+      }
+      if (current) onHighlight?.(current);
     };
+  }
+
+  function focusForOperator(element) {
+    if (!element.isConnected || !visible(element) || element.matches(":disabled") || element.readOnly) return;
+    const active = document.activeElement;
+    if (active === element || active?.isContentEditable || active?.matches("textarea:read-write, input:read-write, select")) return;
+    element.focus({ preventScroll: true });
   }
 
   function manualState(step) {
@@ -62,5 +71,5 @@
     return { value: branch ?? populated.value, branch, focused };
   }
 
-  globalThis.BharDo.operator = { unknownFields, highlighter, manualState };
+  globalThis.BharDo.operator = { unknownFields, highlighter, focusForOperator, manualState };
 })();

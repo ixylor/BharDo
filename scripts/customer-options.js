@@ -4,7 +4,7 @@ import { getPath } from "../src/data/validate.js";
 const { bilingual, codePath, obviousOption, searchOptions, matchStored, normalText } = globalThis.BharDo.optionTools;
 const pageSize = 20;
 
-export function optionPrompt(workflow, lists, ask, write, showHindi) {
+export function optionPrompt(workflow, lists, ask, write, showHindi, otherWorkflows = []) {
   function label(option) {
     return showHindi ? option.en + " / " + option.hi : option.en;
   }
@@ -13,6 +13,21 @@ export function optionPrompt(workflow, lists, ask, write, showHindi) {
     if (!isResolved(workflow, question, record)) return false;
     const options = await lists.known(question.list, optionContext(workflow, record), offline);
     return isResolved(workflow, question, record, options);
+  }
+
+  async function reuse(question, record, offline) {
+    const value = getPath(record, question.path);
+    if (!bilingual(value) || getPath(record, codePath(workflow, question.list))) return undefined;
+    const shared = otherWorkflows.some((other) => other.steps.some((step) =>
+      step.list && step.value === question.path &&
+      isResolved(other, { path: step.value, list: step.list }, record)));
+    if (!shared) return undefined;
+    const options = await lists.known(question.list, optionContext(workflow, record), offline);
+    if (!options?.length) return { value };
+    const matches = options.filter((option) => normalText(option.hi) === normalText(value.hi));
+    if (matches.length !== 1) return undefined;
+    const previous = matches[0];
+    return { value, picked: { code: previous.code, before: value, previous } };
   }
 
   async function answer(question, record, editing) {
@@ -91,5 +106,5 @@ export function optionPrompt(workflow, lists, ask, write, showHindi) {
     }
   }
 
-  return { resolved, answer };
+  return { resolved, reuse, answer };
 }

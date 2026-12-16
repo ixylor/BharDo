@@ -8,10 +8,11 @@ Open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked**
 
 ## Add a customer
 
-Run `npm run customer` to choose a customer and form. Pick addresses, sectors and businesses from numbered English lists. Search large lists by typing a few letters, or press Enter to browse. The script saves each answer as you go. Use `--hindi` to see both labels.
+Run `npm run customer` to choose a customer and then a form, even when only one form is available. Each form shows how many details that customer still needs. The interview reuses saved facts and shows progress in workflow order. Search large option lists by typing a few letters, or press Enter to browse. The script saves each answer as you go. Use `--hindi` to see both labels.
 
 ```sh
 npm run customer -- 1
+npm run customer -- 1 --form cm-kamal
 npm run customer -- 1 --edit
 npm run customer -- --check
 ```
@@ -42,7 +43,7 @@ Use **Refresh** in the side panel to pick up new or edited records. Customer fil
 
 1. Pick a record. Resolve any document choices and correct malformed values before selecting **Start**. You can start with missing details.
 2. Follow the panel instructions at each pause. For an outlined field, enter a value on the form and move focus away. BharDo resumes once the value has held for about two seconds. You can also select **Continue**. The panel lists unexpected empty fields for you to review.
-3. Enter the captcha, review the application and submit it yourself. Select **Finish** when done.
+3. At **Review and submit**, BharDo scrolls to and outlines the captcha box. It puts the cursor there once if you are outside an editable field. Enter the captcha, review the application and submit it yourself. Select **Finish** when done.
 
 | State | What to do |
 | --- | --- |

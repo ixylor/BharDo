@@ -14,6 +14,7 @@ Chrome (MV3) extension that fills staged web forms from a hardcoded workflow plu
 - Content scripts are classic scripts sharing `globalThis.BharDo`; background, side panel and data source are ES modules.
 - Small files, plain names, short comments that explain why.
 - Only fake people in tests and samples. This repo is public.
+- Run customer CLI tests with fake records in temporary folders, as in `test/unit/customer.test.js`.
 - Never open or automate the live government site from tests.
 
 ## Done means
