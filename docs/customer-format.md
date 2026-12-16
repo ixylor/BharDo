@@ -35,17 +35,22 @@ One JSON file per customer in `data/customer/`, for example `data/customer/1.jso
     "permanent": { "sameAsCurrent": "yes" }                 // or the same fields as current
   },
 
+  // Each document holds what is PRINTED ON IT, even when it differs from the facts above.
+  // Any document may have: name, nameHindi, dob, fatherName, spouseName, address. Names use the
+  // same three parts, or one string when the parts are unclear: "name": "SEEMA KUMARI"
   "documents": {
-    "aadhaar": { "number": "", "name": "", "mobile": "" },  // name/mobile only if different from above
-    "pan":     { "number": "", "name": "" },
-    "voter":   { "epicNumber": "", "name": "", "boothNumber": "", "serialNumber": "", "form6Number": "" },
-    "ration":  { "number": "", "type": "" },
-    "income":  { "certificateNumber": "", "annualIncome": "" },
-    "caste":   { "certificateNumber": "" },
-    "domicile":{ "certificateNumber": "" }
+    "aadhaar":  { "number": "", "name": { "firstName": "", "middleName": "", "lastName": "" }, "dob": { "dd": "", "mm": "", "yy": "" }, "mobile": "" },
+    "pan":      { "number": "", "name": {}, "dob": {}, "fatherName": "" },
+    "voter":    { "epicNumber": "", "name": {}, "boothNumber": "", "serialNumber": "", "form6Number": "" },
+    "ration":   { "number": "", "name": {}, "type": "" },
+    "income":   { "certificateNumber": "", "name": {}, "annualIncome": "" },
+    "caste":    { "certificateNumber": "", "name": {} },
+    "domicile": { "certificateNumber": "", "name": {} },
+    "marksheet":{ "rollNumber": "", "name": {}, "dob": {} },
+    "bank":     { "name": {} }
   },
 
-  "bank": { "accountHolder": "", "accountNumber": "", "ifsc": "", "bankName": "", "branch": "" },
+  "bank": { "accountNumber": "", "ifsc": "", "bankName": "", "branch": "" },
   "education": { "highest": "", "board": "", "year": "" },
 
   "forms": {                                                // answers only one form asks for
@@ -66,10 +71,21 @@ Workflows read these as `derived.*`. They are worked out when a run starts, from
 | `derived.fatherOrHusbandName` | | spouse if married or widowed and female, otherwise father |
 | `derived.dobSlash`, `dobDash`, `dobIso` | `02/09/1995`, `02-09-1995`, `1995-09-02` | only when the date is real |
 | `derived.age` | `31` | completed years today |
-| `derived.aadhaarName`, `panName`, `voterName` | | the name on that document, otherwise `fullName` |
+| `derived.names` | | every known name with its source: `[{ source: "profile", value }, { source: "aadhaar", value }, ...]` |
+| `derived.dobs` | | the same for dates of birth |
 | `derived.aadhaarMobile` | | Aadhaar mobile, otherwise `contact.mobile` |
 | `derived.currentAddressLine`, `permanentAddressLine` | | non-empty parts joined with `, ` |
 | `derived.voterIdType` | `epic` | `epic` if there is an EPIC number, `form6` if only a Form-6 number |
+
+## When documents disagree
+
+The same person can be "Sima Kumari" on Aadhaar and "Seema Kumari" on the voter card. BharDo never picks silently.
+
+- A workflow step reads such a fact as a **choice**: `choice: "name"` (or `"dob"`), with `prefer: "aadhaar"` when the form says which document it wants.
+- Before filling starts, all choices the form needs are collected. If every known value is the same, it is used without asking. Comparison ignores letter case, spacing and dots, and nothing else: `Sima` and `Seema` are different.
+- If they differ, the panel asks once per fact, showing each distinct value and the documents it comes from. The preferred document is labelled "This form asks for the Aadhaar name", but **nothing is preselected** and filling does not start until the operator chooses.
+- If they agree but the preferred document's own value is missing, use the agreed value and say so in the panel.
+- The answer is kept with the run, as the source (`aadhaar`), so reloads, retries and "start again" do not ask twice. A new run asks again. History records the source, never the value.
 
 ## Checks
 

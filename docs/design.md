@@ -23,7 +23,7 @@ side panel  --start/continue/stop-->  background  --run step N-->  content scrip
 ```
 
 - **Side panel** (not a popup: popups close as soon as the operator clicks the page). Pick a record, Start, watch steps, Continue after a human step, Stop.
-- **Background** owns one run per tab in `chrome.storage.session`: `{ workflowId, record, stepIndex, status, message, steps, runToken }`. `storage.session` is memory-only, so personal data is gone when the browser closes. The service worker may be killed at any time, so nothing important lives in its variables.
+- **Background** owns one run per tab in `chrome.storage.session`: `{ workflowId, record, stepIndex, status, message, steps, choices, runToken }`. `storage.session` is memory-only, so personal data is gone when the browser closes. The service worker may be killed at any time, so nothing important lives in its variables.
 - **Content script** executes steps. On load it asks the background whether this tab has an unfinished run, and carries on from `stepIndex`. That is what makes it survive full-page reloads (pressing "send OTP" reloads the page).
 - Steps are **idempotent**: a field that already holds the right value is left alone. A step interrupted by a reload is simply run again.
 
@@ -43,6 +43,8 @@ Each workflow maps its own option texts from the neutral values in the record, s
 | `radio` | picks the radio whose selector is mapped from the data value |
 | `select` | waits for options to load, picks by value or visible text |
 | `human` | pauses with instructions; resumes on Continue, or by itself when `doneWhen` becomes true |
+
+A step takes its data from `value` or from `choice` (a fact that documents may disagree on; see `docs/customer-format.md`).
 
 Common properties: `id`, `label`, `section`, `target` (list of selectors, tried in order), `value` (path in the record, e.g. `address.current.district`), `when` (run only if a record path equals a value), `optional` (skip if the record has no value or, after a short wait, the field is absent).
 
@@ -98,8 +100,8 @@ ASP.NET WebForms, inspected 16 Dec 2026. Ids are prefixed `MainContent_`, except
    - Marital status: `rbMarried`, `rbUnmarried`, `rbtalakshuda` (divorced), `rbVidhwa` (widowed).
    - Category: `RadioButton1` general, `RadioButton3` obc, `RadioButton4` sc, `RadioButton5` st, `RadioButton2` ews.
    - Work: `ddlSector` → `ddlVyavsay`.
-4. **Human:** applicant reads and ticks the 8 declarations. Done when all of `chkD1 chkD2 chkD3 chkD4 CheckBox1 chkD6 chkD5 CheckBox2` are checked.
-5. Fill `txtConfirmName` (`derived.aadhaarName`), `txtConfirmMobile` and `txtConfirmMobileReenter` (`derived.aadhaarMobile`), and optional `txtAltMobile`, `txtAltMobileReenter` (`contact.alternateMobile`).
+4. **Human:** applicant reads and ticks the 8 declarations. If the Aadhaar and voter names differ, the instruction points this out, because declaration 7 is about exactly that. Done when all of `chkD1 chkD2 chkD3 chkD4 CheckBox1 chkD6 chkD5 CheckBox2` are checked.
+5. Fill `txtConfirmName` (`choice: "name"`, `prefer: "aadhaar"`), `txtConfirmMobile` and `txtConfirmMobileReenter` (`derived.aadhaarMobile`), and optional `txtAltMobile`, `txtAltMobileReenter` (`contact.alternateMobile`).
 6. **Human:** type the captcha, review everything, submit. Run is finished here.
 
 The assisted page (`?mode=anya`) adds a helper-Aadhaar section before step 1. When `#MainContent_txtAsstAadhaar` is present, pause first for the operator to complete it; the operator's own Aadhaar is never stored in records. Applicant fields may be disabled until then.
