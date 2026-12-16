@@ -130,6 +130,8 @@ async function startEpic(s, selected = "voter") {
 async function otp(s) {
   const { form, panel } = s;
   const ready = await waitRun(s, "waiting-human", "aadhaar-otp");
+  await panel.setViewportSize({ width: 360, height: 800 });
+  assert.ok(await panel.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "a long record name must not widen the panel");
   assert.equal(ready.steps.aadhaar.status, "done");
   await panelText(s, "Have the applicant give consent");
   assert.equal(await form.locator("#MainContent_chkAadhaarConsent").isChecked(), false);
