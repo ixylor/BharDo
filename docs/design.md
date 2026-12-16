@@ -60,7 +60,7 @@ The site is slow and fails often. Failure is a normal state, not an exception.
 
 **Error codes**: `FIELD_NOT_FOUND`, `FIELD_DISABLED`, `OPTION_NOT_FOUND`, `OPTION_AMBIGUOUS`, `OPTIONS_NOT_LOADED`, `VALUE_NOT_KEPT`, `BAD_DATA`, `SERVER_ERROR`, `NETWORK_ERROR`, `FORM_RESET`.
 
-**Automatic retry** is for temporary problems only (`FIELD_NOT_FOUND`, `FIELD_DISABLED`, `OPTIONS_NOT_LOADED`, `VALUE_NOT_KEPT`): at most 3 attempts with growing waits. When a dependent select's options never arrive, the retry re-fires the parent select's `change` (step property `dependsOn`). Data problems (`OPTION_NOT_FOUND`, `OPTION_AMBIGUOUS`, `BAD_DATA`) fail at once: retrying cannot help. All record values a workflow needs are checked before the first field is touched.
+**Automatic retry** is for temporary problems only (`FIELD_NOT_FOUND`, `FIELD_DISABLED`, `OPTIONS_NOT_LOADED`, `VALUE_NOT_KEPT`): at most 3 attempts with growing waits. When a dependent select's options never arrive, the retry re-fires the parent select's `change` (step property `dependsOn`). Data problems (`OPTION_NOT_FOUND`, `OPTION_AMBIGUOUS`) are not retried, since that cannot help: the run waits for the operator. All record values a workflow needs are checked before the first field is touched.
 
 **Server failures** are seen by the background through non-blocking `webRequest` listeners, limited to the workflow's host: status 429 or >= 500 on `main_frame` or `xmlhttprequest`, and `onErrorOccurred` (ignoring `net::ERR_ABORTED`, which ordinary navigation causes).
 
@@ -72,6 +72,22 @@ The site is slow and fails often. Failure is a normal state, not an exception.
 **Operator choices** when not running: **Retry this step**, **Skip this step** (after filling it by hand), **Start again from step 1** (same record), **Stop**.
 
 Only one runner may act per tab. Each run has a `runToken` that changes on start, retry, skip, restart and stop; a content script whose token is stale stops, and the background ignores its messages.
+
+### When BharDo does not know what to fill, it waits
+
+Not knowing is a pause, not a failure, and never a guess. Run status is `waiting-human`; the page scrolls to the field and outlines it, and the panel names it and says why.
+
+| situation | what happens |
+|---|---|
+| Captcha, OTP, consent, declaration, verify, submit | always waits (rule 1) |
+| The customer file has no value for a needed field | the panel lists missing details before Start, and the run may start anyway; it waits when it reaches each one |
+| `OPTION_NOT_FOUND` or `OPTION_AMBIGUOUS` | waits for the operator to pick from the form's own list |
+| `FIELD_NOT_FOUND`, `FIELD_DISABLED`, `OPTIONS_NOT_LOADED`, `VALUE_NOT_KEPT` after all retries | waits, with Retry as well as Continue |
+| The form shows a field the workflow does not know | at each human pause and before the final one, lists visible, enabled, empty fields not covered by the workflow (leaving out search boxes inside dropdown widgets), so a changed form is noticed |
+
+While waiting for a field the workflow knows, BharDo watches it and continues once it has held a value for about 2 seconds and is no longer focused. Continue always works too. There is no time limit. A value typed by hand is never overwritten, and is not saved to the customer file or shown in history; the step is recorded as `done` with `byHand: true`.
+
+A value that is present but malformed (`BAD_DATA`, such as an 11-digit Aadhaar) still stops before filling starts, because the file needs correcting. This section replaces the earlier statements that option problems and missing data fail the run.
 
 ## CM-KAMAL: facts from the live page
 
@@ -91,7 +107,7 @@ ASP.NET WebForms, inspected 16 Dec 2026. Ids are prefixed `MainContent_`, except
 ### Order
 
 1. Aadhaar: fill `txtAadhaar`. **Human:** applicant's consent, send OTP, enter OTP. Continue button.
-2. Voter: pick `rblEpicAvailable_0` (epic) or `_1` (form6) from `derived.voterIdType`. If neither number is known, the pre-check stops the run.
+2. Voter: pick `rblEpicAvailable_0` (epic) or `_1` (form6) from `derived.voterIdType`. If neither number is known, wait for the operator to choose and fill it.
    - epic: fill `#txtEpic`. **Human:** verify. Done when `[id$=txtEpicBoothNo]` or `[id$=chkEpicSelfDecl]` or `[id$=chkEpicAsstDecl]` exists. Fill `[id$=txtEpicBoothNo]`, `[id$=txtEpicVoterSerialNo]` (optional). **Human:** check voter details, tick the declaration. Done when `MainContent_ddlDistrict` is enabled.
    - form6: fill `txtEpicApprovalNo`. **Human:** finish whatever the pop-up asks. Continue button.
 3. Address: area `rbRural` / `rbUrban`.
