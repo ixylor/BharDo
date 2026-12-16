@@ -1,0 +1,14 @@
+{
+  "name": "bhardo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Browser extension that fills staged web forms from a workflow and a JSON record.",
+  "scripts": {
+    "test": "node --test \"test/unit/*.test.js\"",
+    "test:e2e": "node --test \"test/e2e/*.test.js\"",
+    "serve": "node scripts/serve.js"
+  },
+  "devDependencies": {
+    "playwright": "1.64.0"
+  }
+}

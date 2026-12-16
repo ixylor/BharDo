@@ -1,0 +1,9 @@
+node_modules/
+*.zip
+*.crx
+*.pem
+test-results/
+
+# Real applicant data never goes into git (this repo is public)
+data/*
+!data/applicants.sample.json
