@@ -4,6 +4,7 @@ node_modules/
 *.pem
 test-results/
 
-# Real applicant data never goes into git (this repo is public)
+# Real customer data never goes into git (this repo is public).
+# Only the made-up people in data/samples are shared.
 data/*
-!data/applicants.sample.json
+!data/samples/

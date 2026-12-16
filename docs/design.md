@@ -3,14 +3,14 @@
 BharDo ("fill it in") is a Chrome extension that fills long, staged web forms. Two inputs drive it:
 
 - a **workflow**: hardcoded per form; says which fields exist, how to find them, and in what order to fill them
-- a **record**: one person's data, from JSON today and from a database or app later
+- a **record**: one customer's details, from JSON today and from a database or app later. The format is form-independent: see `docs/customer-format.md`
 
 First form: UP Government CM-KAMAL application, `https://cmkamal.up.gov.in/Apply/Aavedan.aspx`.
 
 ## Rules that never bend
 
 1. **The operator does the human steps.** BharDo never ticks consent or declaration boxes, never types an OTP or captcha, and never presses send-OTP, verify, save-draft, reset or submit. It stops, says what is needed, and waits. The engine has no "click a button" action, and refuses to fill fields whose id or name contains `captcha` or `otp`.
-2. **Real data stays out of git and off the network.** `data/applicants.json` is gitignored. BharDo makes no network requests apart from reading its own files. Values are never logged.
+2. **Real data stays out of git and off the network.** everything in `data/` except `data/samples/` is gitignored. BharDo makes no network requests apart from reading its own files. Values are never logged.
 3. **Never guess.** If a field or option is missing, ambiguous, or does not keep its value, stop on that step and say which one.
 
 ## How it works
@@ -29,7 +29,11 @@ side panel  --start/continue/stop-->  background  --run step N-->  content scrip
 
 ### Data source
 
-`src/data/source.js` exports `listRecords()` and `getRecord(id)`, both async. Today they read `data/applicants.json`, falling back to the sample. Moving to a DB or app means rewriting this one file.
+`src/data/source.js` exports `listRecords()` and `getRecord(id)`, both async. Today they read `data/customer/*.json`, one file per customer, falling back to `data/samples/*.json` (clearly labelled as samples) when there are none. The side panel lists the folder with `chrome.runtime.getPackageDirectoryEntry` (foreground pages only) and reads each file fresh, so a new or edited customer appears without reloading the extension. One broken file must not hide the others: list it with its error. Moving to a DB or app means rewriting this one file.
+
+`src/data/derive.js` is pure: it takes a record and returns it with `derived` added. Workflows may read stored facts and derived values alike. Adding a derived value means adding one small function there.
+
+Each workflow maps its own option texts from the neutral values in the record, so the customer file never contains one website's ids.
 
 ### Workflow steps
 
@@ -40,7 +44,7 @@ side panel  --start/continue/stop-->  background  --run step N-->  content scrip
 | `select` | waits for options to load, picks by value or visible text |
 | `human` | pauses with instructions; resumes on Continue, or by itself when `doneWhen` becomes true |
 
-Common properties: `id`, `label`, `section`, `target` (list of selectors, tried in order), `value` (path in the record, e.g. `address.district`), `when` (run only if a record path equals a value), `optional` (skip if the record has no value or, after a short wait, the field is absent).
+Common properties: `id`, `label`, `section`, `target` (list of selectors, tried in order), `value` (path in the record, e.g. `address.current.district`), `when` (run only if a record path equals a value), `optional` (skip if the record has no value or, after a short wait, the field is absent).
 
 ## Tracking and failure recovery
 
@@ -85,7 +89,7 @@ ASP.NET WebForms, inspected 16 Dec 2026. Ids are prefixed `MainContent_`, except
 ### Order
 
 1. Aadhaar: fill `txtAadhaar`. **Human:** applicant's consent, send OTP, enter OTP. Continue button.
-2. Voter: pick `rblEpicAvailable_0` (epic) or `_1` (form6).
+2. Voter: pick `rblEpicAvailable_0` (epic) or `_1` (form6) from `derived.voterIdType`. If neither number is known, the pre-check stops the run.
    - epic: fill `#txtEpic`. **Human:** verify. Done when `[id$=txtEpicBoothNo]` or `[id$=chkEpicSelfDecl]` or `[id$=chkEpicAsstDecl]` exists. Fill `[id$=txtEpicBoothNo]`, `[id$=txtEpicVoterSerialNo]` (optional). **Human:** check voter details, tick the declaration. Done when `MainContent_ddlDistrict` is enabled.
    - form6: fill `txtEpicApprovalNo`. **Human:** finish whatever the pop-up asks. Continue button.
 3. Address: area `rbRural` / `rbUrban`.
@@ -95,7 +99,7 @@ ASP.NET WebForms, inspected 16 Dec 2026. Ids are prefixed `MainContent_`, except
    - Category: `RadioButton1` general, `RadioButton3` obc, `RadioButton4` sc, `RadioButton5` st, `RadioButton2` ews.
    - Work: `ddlSector` → `ddlVyavsay`.
 4. **Human:** applicant reads and ticks the 8 declarations. Done when all of `chkD1 chkD2 chkD3 chkD4 CheckBox1 chkD6 chkD5 CheckBox2` are checked.
-5. Fill `txtConfirmName`, `txtConfirmMobile`, `txtConfirmMobileReenter`, and optional `txtAltMobile`, `txtAltMobileReenter`.
+5. Fill `txtConfirmName` (`derived.aadhaarName`), `txtConfirmMobile` and `txtConfirmMobileReenter` (`derived.aadhaarMobile`), and optional `txtAltMobile`, `txtAltMobileReenter` (`contact.alternateMobile`).
 6. **Human:** type the captcha, review everything, submit. Run is finished here.
 
 The assisted page (`?mode=anya`) adds a helper-Aadhaar section before step 1. When `#MainContent_txtAsstAadhaar` is present, pause first for the operator to complete it; the operator's own Aadhaar is never stored in records. Applicant fields may be disabled until then.
