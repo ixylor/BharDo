@@ -10,6 +10,10 @@ const months = [
 
 const trim = (value) => typeof value === "string" ? value.trim() : "";
 const join = (object, keys, separator) => keys.map((key) => trim(object?.[key])).filter(Boolean).join(separator);
+const addressLine = (address) => addressParts.map((part) => {
+  const value = address?.[part];
+  return typeof value === "string" ? trim(value) : trim(value?.en) || trim(value?.hi);
+}).filter(Boolean).join(", ");
 export const fullName = (value) => typeof value === "string" ? value.trim() : join(value, nameParts, " ");
 
 export function monthNumber(value) {
@@ -87,11 +91,11 @@ export const derivedValues = {
   },
   currentAddressLine: {
     needs: addressFacts("current"),
-    get: (record) => join(record.address?.current, addressParts, ", ")
+    get: (record) => addressLine(record.address?.current)
   },
   permanentAddressLine: {
     needs: (record) => addressFacts(permanentIsCurrent(record) ? "current" : "permanent"),
-    get: (record) => join(permanentIsCurrent(record) ? record.address?.current : record.address?.permanent, addressParts, ", ")
+    get: (record) => addressLine(permanentIsCurrent(record) ? record.address?.current : record.address?.permanent)
   },
   voterIdType: {
     needs: ["documents.voter.epicNumber", "documents.voter.form6Number"], alternative: true,

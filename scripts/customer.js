@@ -6,10 +6,16 @@ import { resolve, join } from "node:path";
 import { dateParts, monthNumber, parseDate } from "../src/data/derive.js";
 import { disagreements, getPath, inspectRecord } from "../src/data/validate.js";
 import { filledQuestions, hasFact, missingQuestions, questionsFor, validateAnswer } from "../src/data/questions.js";
+import { saveSelection } from "../src/data/selections.js";
 import { workflows } from "../src/workflows/current.js";
+import { addressLists } from "./form-options.js";
+import { optionPrompt } from "./customer-options.js";
 
 const directory = resolve("data", "customer");
-const write = (text = "") => stdout.write(text + "\n");
+const { bilingual, transliterate } = globalThis.BharDo.optionTools;
+let showHindi = false;
+const display = (text) => showHindi ? text : transliterate(text);
+const write = (text = "") => stdout.write(display(text) + "\n");
 const reservedId = /^(?:con|prn|aux|nul|com[0-9¹²³]|lpt[0-9¹²³])(?:\.|$)/i;
 const validId = (id) => Boolean(id) && !/[<>:"/\\|?*\u0000-\u001f]/u.test(id) &&
   !/[. ]$/.test(id) && !reservedId.test(id);
@@ -56,14 +62,8 @@ async function saveRecord(id, record) {
   }
 }
 
-function put(object, [key, ...rest], value) {
-  if (!rest.length) return { ...object, [key]: value };
-  const child = Object.hasOwn(object, key) && object[key] && typeof object[key] === "object" &&
-    !Array.isArray(object[key]) ? object[key] : {};
-  return { ...object, [key]: put(child, rest, value) };
-}
-
 function presentValue({ path, value, format }) {
+  if (bilingual(value)) return showHindi ? value.en + " / " + value.hi : value.en;
   if (["documents.aadhaar.number", "documents.pan.number", "bank.accountNumber"].includes(path)) {
     const number = value.replace(/[\s-]/g, "");
     return number.length > 4 ? "•••• " + number.slice(-4) : "••••";
@@ -150,15 +150,26 @@ async function answerQuestion(ask, question, editing = false) {
   }
 }
 
-function summary(id, workflow, record) {
+async function summary(id, workflow, record, picker) {
   const inspection = inspectRecord(record, workflow);
   const missing = missingQuestions(workflow, record);
+  const unresolved = [];
+  for (const step of workflow.steps) {
+    if (!step.list) continue;
+    for (const question of questionsFor(step, workflow, record)) {
+      if (hasFact(getPath(record, question.path)) && !await picker.resolved(question, record)) {
+        unresolved.push(question.label);
+      }
+    }
+  }
   write(id + ".json · " + workflow.label);
-  if (!missing.length && !inspection.errors.length && !inspection.unavailable.length && !inspection.missing.length) {
+  if (!missing.length && !unresolved.length && !inspection.errors.length && !inspection.unavailable.length &&
+      !inspection.missing.length) {
     write("  No details missing.");
   } else {
     for (const question of missing) write("  Missing " + question.label + (question.optional ? " (optional)" : ""));
     if (!missing.length) for (const message of inspection.missing) write("  " + message);
+    for (const label of unresolved) write("  " + label + " needs choosing from the list.");
   }
   for (const message of [...inspection.errors, ...inspection.unavailable, ...inspection.warnings]) write("  " + message);
   for (const { label, sources } of disagreements(record)) {
@@ -168,20 +179,26 @@ function summary(id, workflow, record) {
 
 async function checkAll() {
   const ids = await customerIds();
+  const lists = addressLists();
   if (!ids.length) write("No customer files.");
   for (const id of ids) {
     const { record, error } = await readRecord(id);
     if (error) write(error);
-    else for (const workflow of workflows) summary(id, workflow, record);
+    else for (const workflow of workflows) await summary(id, workflow, record, optionPrompt(workflow, lists));
   }
 }
 
 async function updateCustomer(ask, id, workflow, original, edit) {
   let record = original;
-  const save = async (question, value) => {
+  const picker = optionPrompt(workflow, addressLists(), ask, write, showHindi);
+  const answer = async (question, editing = false) => question.list
+    ? picker.answer(question, record, editing)
+    : { value: await answerQuestion(ask, question, editing) };
+  const save = async (question, result) => {
+    if (result?.value === undefined) return;
     const latest = await readRecord(id);
     if (!latest.record) throw new Error();
-    record = put(latest.record, question.path.split("."), value);
+    record = saveSelection(workflow, latest.record, question, result.value, result.picked);
     await saveRecord(id, record);
   };
   if (edit) {
@@ -192,36 +209,40 @@ async function updateCustomer(ask, id, workflow, original, edit) {
       const selected = await choose(ask, "Field to edit", fields.map((question) => ({
         label: question.label + " · " + presentValue(question), question
       })), true);
-      if (selected) {
-        const value = await answerQuestion(ask, selected.question, true);
-        if (value !== undefined) await save(selected.question, value);
-      }
+      if (selected) await save(selected.question, await answer(selected.question, true));
     }
   } else {
     const asked = new Set();
     for (const step of workflow.steps) {
       for (;;) {
-        const question = questionsFor(step, workflow, record).find((item) =>
-          !asked.has(item.path) && !hasFact(getPath(record, item.path)));
+        let question;
+        for (const item of questionsFor(step, workflow, record)) {
+          if (asked.has(item.path)) continue;
+          if (item.list ? !await picker.resolved(item, record) : !hasFact(getPath(record, item.path))) {
+            question = item;
+            break;
+          }
+        }
         if (!question) break;
-        const value = await answerQuestion(ask, question);
+        const result = await answer(question);
         asked.add(question.path);
-        if (value !== undefined) await save(question, value);
+        await save(question, result);
       }
     }
   }
-  summary(id, workflow, record);
+  await summary(id, workflow, record, picker);
 }
 
 async function main(args) {
   const ids = args.filter((arg) => !arg.startsWith("--"));
   const flags = args.filter((arg) => arg.startsWith("--"));
-  if (ids.length > 1 || flags.some((arg) => !["--edit", "--check"].includes(arg)) ||
+  if (ids.length > 1 || flags.some((arg) => !["--edit", "--check", "--hindi"].includes(arg)) ||
       (flags.includes("--check") && (ids.length || flags.includes("--edit")))) {
-    write("Usage: npm run customer -- [id] [--edit] or npm run customer -- --check");
+    write("Usage: npm run customer -- [id] [--edit] [--hindi] or npm run customer -- --check");
     process.exitCode = 1;
     return;
   }
+  showHindi = flags.includes("--hindi");
   if (flags.includes("--check")) return checkAll();
 
   // The iterator retains lines that arrive while an earlier answer is being written.
@@ -237,7 +258,7 @@ async function main(args) {
   terminal.on("SIGINT", interrupt);
   process.on("SIGINT", interrupt);
   const ask = async (label) => {
-    stdout.write(label + "\n> ");
+    stdout.write(display(label) + "\n> ");
     const line = await lines.next();
     if (!stdin.isTTY) stdout.write("\n");
     if (interrupted || line.done) throw new Interrupted();

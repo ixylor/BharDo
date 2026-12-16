@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import "../../src/workflows/current.js";
 import "../../src/content/fields.js";
 
 const { matchOption, normalText } = globalThis.BharDo.fields;
@@ -25,4 +26,23 @@ test("distinguishes missing, placeholder-only, disabled and ambiguous choices", 
   assert.equal(matchOption([option("X", "X", true), option("Y", "Other")], "X").code, "OPTION_NOT_FOUND");
   assert.equal(matchOption([option("X", "Duplicate"), option("Y", " Duplicate ")], "Duplicate").code, "OPTION_AMBIGUOUS");
   assert.equal(matchOption([option("X", "First"), option("X", "Second")], "X").code, "OPTION_AMBIGUOUS");
+});
+
+test("site codes require the same Hindi label, and text alone cannot pick a duplicate", () => {
+  const ward = (value, text) => ({ value, text, disabled: false });
+  const choices = [ward("1", "भदोही"), ward("2", "रामपुर"), ward("3", "रामपुर")];
+  assert.equal(matchOption(choices, { answer: { hi: "रामपुर", en: "Rampur" }, code: "3" }).option.value, "3");
+  assert.equal(matchOption(choices, { answer: { hi: "रामपुर", en: "Rampur" }, code: "1" }).code, "OPTION_AMBIGUOUS");
+  assert.equal(matchOption(choices, { answer: "Bhadohi", code: "2" }).option.value, "1");
+  assert.equal(matchOption(choices, { answer: "Bhadoi", code: "1" }).code, "OPTION_NOT_FOUND");
+  assert.equal(matchOption(choices, { answer: "Rampur", code: "3" }).code, "OPTION_AMBIGUOUS");
+});
+
+test("English and Hindi searches tolerate common spelling variations without changing exact matching", () => {
+  const { placeOption, searchOptions, transliterate } = globalThis.BharDo.optionTools;
+  const choices = [placeOption("भदोही", "198"), placeOption("सुरहन", "5"), placeOption("ज्ञानपुर", "998")];
+  assert.deepEqual(choices.map(({ en }) => en), ["Bhadohi", "Surhan", "Gyanpur"]);
+  for (const query of ["Bhadohi", "Bhadoi", "भदोही"]) assert.equal(searchOptions(choices, query)[0].value, "198");
+  for (const query of ["Surhan", "Surahan", "सुरहन"]) assert.equal(searchOptions(choices, query)[0].value, "5");
+  assert.equal(transliterate("०१ लहरतारा"), "01 Lahartara");
 });

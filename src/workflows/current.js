@@ -1,3 +1,5 @@
+import "./options.js";
+import "./sectors.js";
 import "./cm-kamal.js";
 
 export const { workflow } = globalThis.BharDo;

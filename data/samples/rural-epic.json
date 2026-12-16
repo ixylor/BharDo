@@ -5,8 +5,12 @@
     "voter": {"epicNumber": "ZZZ0000001", "name": "Seema Example", "boothNumber": "12", "serialNumber": "34"}
   },
   "contact": {"alternateMobile": "6000000002"},
-  "address": {"current": {"area": "rural", "district": "आगरा", "tehsil": "Demo Tehsil", "block": "Demo Block", "village": "फ़र्ज़ी गाँव"}},
+  "address": {"current": {"area": "rural", "district": {"hi": "आगरा", "en": "Agra"},
+    "tehsil": {"hi": "नमूना तहसील", "en": "Demo Tehsil"}, "block": {"hi": "नमूना ब्लॉक", "en": "Demo Block"},
+    "village": {"hi": "फ़र्ज़ी गाँव", "en": "Demo Village"}}},
   "maritalStatus": "married",
   "category": "obc",
-  "forms": {"cm-kamal": {"sector": "सेवा एवं तकनीकी क्षेत्र", "business": "Demo Repairs"}}
+  "forms": {"cm-kamal": {"sector": {"hi": "सेवा एवं तकनीकी क्षेत्र", "en": "Services and technical trades"},
+    "business": {"hi": "अन्य", "en": "Other"},
+    "codes": {"district": "D1", "tehsil": "T1", "block": "B1", "village": "V1", "sector": "3", "business": "49816"}}}
 }

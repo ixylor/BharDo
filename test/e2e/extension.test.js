@@ -6,7 +6,7 @@ import { join, dirname } from "node:path";
 import { chromium } from "playwright";
 import { fixtureServer } from "../fixtures/server.js";
 import { declarationIds, path as formPath } from "../fixtures/form.js";
-import "../../src/workflows/cm-kamal.js";
+import "../../src/workflows/current.js";
 
 const { workflow } = globalThis.BharDo;
 const root = fileURLToPath(new URL("../../", import.meta.url));
@@ -35,6 +35,19 @@ before(async () => {
   const missing = JSON.parse(await readFile(join(extension, "data", "samples", "rural-epic.json"), "utf8"));
   delete missing.forms["cm-kamal"].sector;
   await writeFile(join(extension, "data", "samples", "missing-sector.json"), JSON.stringify(missing));
+  const duplicate = JSON.parse(await readFile(join(extension, "data", "samples", "rural-epic.json"), "utf8"));
+  Object.assign(duplicate.address.current, {
+    district: "Bhadohi", tehsil: { hi: "भदोही", en: "Bhadohi" }, village: { hi: "रामपुर", en: "Rampur" }
+  });
+  // The district code is stale. The village code must disambiguate two identical Hindi labels.
+  Object.assign(duplicate.forms["cm-kamal"].codes, { tehsil: "997", village: "V3" });
+  await writeFile(join(extension, "data", "samples", "duplicate-village.json"), JSON.stringify(duplicate));
+  const town = JSON.parse(await readFile(join(extension, "data", "samples", "urban.json"), "utf8"));
+  Object.assign(town.address.current, { urbanType: "town", city: { hi: "नगर पंचायत देवगाँव", en: "Devgaon Town Council" } });
+  delete town.address.current.ward;
+  delete town.forms["cm-kamal"].codes.ward;
+  town.forms["cm-kamal"].codes.townBody = "UL1";
+  await writeFile(join(extension, "data", "samples", "urban-town.json"), JSON.stringify(town));
   await writeFile(join(extension, "data", "samples", "broken.json"), "{broken");
 
   await new Promise((resolve, reject) => {
@@ -114,9 +127,9 @@ async function panelText({ panel }, text) {
   await panel.locator("#status").getByText(text, { exact: false }).waitFor();
 }
 
-async function startEpic(s, selected = "voter") {
+async function startEpic(s, selected = "voter", record = "rural-epic") {
   const { panel, form } = s;
-  await panel.locator("#record").selectOption("rural-epic");
+  await panel.locator("#record").selectOption(record);
   await panel.locator("fieldset legend").getByText("Choose the name to enter").waitFor();
   assert.equal(await panel.locator("#choices input:checked").count(), 0);
   assert.equal(await panel.getByRole("button", { name: "Start", exact: true }).isDisabled(), true);
@@ -367,37 +380,47 @@ test("a missing sector is listed before Start and a hand-picked sector is preser
   await verifyEpic(s);
   const waiting = await waitRun(s, "waiting-human", "sector");
   assert.equal(waiting.steps.sector.attempts, 0);
-  await pickByHand(s, "ddlSector", "S2");
+  await pickByHand(s, "ddlSector", "1");
   const resumed = await waitRun(s, "waiting-human", "declarations");
   assert.equal(resumed.steps.sector.byHand, true);
-  assert.equal(await s.form.locator("#MainContent_ddlSector").inputValue(), "S2");
+  assert.equal(await s.form.locator("#MainContent_ddlSector").inputValue(), "1");
   const changes = (await audit(s)).filter(({ kind, id }) => kind === "select" && id === "MainContent_ddlSector");
-  assert.deepEqual(changes.map(({ value }) => value), ["S2"]);
+  assert.deepEqual(changes.map(({ value }) => value), ["1"]);
 });
 
-test("urban applicants choose the remaining address fields and optional empty steps are skipped", { timeout: 35000 }, async (t) => {
-  const s = await session(t, "urban");
-  const { panel, form } = s;
-  await panel.locator("#record").selectOption("urban");
-  await panel.getByRole("button", { name: "Start", exact: true }).click();
+test("fills a duplicate village by its verified code and ignores a stale district code", { timeout: 35000 }, async (t) => {
+  const s = await session(t, "duplicate");
+  await startEpic(s, "voter", "duplicate-village");
   await otp(s);
   await verifyEpic(s);
-  const paused = await waitRun(s, "waiting-human", "urban-address");
-  assert.equal(paused.steps.district.status, "done");
-  for (const id of ["booth", "serial", "tehsil", "block", "village"]) {
-    assert.equal(paused.steps[id].status, "skipped");
-  }
-  assert.equal(await form.locator("#MainContent_txtCity").inputValue(), "");
-  assert.equal(await form.locator("#MainContent_txtWard").inputValue(), "");
-  await form.locator("#MainContent_txtCity").fill("Demo City");
-  await form.locator("#MainContent_txtWard").fill("Demo Ward");
-  await panel.getByRole("button", { name: "Continue", exact: true }).click();
   await waitRun(s, "waiting-human", "declarations");
-  for (const id of declarationIds) await form.locator("#MainContent_" + id).check();
-  const finalPause = await waitRun(s, "waiting-human", "submit");
-  assert.equal(finalPause.steps["alt-mobile"].status, "skipped");
-  assert.equal(finalPause.steps["alt-again"].status, "skipped");
-  await form.locator("#MainContent_txtCaptcha").fill("DEMO");
-  await panel.getByRole("button", { name: "Finish", exact: true }).click();
-  await waitRun(s, "finished");
+  assert.equal(await s.form.locator("#MainContent_ddlDistrict").inputValue(), "198");
+  assert.equal(await s.form.locator("#MainContent_ddlVillage").inputValue(), "V3");
+  await s.panel.getByText("Rampur / रामपुर", { exact: true }).waitFor();
 });
+
+for (const [type, record, step, control, code] of [
+  ["corporation", "urban", "ward", "ddlVillage", "WA1"],
+  ["town", "urban-town", "townBody", "ddlBlock", "UL1"]
+]) {
+  test("fills the urban " + type + " route and reaches Finish", { timeout: 40000 }, async (t) => {
+    const s = await session(t, "urban-" + type);
+    const { panel, form } = s;
+    await panel.locator("#record").selectOption(record);
+    await panel.getByRole("button", { name: "Start", exact: true }).click();
+    await otp(s);
+    await verifyEpic(s);
+    const paused = await waitRun(s, "waiting-human", "declarations");
+    for (const id of ["urbanType", "district", "tehsil", step]) assert.equal(paused.steps[id].status, "done");
+    for (const id of ["booth", "serial", "block", "village"]) assert.equal(paused.steps[id].status, "skipped");
+    assert.equal(await form.locator("#MainContent_" + control).inputValue(), code);
+    assert.equal(await form.locator("#MainContent_" + (control === "ddlBlock" ? "ddlVillage" : "ddlBlock")).count(), 0);
+    for (const id of declarationIds) await form.locator("#MainContent_" + id).check();
+    const finalPause = await waitRun(s, "waiting-human", "submit");
+    assert.equal(finalPause.steps["alt-mobile"].status, "skipped");
+    assert.equal(finalPause.steps["alt-again"].status, "skipped");
+    await form.locator("#MainContent_txtCaptcha").fill("DEMO");
+    await panel.getByRole("button", { name: "Finish", exact: true }).click();
+    await waitRun(s, "finished");
+  });
+}

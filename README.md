@@ -8,7 +8,7 @@ Open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked**
 
 ## Add a customer
 
-Run `npm run customer` to choose a customer and form. The script asks for missing details, saves each answer, and keeps earlier answers if you stop. For districts, enter the Hindi label, the English name, or the option number. For tehsil, block, village and business, use the spelling shown on the form.
+Run `npm run customer` to choose a customer and form. Pick addresses, sectors and businesses from numbered English lists. Search large lists by typing a few letters, or press Enter to browse. The script saves each answer as you go. Use `--hindi` to see both labels.
 
 ```sh
 npm run customer -- 1
@@ -25,14 +25,18 @@ You can also create `data/customer/1.json` by hand. The supplied samples appear 
     "aadhaar": {"number": "000000000003", "mobile": "6000000003"},
     "voter": {"form6Number": "TEST0003"}
   },
-  "address": {"current": {"area": "urban", "district": "आगरा"}},
+  "address": {"current": {"area": "urban", "urbanType": "town",
+    "district": {"hi": "आगरा", "en": "Agra"},
+    "tehsil": {"hi": "नमूना तहसील", "en": "Demo Tehsil"},
+    "city": {"hi": "नगर पंचायत देवगाँव", "en": "Devgaon Town Council"}}},
   "maritalStatus": "unmarried",
   "category": "general",
-  "forms": {"cm-kamal": {"sector": "सेवा एवं तकनीकी क्षेत्र", "business": "Demo Repairs"}}
+  "forms": {"cm-kamal": {"sector": {"hi": "सेवा एवं तकनीकी क्षेत्र", "en": "Services and technical trades"},
+    "business": {"hi": "अन्य", "en": "Other"}}}
 }
 ```
 
-Use **Refresh** to pick up new or edited records. Customer files are gitignored. The run is kept in browser session storage, and local history keeps the last 200 runs with step outcomes and the sources selected for document choices.
+Use **Refresh** to pick up new or edited records. Customer files are gitignored. The terminal script reads public address lists and caches them for 30 days. It sends no customer details. The run is kept in browser session storage, and local history keeps the last 200 runs with step outcomes and document choice sources.
 
 ## Use and recover
 

@@ -10,7 +10,7 @@ First form: UP Government CM-KAMAL application, `https://cmkamal.up.gov.in/Apply
 ## Rules that never bend
 
 1. **The operator does the human steps.** BharDo never ticks consent or declaration boxes, never types an OTP or captcha, and never presses send-OTP, verify, save-draft, reset or submit. It stops, says what is needed, and waits. The engine has no "click a button" action, and refuses to fill fields whose id or name contains `captcha` or `otp`.
-2. **Real data stays out of git and off the network.** everything in `data/` except `data/samples/` is gitignored. BharDo makes no network requests apart from reading its own files. Values are never logged.
+2. **Real data stays out of git and off the network.** Everything in `data/` except `data/samples/` is gitignored. The extension reads its own files. The terminal script can also read the public CM-KAMAL address lists, using a fresh session and sending only public form state and address selection codes. It sends no customer details. Values are never logged.
 3. **Never guess.** If a field or option is missing, ambiguous, or does not keep its value, stop on that step and say which one.
 
 ## How it works
@@ -33,7 +33,7 @@ side panel  --start/continue/stop-->  background  --run step N-->  content scrip
 
 `src/data/derive.js` is pure: it takes a record and returns it with `derived` added. Workflows may read stored facts and derived values alike. Each derived value declares which facts it needs so the customer script can ask for them.
 
-Each workflow maps its own option texts from the neutral values in the record, so the customer file never contains one website's ids.
+Picked options have Hindi and English labels. Each form can keep its own option codes under `forms.<id>.codes`. The extension verifies a code against the stored Hindi label, then tries the Hindi text on its own. For plain English text it accepts a unique exact match of the normalised transliteration.
 
 ### Workflow steps
 
@@ -94,6 +94,7 @@ A value that is present but malformed (`BAD_DATA`, such as an 11-digit Aadhaar) 
 ASP.NET WebForms, inspected 16 Dec 2026. Ids are prefixed `MainContent_`, except `txtEpic` and `rblEpicAvailable_*`.
 
 - Address and sector selects live in UpdatePanels. A `change` event on the native `<select>` triggers `__doPostBack` through a page listener; the server then **replaces the DOM nodes** and fills the next select. Re-query elements after every wait; never hold references.
+- Choosing urban or switching urban type also replaces the district options.
 - The native select is hidden behind a custom widget (`.sd-wrap > select + button.sd-trigger`). The widget's button text is not refreshed by a plain `change` event, but the native value is what gets submitted. Set the native select, dispatch `input` and `change`, and if the trigger's text is stale set it to the chosen option's text.
 - Because the select is hidden by the widget, "is it usable" means present and not disabled, not "visible".
 - If an async postback fails, the page falls back to a full form submit, so a reload can occur mid-step.
@@ -112,7 +113,7 @@ ASP.NET WebForms, inspected 16 Dec 2026. Ids are prefixed `MainContent_`, except
    - form6: fill `txtEpicApprovalNo`. **Human:** finish whatever the pop-up asks. Continue button.
 3. Address: area `rbRural` / `rbUrban`.
    - rural: `ddlDistrict` → `ddlTehsil` → `ddlBlock` → `ddlVillage`.
-   - urban: `ddlDistrict`, then **human** picks the remaining fields, because the urban fields could not be inspected.
+   - urban: choose the type first. For a town, use `ddlDistrict` → `ddlTehsil` → `ddlBlock` (town body). For a city corporation, use `ddlDistrict` → `ddlTehsil` → `ddlVillage` (ward).
    - Marital status: `rbMarried`, `rbUnmarried`, `rbtalakshuda` (divorced), `rbVidhwa` (widowed).
    - Category: `RadioButton1` general, `RadioButton3` obc, `RadioButton4` sc, `RadioButton5` st, `RadioButton2` ews.
    - Work: `ddlSector` → `ddlVyavsay`.
@@ -122,9 +123,15 @@ ASP.NET WebForms, inspected 16 Dec 2026. Ids are prefixed `MainContent_`, except
 
 The assisted page (`?mode=anya`) adds a helper-Aadhaar section before step 1. When `#MainContent_txtAsstAadhaar` is present, pause first for the operator to complete it; the operator's own Aadhaar is never stored in records. Applicant fields may be disabled until then.
 
+### Public option lists
+
+The workflow ships the sector and business catalog. The terminal script requests address lists as needed, with one request in flight, at least 300 ms between request starts, a timeout and one retry. It keeps the public session cookie and refreshed WebForms state between requests. The only other fields it sends are the event target and argument, the public voter-route marker, and the selections already validated against that response. It leaves disabled selects out.
+
+Cached lists are retained for use for 30 days in `data/cache/`. The extension itself relies on the options on the operator's form.
+
 ## Not verified against the live site
 
-Everything after the Aadhaar OTP and EPIC lookup needs a real applicant: the boxes shown after OTP, the voter detail fields, urban address fields, and the Form-6 pop-up.
+The boxes shown after Aadhaar OTP, the voter detail fields, and the Form-6 pop-up still need verification with an applicant. Automated tests exercise the locally reproduced address routes and postbacks.
 
 ## Sources
 

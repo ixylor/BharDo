@@ -1,4 +1,7 @@
+import { workflow } from "../../src/workflows/current.js";
+
 const prefix = "MainContent_";
+const publicPrefix = "ctl00$MainContent$";
 export const path = "/Apply/Aavedan.aspx";
 export const declarationIds = ["chkD1", "chkD2", "chkD3", "chkD4", "CheckBox1", "chkD6", "chkD5", "CheckBox2"];
 const escape = (value = "") => String(value).replace(/[&<>"']/g, (character) => ({
@@ -20,12 +23,12 @@ function radios(state, name, options, off = false, bare = false) {
     disabled(off) + '> ' + label + '</label>').join("");
 }
 
-function options(state, id, label, choices, off) {
+function options(state, id, label, choices, off, namePrefix = prefix) {
   const key = prefix + id;
-  const items = [["", "Choose " + label], ...choices];
+  const items = [["0", "--कोई एक चयन करे--"], ...choices];
   const text = items.find(([value]) => value === state[key])?.[1] ?? items[0][1];
   return '<label for="' + key + '">' + label + '</label><span class="sd-wrap"><select id="' + key +
-    '" name="' + key + '" hidden' + disabled(off) + '>' + items.map(([value, name]) =>
+    '" name="' + namePrefix + id + '" hidden' + disabled(off) + '>' + items.map(([value, name]) =>
     '<option value="' + escape(value) + '"' + (state[key] === value ? " selected" : "") + '>' +
     escape(name) + '</option>').join("") + '</select><button type="button" class="sd-trigger">' + escape(text) + '</button></span>';
 }
@@ -34,21 +37,59 @@ export function addressEnabled(state) {
   return state.voterType === "form6" || Boolean(state.MainContent_chkEpicSelfDecl || state.MainContent_chkEpicAsstDecl);
 }
 
-export function selects(state, withhold) {
-  const off = !addressEnabled(state);
+function addressLists(state, withhold = false) {
+  const urban = state.area === "urban";
+  const town = state.urbanType === "town";
+  const corporation = state.urbanType === "corporation";
   const district = state.MainContent_ddlDistrict;
   const tehsil = state.MainContent_ddlTehsil;
   const block = state.MainContent_ddlBlock;
-  const sector = state.MainContent_ddlSector;
+  const districts = [["D1", "आगरा"], ["D2", "लखनऊ"], ["198", "भदोही"]];
   return [
-    options(state, "ddlDistrict", "District", [["D1", "आगरा"], ["D2", "लखनऊ"]], off),
-    options(state, "ddlTehsil", "Tehsil", withhold ? [] :
-      district ? [["T1", "Demo Tehsil"]] : [["OLD", "Demo Tehsil"]], off || withhold),
-    options(state, "ddlBlock", "Block", tehsil === "T1" ? [["B1", "Demo Block"]] : [], off || !tehsil),
-    options(state, "ddlVillage", "Village", block ? [["V1", "फ़र्ज़ी   गाँव"]] : [], off || !block),
-    options(state, "ddlSector", "Sector", [["S1", "सेवा एवं तकनीकी क्षेत्र"], ["S2", "कृषि"]], off),
-    options(state, "ddlVyavsay", "Business", sector ? [["W1", "Demo Repairs"]] : [], off || !sector)
+    ["ddlDistrict", "District", urban && !town && !corporation ? [] : corporation ? districts.slice(0, 2) : districts],
+    ["ddlTehsil", "Tehsil", withhold ? [] : district === "198"
+      ? [["997", "भदोही"], ["998", "ज्ञानपुर"], ["999", "औराई्"]]
+      : district ? [["T1", "नमूना तहसील"]] : urban ? [] : [["OLD", "नमूना तहसील"]]],
+    ...(!urban || town ? [["ddlBlock", town ? "Town body" : "Block", tehsil
+      ? town ? [["UL1", "नगर पंचायत देवगाँव"]] : [["B1", "नमूना ब्लॉक"]] : []]] : []),
+    ...(!urban || corporation ? [["ddlVillage", corporation ? "Ward" : "Village", corporation
+      ? tehsil ? [["WA1", "01 लहरतारा"]] : []
+      : block ? district === "198" ? [
+        ["V1", "सुरहन"], ["V2", "रामपुर"], ["V3", "रामपुर"],
+        ...Array.from({ length: 21 }, (_, index) => ["X" + index, "नमूना गाँव " + (index + 1)])
+      ] : [["V1", "फ़र्ज़ी   गाँव"]] : []]] : [])
+  ];
+}
+
+export function selects(state, withhold) {
+  const off = !addressEnabled(state);
+  const sector = state.MainContent_ddlSector;
+  const sectorList = workflow.sectors.map(({ value, hi }) => [value, hi]);
+  const businesses = workflow.sectors.find(({ value }) => value === sector)?.businesses ?? [];
+  return [
+    state.area === "urban" ? radios(state, "urbanType", [
+      ["rbNagarNigam", "corporation", "City corporation"], ["rbNagarPalika", "town", "Town"]
+    ]) : "",
+    ...addressLists(state, withhold).map(([id, label, choices]) => options(state, id, label, choices, off || !choices.length)),
+    options(state, "ddlSector", "Sector", sectorList, off),
+    options(state, "ddlVyavsay", "Business", businesses.map(({ value, hi }) => [value, hi]), off || !sector)
   ].join("\n");
+}
+
+export function publicForm(state, version) {
+  return '<form method="post" action="' + path + '">' +
+    '<input type="hidden" name="__VIEWSTATE" value="ticket&amp;' + version + '">' +
+    '<input value="event-' + version + '" name="__EVENTVALIDATION" type="hidden">' +
+    '<input type="hidden" name="PrivatePageField" value="LEAK-ME-NEVER">' +
+    '<input name="ctl00$MainContent$txtAadhaar" value="000011112222">' +
+    radios({ [publicPrefix + "area"]: state.area === "urban" ? "rbUrban" : "rbRural" },
+      publicPrefix + "area", [["rbRural", "rbRural", "Rural"], ["rbUrban", "rbUrban", "Urban"]]) +
+    (state.area === "urban" ? radios({
+      [publicPrefix + "urbanType"]: { corporation: "rbNagarNigam", town: "rbNagarPalika" }[state.urbanType]
+    }, publicPrefix + "urbanType", [["rbNagarNigam", "rbNagarNigam", "Corporation"], ["rbNagarPalika", "rbNagarPalika", "Town"]]) : "") +
+    addressLists(state).map(([id, label, choices]) =>
+      options(state, id, label, choices[0]?.[0] === "OLD" ? [] : choices,
+        !choices.length || choices[0][0] === "OLD", publicPrefix)).join("") + "</form>";
 }
 
 export function formHtml(state, { assisted, optionsMissing, extraField }) {
@@ -103,7 +144,6 @@ export function formHtml(state, { assisted, optionsMissing, extraField }) {
     <fieldset id="address" ${disabled(off)}><legend>Address and details</legend>
       ${radios(state, "area", [["rbRural", "rural", "Rural"], ["rbUrban", "urban", "Urban"]])}
       <div id="dependent-selects">${selects(state, optionsMissing)}</div>
-      <div id="urban" ${state.area === "urban" ? "" : "hidden"}>${input(state, "txtCity", "City")} ${input(state, "txtWard", "Ward")}</div>
       ${radios(state, "marital", [
         ["rbMarried", "married", "Married"], ["rbUnmarried", "unmarried", "Unmarried"],
         ["rbtalakshuda", "divorced", "Divorced"], ["rbVidhwa", "widowed", "Widowed"]

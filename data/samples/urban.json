@@ -4,8 +4,11 @@
     "aadhaar": {"number": "000000000004", "name": "Kiran Example", "mobile": "6000000004"},
     "voter": {"epicNumber": "ZZZ0000004", "name": "Kiran Example"}
   },
-  "address": {"current": {"area": "urban", "district": "आगरा", "city": "Demo City", "ward": "Demo Ward"}},
+  "address": {"current": {"area": "urban", "urbanType": "corporation", "district": {"hi": "आगरा", "en": "Agra"},
+    "tehsil": {"hi": "नमूना तहसील", "en": "Demo Tehsil"}, "ward": {"hi": "01 लहरतारा", "en": "01 Lahartara"}}},
   "maritalStatus": "widowed",
   "category": "ews",
-  "forms": {"cm-kamal": {"sector": "सेवा एवं तकनीकी क्षेत्र", "business": "Demo Repairs"}}
+  "forms": {"cm-kamal": {"sector": {"hi": "सेवा एवं तकनीकी क्षेत्र", "en": "Services and technical trades"},
+    "business": {"hi": "अन्य", "en": "Other"},
+    "codes": {"district": "D1", "tehsil": "T1", "ward": "WA1", "sector": "3", "business": "49816"}}}
 }

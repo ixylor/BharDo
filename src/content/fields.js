@@ -1,11 +1,8 @@
 (() => {
   const BharDo = globalThis.BharDo ??= {};
+  const { matchStored, normalText } = BharDo.optionTools;
   const nodeIds = new WeakMap();
   let nextNodeId = 0;
-
-  function normalText(value) {
-    return value.normalize("NFC").replace(/\s+/gu, " ").trim();
-  }
 
   function placeholder(option, index) {
     return !option.value.trim() || option.value === "-1" ||
@@ -16,8 +13,11 @@
   function matchOption(options, wanted, byText = false) {
     const usable = Array.from(options).filter((option, index) => !placeholder(option, index) &&
       !option.disabled && !option.parentElement?.matches("optgroup:disabled"));
-    const exact = byText ? [] : usable.filter((option) => option.value === wanted);
-    const matches = exact.length ? exact : usable.filter((option) => normalText(option.text) === normalText(wanted));
+    const exact = byText || typeof wanted === "object" ? [] : usable.filter((option) => option.value === wanted);
+    const matches = typeof wanted === "object"
+      ? matchStored(usable.map((option) => ({ hi: option.text, value: option.value, option })), wanted.answer, wanted.code)
+        .map(({ option }) => option)
+      : exact.length ? exact : usable.filter((option) => normalText(option.text) === normalText(wanted));
     if (matches.length > 1) return { code: "OPTION_AMBIGUOUS" };
     if (matches.length === 1) return { option: matches[0] };
     return { code: usable.length ? "OPTION_NOT_FOUND" : "OPTIONS_NOT_LOADED" };

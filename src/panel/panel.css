@@ -63,3 +63,8 @@ ul { list-style: none; padding: 0; margin: 0; }
 li { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; }
 li[aria-current="step"] { font-weight: 600; }
 .state { text-align: right; }
+.option-label {
+  display: block;
+  opacity: .8;
+  overflow-wrap: anywhere;
+}

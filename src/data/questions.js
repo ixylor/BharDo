@@ -32,7 +32,8 @@ export function questionFor(path, workflow, parent) {
   return {
     path, label, format, options, optional: Boolean(parent?.optional ?? definition.optional),
     validation: { ...definition, value: path, label, format },
-    formSpelling: definition.type === "select" && !options
+    list: definition.list,
+    formSpelling: definition.type === "select" && !options && !definition.list
   };
 }
 
@@ -112,9 +113,10 @@ export function filledQuestions(workflow, record, parts = []) {
     // The file is allowed to contain unknown keys. Only address keys that can be edited unambiguously.
     if (key.includes(".") || key === "derived") return [];
     const path = [...parts, key].join(".");
+    if (path === "forms." + workflow.id + ".codes") return [];
     if (!hasFact(value)) return [];
     const question = questionFor(path, workflow);
-    if (typeof value === "string" || question.format === "dob") return [{ ...question, value }];
+    if (typeof value === "string" || question.format === "dob" || question.list) return [{ ...question, value }];
     return value && typeof value === "object" && !Array.isArray(value)
       ? filledQuestions(workflow, value, [...parts, key]) : [];
   });

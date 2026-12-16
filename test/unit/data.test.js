@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import "../../src/workflows/cm-kamal.js";
+import "../../src/workflows/current.js";
 import { dateParts, derive } from "../../src/data/derive.js";
 import { aadhaarChecksum, checkFormat, inspectRecord, compareChoice, listedOption } from "../../src/data/validate.js";
 
@@ -113,7 +113,7 @@ test("preflight validates the applicable route, limits and enums without quoting
   assert.deepEqual(invalid.errors, [
     "Form-6 number is too long.", "Marital status has an unsupported value.", "Alternate mobile has an invalid format."
   ]);
-  assert.equal(invalid.values.tehsil, "Demo Tehsil");
+  assert.equal(invalid.values.tehsil.answer.en, "Demo Tehsil");
   assert.deepEqual(inspectRecord([], workflow).errors, ["Use a JSON object with strings for all customer facts."]);
   assert.ok(inspectRecord({}, workflow).missing.includes("EPIC or Form-6 number is missing."));
   assert.deepEqual(inspectRecord({}, workflow).errors, []);
@@ -121,24 +121,30 @@ test("preflight validates the applicable route, limits and enums without quoting
   assert.ok(inspectRecord(epic, workflow).errors.includes("Aadhaar mobile uses a fact with an invalid format."));
 });
 
-test("fixed lists are shared by validation, English aliases, and numbered choices", async () => {
-  const districts = workflow.steps.find(({ id }) => id === "district").options;
-  const sectors = workflow.steps.find(({ id }) => id === "sector").options;
+test("the workflow ships the full sector and business catalog and keeps site codes separate in preflight", async () => {
+  const { districts, sectors } = workflow;
   assert.equal(districts.length, 75);
   assert.equal(sectors.length, 16);
-  assert.equal(listedOption(districts, "Lucknow").text, "लखनऊ");
-  assert.equal(listedOption(districts, "  lUcKnOw ").text, "लखनऊ");
-  assert.equal(listedOption(districts, "1", true).text, "आगरा");
-  assert.equal(listedOption(sectors, "1", true).text, "कृषि");
+  assert.equal(sectors.flatMap(({ businesses }) => businesses).length, 513);
+  for (const { businesses } of sectors) {
+    for (const key of ["value", "hi", "en"]) assert.equal(new Set(businesses.map((b) => b[key])).size, businesses.length);
+    assert.ok(businesses.every(({ en }) => en && !/\p{Script=Devanagari}/u.test(en)));
+  }
+  const sewing = sectors.find(({ value }) => value === "10");
+  assert.equal(sewing.businesses.find(({ hi }) => hi === "नाइटी सिलाई").en, "Nightie stitching");
+  assert.equal(sewing.businesses.find(({ hi }) => hi === "साड़ी पुनर्विक्रय").en, "Saree resale");
   const record = await sample("rural-form6");
   record.address.current.district = "Lucknow";
-  assert.equal(inspectRecord(record, workflow).values.district, "लखनऊ");
+  assert.deepEqual(inspectRecord(record, workflow).values.district, { answer: "Lucknow", code: "D1" });
   record.address.current.district = "Unknown district";
   delete record.forms["cm-kamal"].sector;
   const result = inspectRecord(record, workflow);
   assert.deepEqual(result.errors, []);
   assert.deepEqual(result.missing, ["Sector is missing."]);
-  assert.equal(result.issues.district.code, "OPTION_NOT_FOUND");
+  assert.equal(result.values.district.answer, "Unknown district");
+  const addressWorkflow = { steps: [{ id: "address", label: "Address", type: "text", value: "derived.currentAddressLine" }] };
+  assert.equal(inspectRecord(await sample("rural-form6"), addressWorkflow).values.address,
+    "Demo Village, Demo Block, Demo Tehsil, Agra");
 });
 
 test("different sources require a choice and agreed sources use preference or show a warning", async () => {

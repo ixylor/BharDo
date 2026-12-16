@@ -4,7 +4,7 @@ One JSON file per customer in `data/customer/`, for example `data/customer/1.jso
 
 - Every field is optional. `""` or a missing field both mean "not known". A form checks only the fields it needs.
 - Store each fact once. Anything that can be worked out from other facts is a **derived value** and is never stored.
-- All values are strings, so leading zeros survive.
+- Text and codes are strings, so leading zeros survive. Picked options can hold a pair of strings for their Hindi and English names.
 
 ```jsonc
 {
@@ -27,10 +27,11 @@ One JSON file per customer in `data/customer/`, for example `data/customer/1.jso
   "address": {
     "current": {
       "area": "rural",                                      // rural | urban
+      "urbanType": "",                                      // corporation | town when urban
       "house": "", "street": "", "landmark": "",
       "village": "", "gramPanchayat": "", "block": "",      // rural
       "city": "", "ward": "",                               // urban
-      "tehsil": "", "district": "", "state": "", "pincode": ""
+      "tehsil": "", "district": {"hi": "भदोही", "en": "Bhadohi"}, "state": "", "pincode": ""
     },
     "permanent": { "sameAsCurrent": "yes" }                 // or the same fields as current
   },
@@ -54,7 +55,7 @@ One JSON file per customer in `data/customer/`, for example `data/customer/1.jso
   "education": { "highest": "", "board": "", "year": "" },
 
   "forms": {                                                // answers only one form asks for
-    "cm-kamal": { "sector": "", "business": "" }
+    "cm-kamal": { "sector": "", "business": "", "codes": {"district": "198"} }
   }
 }
 ```
@@ -85,10 +86,11 @@ Workflows read these as `derived.*`. They are worked out when a run starts, from
 npm run customer                 choose a customer (or new), then a form
 npm run customer -- 1            go straight to customer 1
 npm run customer -- 1 --edit     change details that are already filled in
+npm run customer -- 1 --hindi    show Hindi alongside English
 npm run customer -- --check      list every customer and what is missing, change nothing
 ```
 
-- **The workflow decides the questions.** Required fields come from its steps, following `when` conditions as answers arrive: rural asks for block and village, urban does not; an EPIC number means no Form-6 number. Derived values name the facts they need, so `derived.fullName` leads to the name parts. There is no second, hand-kept list of questions.
+- **The workflow decides the questions.** Rural asks for block and village, a town uses `city` for the town body, and a city corporation uses `ward`. An EPIC number means no Form-6 number. Derived values name the facts they need, so `derived.fullName` leads to the name parts.
 - One question at a time, with the allowed values as a numbered list where there are any. Bad answers are explained and asked again.
 - Optional questions say so; Enter skips. Skipping is not stored, so they are offered again next time.
 - For a form with a name `choice`, ask for the name on each document that form uses. Enter means "same as the main name" and stores that name.
@@ -96,7 +98,13 @@ npm run customer -- --check      list every customer and what is missing, change
 - Every answer is saved at once (write a temporary file, then rename), so Ctrl+C never loses work or damages a file. Unknown fields already in the file are kept. A file that is not valid JSON is reported and left alone.
 - `--edit` lists filled fields by number, choose one to change. Aadhaar, PAN and bank numbers are shown masked.
 - It ends with what is still missing, and any document names or dates of birth that disagree.
-- Nothing is sent anywhere or logged.
+- Customer details stay local. Only the terminal script reads public address lists over the network.
+
+For district, tehsil, block, village, town body, ward, sector and business, pick a number from the form's list. Search larger lists by a few letters, or press Enter to browse. English is shown by default. Equal names are marked with their codes so you can distinguish them.
+
+A pick saves `{"hi": "भदोही", "en": "Bhadohi"}` at the normal record path. The CM-KAMAL code is stored separately under `forms.cm-kamal.codes`, using `district`, `tehsil`, `block`, `village`, `townBody`, `ward`, `sector` or `business`. Changing a parent clears the picks and codes below it. A code is used only when the form option still has the matching Hindi label.
+
+Plain strings are still accepted in files. The next interview offers those fields again, with a yes-or-no confirmation when one option is a clear match. `--check` reports picks that need attention offline. If the public form is down and there is no cached list, you can save a temporary typed answer and choose from the list next time.
 
 ## When documents disagree
 

@@ -2,6 +2,9 @@ const form = document.getElementById("application");
 const byId = (id) => document.getElementById(id);
 const declarations = ["chkD1", "chkD2", "chkD3", "chkD4", "CheckBox1", "chkD6", "chkD5", "CheckBox2"];
 const parents = {
+  MainContent_rbUrban: ["urbanType", "MainContent_ddlDistrict", "MainContent_ddlTehsil", "MainContent_ddlBlock", "MainContent_ddlVillage"],
+  MainContent_rbNagarNigam: ["MainContent_ddlDistrict", "MainContent_ddlTehsil", "MainContent_ddlBlock", "MainContent_ddlVillage"],
+  MainContent_rbNagarPalika: ["MainContent_ddlDistrict", "MainContent_ddlTehsil", "MainContent_ddlBlock", "MainContent_ddlVillage"],
   MainContent_ddlDistrict: ["MainContent_ddlTehsil", "MainContent_ddlBlock", "MainContent_ddlVillage"],
   MainContent_ddlTehsil: ["MainContent_ddlBlock", "MainContent_ddlVillage"],
   MainContent_ddlBlock: ["MainContent_ddlVillage"],
@@ -50,7 +53,8 @@ function unlock() {
   const off = form.elements.voterType.value !== "form6" && !declaration?.checked;
   byId("address").disabled = off;
   byId("confirm").disabled = off;
-  byId("dependent-selects").querySelector("select").disabled = off;
+  const district = byId("MainContent_ddlDistrict");
+  district.disabled = off || district.options.length < 2;
   const tehsil = byId("MainContent_ddlTehsil");
   if (Array.from(tehsil.options).some(({ value }) => value === "OLD")) tehsil.disabled = off;
 }
@@ -132,7 +136,7 @@ form.addEventListener("change", (event) => {
     voterControls();
   }
   if (id.endsWith("chkEpicSelfDecl") || id.endsWith("chkEpicAsstDecl")) unlock();
-  if (name === "area") byId("urban").hidden = value !== "urban";
+  if ((name === "area" || name === "urbanType") && parents[id]) asyncPostback(id);
   if (event.target.matches("select")) {
     audit({ kind: "select", id, value });
     if (parents[id]) asyncPostback(id);

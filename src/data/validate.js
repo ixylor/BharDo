@@ -1,4 +1,5 @@
 import { dateParts, derivationNeeds, derive } from "./derive.js";
+import "../workflows/options.js";
 
 const formats = {
   aadhaar: /^\d{12}$/,
@@ -51,9 +52,10 @@ export function getPath(record, path) {
 }
 
 export function applies(step, record) {
-  if (!step.when) return true;
-  const value = getPath(record, step.when.path);
-  return (typeof value === "string" ? value.trim() : value) === step.when.equals;
+  return globalThis.BharDo.optionTools.appliesTo(step, (path) => {
+    const value = getPath(record, path);
+    return typeof value === "string" ? value.trim() : value;
+  });
 }
 
 export function compareChoice(value) {
@@ -73,6 +75,7 @@ export function inspectValue(step, rawValue) {
   if (rawValue === undefined || (typeof rawValue === "string" && !cleanValue(rawValue, format))) {
     return { missing: true, message: label + " is missing." };
   }
+  if (step.list && globalThis.BharDo.optionTools.bilingual(rawValue)) return { value: rawValue };
   if (format === "dob") {
     const date = dateParts(rawValue);
     return date ? { value: [date.yy, date.mm, date.dd].join("-") }
@@ -126,6 +129,8 @@ function malformed(path, value) {
   if (!supplied(value)) return false;
   if (factFormat(path) === "dob") return !dateParts(value);
   if (typeof value === "string") return false;
+  if (/^address\.(?:current|permanent)\.(?:district|tehsil|block|city|ward|village|gramPanchayat)$/.test(path) &&
+      globalThis.BharDo.optionTools.bilingual(value)) return false;
   if (/(?:^|\.)(?:name|nameHindi)$|^family\.(?:father|mother|spouse)$/.test(path)) {
     return !value || typeof value !== "object" || Array.isArray(value) ||
       ["firstName", "middleName", "lastName"].some((part) => Object.hasOwn(value, part) && typeof value[part] !== "string");
@@ -154,10 +159,11 @@ export function inspectRecord(raw, workflow, answers = {}) {
     return { errors: ["Use a JSON object with strings for all customer facts."], missing, unavailable, warnings, prompts };
   }
   const record = derive(raw);
-  const branches = Object.fromEntries(workflow.steps.filter(({ when }) => when)
-    .map(({ when }) => {
-      const value = getPath(record, when.path);
-      return [when.path, typeof value === "string" ? value.trim() : value ?? null];
+  const optionTools = globalThis.BharDo.optionTools;
+  const branches = Object.fromEntries(workflow.steps.flatMap(optionTools.conditions)
+    .map(({ path }) => {
+      const value = getPath(record, path);
+      return [path, typeof value === "string" ? value.trim() : value ?? null];
     }));
   const seen = new Set();
   const checked = new Set();
@@ -214,7 +220,9 @@ export function inspectRecord(raw, workflow, answers = {}) {
       }
       checked.add(checkKey);
     }
-    if (result.value) values[step.id] = result.value;
+    if (result.value) values[step.id] = step.list
+      ? { answer: result.value, code: getPath(record, optionTools.codePath(workflow, step.list)) }
+      : result.value;
   }
   const aadhaar = record.derived.names.find(({ source }) => source === "aadhaar");
   const voter = record.derived.names.find(({ source }) => source === "voter");

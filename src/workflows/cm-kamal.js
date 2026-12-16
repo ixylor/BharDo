@@ -17,6 +17,8 @@
   const form6 = when("derived.voterIdType", "form6");
   const rural = when("address.current.area", "rural");
   const urban = when("address.current.area", "urban");
+  const town = [urban, when("address.current.urbanType", "town")];
+  const corporation = [urban, when("address.current.urbanType", "corporation")];
   const districts = `आगरा|Agra
 अलीगढ़|Aligarh
 अम्बेडकर नगर|Ambedkar Nagar
@@ -92,35 +94,22 @@
 सुल्तानपुर|Sultanpur
 उन्नाव|Unnao
 वाराणसी|Varanasi|Banaras`.split("\n").map((line) => {
-    const [text, ...aliases] = line.split("|");
-    return { text, aliases };
+    const [hi, en, ...aliases] = line.split("|");
+    return { hi, en, aliases };
   });
-  const sectors = `कृषि
-एमएसएमई एवं स्थानीय कारीगरी
-सेवा एवं तकनीकी क्षेत्र
-खाद्य प्रसंस्करण एवं सूखे खाद्य पदार्थ
-स्नैक्स, बेकरी एवं रेडी-टू-ईट
-खाद्य सेवाएँ एवं स्ट्रीट वेंडिंग
-डेयरी एवं ताज़ा खाद्य व्यापार
-कृषि, बागवानी एवं नर्सरी
-पशुपालन, कुक्कुट पालन एवं संबद्ध व्यापार
-सिलाई, वस्त्र एवं परिधान
-हस्तशिल्प, उपहार एवं सजावटी उत्पाद
-सौंदर्य एवं व्यक्तिगत देखभाल
-सफ़ाई, स्वच्छता एवं गृह देखभाल
-कागज़, पैकेजिंग एवं पर्यावरण-अनुकूल उत्पाद
-खुदरा एवं ग्रामीण वितरण
-अन्य`.split("\n").map((text) => ({ text }));
   const declarations = ["chkD1", "chkD2", "chkD3", "chkD4", "CheckBox1", "chkD6", "chkD5", "CheckBox2"].map(main);
   const voterDeclarations = ["[id$=chkEpicSelfDecl]", "[id$=chkEpicAsstDecl]"];
   const address = (id, label, targetId, extra) =>
-    field("select", id, label, "Address", "address.current." + id, target(targetId), extra);
+    field("select", id, label, "Address", "address.current." + (id === "townBody" ? "city" : id),
+      target(targetId), { list: id, ...extra });
 
   BharDo.workflow = {
     id: "cm-kamal",
     label: "CM-KAMAL application",
     origin: "https://cmkamal.up.gov.in",
     path: "/Apply/Aavedan.aspx",
+    districts,
+    sectors: BharDo.sectors,
     steps: [
       human("helper", "Helper Aadhaar", "Helper", "Complete the helper Aadhaar section on the form, then choose Continue.", {
         presentWhen: main("txtAsstAadhaar")
@@ -158,22 +147,23 @@
         when: form6
       }),
       radio("area", "Area", "Address", "address.current.area", { rural: "rbRural", urban: "rbUrban" }),
-      address("district", "District", "ddlDistrict", { options: districts }),
-      address("tehsil", "Tehsil", "ddlTehsil", { when: rural, dependsOn: "district" }),
+      radio("urbanType", "Urban type", "Address", "address.current.urbanType",
+        { corporation: "rbNagarNigam", town: "rbNagarPalika" }, { when: urban }),
+      address("district", "District", "ddlDistrict", { dependsOn: { urban: "urbanType" } }),
+      address("tehsil", "Tehsil", "ddlTehsil", { dependsOn: "district" }),
       address("block", "Block", "ddlBlock", { when: rural, dependsOn: "tehsil" }),
       address("village", "Village", "ddlVillage", { when: rural, dependsOn: "block" }),
-      human("urban-address", "Urban address", "Address", "Choose the remaining urban address fields on the form, then choose Continue.", {
-        when: urban
-      }),
+      address("townBody", "Town body", "ddlBlock", { when: town, dependsOn: "tehsil" }),
+      address("ward", "Ward", "ddlVillage", { when: corporation, dependsOn: "tehsil" }),
       radio("marital", "Marital status", "Details", "maritalStatus", {
         married: "rbMarried", unmarried: "rbUnmarried", divorced: "rbtalakshuda", widowed: "rbVidhwa"
       }),
       radio("category", "Category", "Details", "category", {
         general: "RadioButton1", obc: "RadioButton3", sc: "RadioButton4", st: "RadioButton5", ews: "RadioButton2"
       }),
-      field("select", "sector", "Sector", "Details", "forms.cm-kamal.sector", target("ddlSector"), { options: sectors }),
+      field("select", "sector", "Sector", "Details", "forms.cm-kamal.sector", target("ddlSector"), { list: "sector" }),
       field("select", "business", "Business", "Details", "forms.cm-kamal.business", target("ddlVyavsay"), {
-        dependsOn: "sector"
+        list: "business", dependsOn: "sector"
       }),
       human("declarations", "Applicant declarations", "Declarations", "Have the applicant read and tick all eight declarations.", {
         mismatchInstruction: "The Aadhaar and voter names differ. Pay particular attention to declaration 7.",

@@ -3,6 +3,7 @@ import { derive } from "../data/derive.js";
 import { listRecords, getRecord } from "../data/source.js";
 import { cleanValue, inspectRecord } from "../data/validate.js";
 import { recoveryStatuses, retryable } from "../lib/run-state.js";
+import { catalog } from "../data/selections.js";
 
 const byId = (id) => document.getElementById(id);
 const picker = byId("record");
@@ -107,7 +108,7 @@ function renderPrompts(nextPrompts) {
   }
 }
 
-function renderSteps() {
+function renderSteps(record) {
   const container = byId("steps");
   const blocks = [];
   let section;
@@ -126,7 +127,19 @@ function renderSteps() {
     if (["failed", "waiting"].includes(current?.status) && current.errorCode) state += " · " + current.errorCode;
     if (current?.byHand) state += " by hand";
     if (run?.stepIndex === index && run.status !== "stopped") row.setAttribute("aria-current", "step");
-    row.append(element("span", step.label), element("span", state, "state"));
+    const label = element("span", step.label);
+    if (step.list && record) {
+      const { bilingual, matchStored, placeOption } = globalThis.BharDo.optionTools;
+      const raw = step.value.split(".").reduce((value, key) => value?.[key], record);
+      const choices = catalog(workflow, record, step.list) ?? [];
+      const selected = bilingual(raw) ? raw : matchStored(choices, raw, undefined, true)[0];
+      if (selected) label.append(element("small", selected.en + " / " + selected.hi, "option-label"));
+      else if (typeof raw === "string" && raw.trim()) {
+        const place = placeOption(raw);
+        label.append(element("small", place.en === raw ? raw : place.en + " / " + raw, "option-label"));
+      }
+    }
+    row.append(label, element("span", state, "state"));
     list.append(row);
   }
   container.replaceChildren(...blocks);
@@ -208,7 +221,7 @@ function render() {
   byId("stop").disabled = busy;
   picker.disabled = Boolean(active || busy);
   byId("refresh").disabled = busy;
-  renderSteps();
+  renderSteps(record);
 }
 
 async function action(type) {

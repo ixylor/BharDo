@@ -10,7 +10,7 @@
   "side_panel": {"default_path": "src/panel/panel.html"},
   "content_scripts": [{
     "matches": ["https://cmkamal.up.gov.in/Apply/Aavedan.aspx*"],
-    "js": ["src/workflows/cm-kamal.js", "src/content/fields.js", "src/content/operator.js", "src/content/runner.js"],
+    "js": ["src/workflows/options.js", "src/workflows/sectors.js", "src/workflows/cm-kamal.js", "src/content/fields.js", "src/content/operator.js", "src/content/runner.js"],
     "css": ["src/content/operator.css"],
     "run_at": "document_idle"
   }]

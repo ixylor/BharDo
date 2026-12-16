@@ -2,6 +2,7 @@
   const { workflow, fields, operator } = globalThis.BharDo;
   const { blank, elements, field, find, holds, humanDone, matchOption, setField, stamp, syncTrigger, waitFor } = fields;
   const { unknownFields, highlighter, manualState } = operator;
+  const { appliesTo } = globalThis.BharDo.optionTools;
   const steps = workflow.steps;
   const deadlines = [1200, 2800, 6500];
   const optionQuiet = 350;
@@ -60,8 +61,14 @@
 
   function baselinesFor(parent, run) {
     return Object.fromEntries(steps
-      .filter((step) => step.dependsOn === parent.id && run.values[step.id] !== undefined)
+      .filter((step) => dependency(step, run) === parent.id && run.values[step.id] !== undefined)
       .map((step) => [step.id, { stamp: stamp(find(step.target).element), page }]));
+  }
+
+  function dependency(step, run) {
+    return typeof step.dependsOn === "object"
+      ? step.dependsOn[run.branches["address.current.area"]]
+      : step.dependsOn;
   }
 
   const page = crypto.randomUUID();
@@ -70,7 +77,7 @@
   let manual;
 
   async function reFire(step, run, signal) {
-    const parent = steps.find(({ id }) => id === step.dependsOn);
+    const parent = steps.find(({ id }) => id === dependency(step, run));
     const value = run.values[parent.id];
     if (!await send("authorize", run)) return null;
     signal.throwIfAborted();
@@ -124,7 +131,7 @@
     const timeout = step.optional ? Math.min(500, deadlines[run.inCycle - 1]) : deadlines[run.inCycle - 1];
     let baseline = run.baselines[step.id];
     if (baseline?.page !== page) baseline = undefined;
-    if (step.dependsOn && previousError === "OPTIONS_NOT_LOADED" &&
+    if (dependency(step, run) && previousError === "OPTIONS_NOT_LOADED" &&
         resolveField(step, value, baseline).code === "OPTIONS_NOT_LOADED") {
       baseline = await reFire(step, run, signal);
       if (baseline === null) return null;
@@ -243,7 +250,7 @@
         run = await waitForOperator(step, run, signal);
       } else if (run.status !== "running" || !step) {
         return;
-      } else if (step.when && run.branches[step.when.path] !== step.when.equals) {
+      } else if (!appliesTo(step, (path) => run.branches[path])) {
         run = await send("absent", run);
       } else if (step.type === "human") {
         const present = !step.presentWhen || document.querySelector(step.presentWhen);
