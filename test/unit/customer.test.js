@@ -103,7 +103,7 @@ test("creates a new rural EPIC record from piped input and stores canonical Hind
   assert.equal(record.address.current.district.hi, "लखनऊ");
   assert.equal(record.address.current.tehsil.hi, "नमूना तहसील");
   assert.equal(record.address.current.block.hi, "नमूना ब्लॉक");
-  assert.equal(record.address.current.village.hi, "फ़र्ज़ी गाँव");
+  assert.equal(record.address.current.village.hi, "फ़र्ज़ी गाँव".normalize("NFC"));
   assert.doesNotMatch(result.output, /\p{Script=Devanagari}/u);
   assert.deepEqual(record.name, { firstName: "Sima", middleName: "Devi", lastName: "Example" });
   assert.equal(record.documents.aadhaar.name, "Sima Devi Example");
