@@ -77,6 +77,27 @@ Workflows read these as `derived.*`. They are worked out when a run starts, from
 | `derived.currentAddressLine`, `permanentAddressLine` | | non-empty parts joined with `, ` |
 | `derived.voterIdType` | `epic` | `epic` if there is an EPIC number, `form6` if only a Form-6 number |
 
+## Adding and updating customers
+
+`npm run customer` asks for a customer's details in the terminal and writes `data/customer/<id>.json`. It asks **only for what the chosen form needs and the file does not already have**. If a form needs something new later, running it again asks just for that.
+
+```
+npm run customer                 choose a customer (or new), then a form
+npm run customer -- 1            go straight to customer 1
+npm run customer -- 1 --edit     change details that are already filled in
+npm run customer -- --check      list every customer and what is missing, change nothing
+```
+
+- **The workflow decides the questions.** Required fields come from its steps, following `when` conditions as answers arrive: rural asks for block and village, urban does not; an EPIC number means no Form-6 number. Derived values name the facts they need, so `derived.fullName` leads to the name parts. There is no second, hand-kept list of questions.
+- One question at a time, with the allowed values as a numbered list where there are any. Bad answers are explained and asked again.
+- Optional questions say so; Enter skips. Skipping is not stored, so they are offered again next time.
+- For a form with a name `choice`, ask for the name on each document that form uses. Enter means "same as the main name" and stores that name.
+- **Dates are forgiving on input, strict in the file.** `2 Sep 1995`, `02/09/1995`, `2-9-1995` and `September` are all understood, day first. Stored as `dd: "02", mm: "09", yy: "1995"`. Month names written by hand in a file (`"mm": "Sep"`) also work everywhere dates are read. Two-digit years are refused, not guessed.
+- Every answer is saved at once (write a temporary file, then rename), so Ctrl+C never loses work or damages a file. Unknown fields already in the file are kept. A file that is not valid JSON is reported and left alone.
+- `--edit` lists filled fields by number, choose one to change. Aadhaar, PAN and bank numbers are shown masked.
+- It ends with what is still missing, and any document names or dates of birth that disagree.
+- Nothing is sent anywhere or logged.
+
 ## When documents disagree
 
 The same person can be "Sima Kumari" on Aadhaar and "Seema Kumari" on the voter card. BharDo never picks silently.
