@@ -1,0 +1,12 @@
+{
+  "name": {"firstName": "Tara", "lastName": "Example"},
+  "documents": {
+    "aadhaar": {"number": "000000000003", "name": "TARA EXAMPLE"},
+    "voter": {"form6Number": "TEST0003", "name": "Tara Example"}
+  },
+  "contact": {"mobile": "6000000003"},
+  "address": {"current": {"area": "rural", "district": "आगरा", "tehsil": "Demo Tehsil", "block": "Demo Block", "village": "फ़र्ज़ी गाँव"}},
+  "maritalStatus": "unmarried",
+  "category": "general",
+  "forms": {"cm-kamal": {"sector": "सेवा एवं तकनीकी क्षेत्र", "business": "Demo Repairs"}}
+}

@@ -1,1 +1,57 @@
 # BharDo
+
+BharDo 0.1 fills the CM-KAMAL application from a local JSON record. The applicant and operator handle Aadhaar and voter verification, consent, declarations, captcha and submission.
+
+## Install
+
+Open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked**, and select this folder. Open the application and click the BharDo toolbar icon to open the side panel. The extension runs directly from this folder.
+
+## Add a customer
+
+Run `npm run customer` to choose a customer and form. The script asks for missing details, saves each answer, and keeps earlier answers if you stop. For districts, enter the Hindi label, the English name, or the option number. For tehsil, block, village and business, use the spelling shown on the form.
+
+```sh
+npm run customer -- 1
+npm run customer -- 1 --edit
+npm run customer -- --check
+```
+
+You can also create `data/customer/1.json` by hand. The supplied samples appear when the customer folder has no JSON files. Here is a minimal urban Form-6 record for the imitation form. [Customer format](docs/customer-format.md)
+
+```json
+{
+  "name": {"firstName": "Tara", "lastName": "Example"},
+  "documents": {
+    "aadhaar": {"number": "000000000003", "mobile": "6000000003"},
+    "voter": {"form6Number": "TEST0003"}
+  },
+  "address": {"current": {"area": "urban", "district": "आगरा"}},
+  "maritalStatus": "unmarried",
+  "category": "general",
+  "forms": {"cm-kamal": {"sector": "सेवा एवं तकनीकी क्षेत्र", "business": "Demo Repairs"}}
+}
+```
+
+Use **Refresh** to pick up new or edited records. Customer files are gitignored. The run is kept in browser session storage, and local history keeps the last 200 runs with step outcomes and the sources selected for document choices.
+
+## Use and recover
+
+1. Pick a record. Resolve any document choices and correct malformed values before selecting **Start**. You can start with missing details.
+2. Follow the panel instructions at each pause. For an outlined field, enter a value on the form and move focus away. BharDo resumes once the value has held for about two seconds. You can also select **Continue**. The panel lists unexpected empty fields for you to review.
+3. Enter the captcha, review the application and submit it yourself. Select **Finish** when done.
+
+| State | What to do |
+| --- | --- |
+| Your turn | Fill the field or do the operator step shown in the panel. Use **Retry this step** when offered if the page is ready again. A value entered on the form stays with that run. |
+| Needs attention | Correct the customer file, refresh the records and start a new run. |
+| Server error | Reopen the form in the same tab. Review which fields remain, then retry the step or select **Start again from step 1**. |
+| Form reset | The page lost a completed field after reloading. Select **Start again from step 1** to refill from the selected record, or restore the missing fields yourself before resuming. |
+| Stopped | Select **Start again from step 1** to reuse the same record and choices, or select a record and start a new run. |
+
+## Develop
+
+Run `npm test` for unit tests and `npm run test:e2e` for the extension in Playwright Chromium. `npm run serve` serves the imitation form at `http://localhost:5180/Apply/Aavedan.aspx`. Try `?sid=example&failure=once`, or use `persistent`, `options` or `lost` with a fresh session id.
+
+To add a form, use `src/workflows/cm-kamal.js` as a template for selectors, prerequisites, option mappings and human pauses. Register the workflow by host and path in the background and panel, add its host and content-script entry to the manifest, and cover its flow with a local fixture. [Design and recovery rules](docs/design.md)
+
+To switch the record source, replace `listRecords()` and `getRecord(id)` in `src/data/source.js`, keeping their return shapes and the customer format. Use a local source to keep customer data on the device.

@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "BharDo",
+  "description": "Fill staged forms from a local customer record.",
+  "version": "0.1.0",
+  "permissions": ["sidePanel", "storage", "webRequest"],
+  "host_permissions": ["https://cmkamal.up.gov.in/*"],
+  "background": {"service_worker": "src/background.js", "type": "module"},
+  "action": {"default_title": "Open BharDo"},
+  "side_panel": {"default_path": "src/panel/panel.html"},
+  "content_scripts": [{
+    "matches": ["https://cmkamal.up.gov.in/Apply/Aavedan.aspx*"],
+    "js": ["src/workflows/cm-kamal.js", "src/content/fields.js", "src/content/operator.js", "src/content/runner.js"],
+    "css": ["src/content/operator.css"],
+    "run_at": "document_idle"
+  }]
+}

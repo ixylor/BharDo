@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BharDo</title>
+  <link rel="stylesheet" href="panel.css">
+  <script type="module" src="panel.js"></script>
+</head>
+<body>
+  <header>
+    <h1>BharDo</h1>
+    <p id="workflow"></p>
+  </header>
+  <main>
+    <section aria-label="Customer record">
+      <label for="record">Customer record</label>
+      <div class="picker">
+        <select id="record"><option value="">Choose a record</option></select>
+        <button type="button" id="refresh">Refresh</button>
+      </div>
+      <p id="customer" class="muted" hidden></p>
+      <div id="checks" aria-live="polite"></div>
+      <div id="choices"></div>
+    </section>
+    <section aria-label="Run status">
+      <div class="status" id="status" role="status" aria-live="polite" aria-atomic="true"></div>
+      <div id="unknown" aria-live="polite" hidden></div>
+      <p id="action-error" role="alert" hidden></p>
+      <div class="actions">
+        <button type="button" id="primary" hidden></button>
+        <button type="button" id="retry" hidden>Retry this step</button>
+        <button type="button" id="skip" hidden>Skip this step</button>
+        <button type="button" id="restart" hidden>Start again from step 1</button>
+        <button type="button" id="stop" hidden>Stop</button>
+      </div>
+    </section>
+    <section aria-label="Workflow steps" id="steps"></section>
+  </main>
+</body>
+</html>

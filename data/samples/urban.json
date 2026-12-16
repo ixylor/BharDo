@@ -1,0 +1,11 @@
+{
+  "name": {"firstName": "Kiran", "lastName": "Example"},
+  "documents": {
+    "aadhaar": {"number": "000000000004", "name": "Kiran Example", "mobile": "6000000004"},
+    "voter": {"epicNumber": "ZZZ0000004", "name": "Kiran Example"}
+  },
+  "address": {"current": {"area": "urban", "district": "आगरा", "city": "Demo City", "ward": "Demo Ward"}},
+  "maritalStatus": "widowed",
+  "category": "ews",
+  "forms": {"cm-kamal": {"sector": "सेवा एवं तकनीकी क्षेत्र", "business": "Demo Repairs"}}
+}

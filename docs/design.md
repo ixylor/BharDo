@@ -31,7 +31,7 @@ side panel  --start/continue/stop-->  background  --run step N-->  content scrip
 
 `src/data/source.js` exports `listRecords()` and `getRecord(id)`, both async. Today they read `data/customer/*.json`, one file per customer, falling back to `data/samples/*.json` (clearly labelled as samples) when there are none. The side panel lists the folder with `chrome.runtime.getPackageDirectoryEntry` (foreground pages only) and reads each file fresh, so a new or edited customer appears without reloading the extension. One broken file must not hide the others: list it with its error. Moving to a DB or app means rewriting this one file.
 
-`src/data/derive.js` is pure: it takes a record and returns it with `derived` added. Workflows may read stored facts and derived values alike. Adding a derived value means adding one small function there.
+`src/data/derive.js` is pure: it takes a record and returns it with `derived` added. Workflows may read stored facts and derived values alike. Each derived value declares which facts it needs so the customer script can ask for them.
 
 Each workflow maps its own option texts from the neutral values in the record, so the customer file never contains one website's ids.
 
@@ -64,10 +64,10 @@ The site is slow and fails often. Failure is a normal state, not an exception.
 
 **Server failures** are seen by the background through non-blocking `webRequest` listeners, limited to the workflow's host: status 429 or >= 500 on `main_frame` or `xmlhttprequest`, and `onErrorOccurred` (ignoring `net::ERR_ABORTED`, which ordinary navigation causes).
 
-- Background request failed: the page itself resubmits in full, so wait for that outcome instead of failing straight away.
+- A background POST to the form path failed: give the page about 15 seconds to resubmit in full. The deadline is saved with the run so the tab or panel can check it after a service worker restart. If the page does not reload, show `server-error` with progress kept.
 - Whole page failed: status `server-error`, progress kept. **Never reload or resubmit automatically**: it could repeat an OTP request or a submission. The operator reopens the form, and the panel offers the choices below.
 
-**After any page load during a run**, check that completed, non-password fields that are present still hold their values. If they went blank, the server lost the session: status `form-reset`, and nothing is filled until the operator chooses.
+**After any page load during a run**, check for completed, non-password fields that are present and have gone blank, including a select that has returned to its placeholder. If that happens, show `form-reset` and wait for the operator. Nonempty masked or reformatted values are expected after verification.
 
 **Operator choices** when not running: **Retry this step**, **Skip this step** (after filling it by hand), **Start again from step 1** (same record), **Stop**.
 
@@ -118,7 +118,7 @@ ASP.NET WebForms, inspected 16 Dec 2026. Ids are prefixed `MainContent_`, except
    - Work: `ddlSector` → `ddlVyavsay`.
 4. **Human:** applicant reads and ticks the 8 declarations. If the Aadhaar and voter names differ, the instruction points this out, because declaration 7 is about exactly that. Done when all of `chkD1 chkD2 chkD3 chkD4 CheckBox1 chkD6 chkD5 CheckBox2` are checked.
 5. Fill `txtConfirmName` (`choice: "name"`, `prefer: "aadhaar"`), `txtConfirmMobile` and `txtConfirmMobileReenter` (`derived.aadhaarMobile`), and optional `txtAltMobile`, `txtAltMobileReenter` (`contact.alternateMobile`).
-6. **Human:** type the captcha, review everything, submit. Run is finished here.
+6. **Human:** type the captcha, review everything and submit. Choose Finish in the panel when done.
 
 The assisted page (`?mode=anya`) adds a helper-Aadhaar section before step 1. When `#MainContent_txtAsstAadhaar` is present, pause first for the operator to complete it; the operator's own Aadhaar is never stored in records. Applicant fields may be disabled until then.
 

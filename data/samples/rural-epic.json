@@ -1,0 +1,12 @@
+{
+  "name": {"firstName": "Sima", "lastName": "Example"},
+  "documents": {
+    "aadhaar": {"number": "000000000001", "name": "Sima Example", "mobile": "6000000001"},
+    "voter": {"epicNumber": "ZZZ0000001", "name": "Seema Example", "boothNumber": "12", "serialNumber": "34"}
+  },
+  "contact": {"alternateMobile": "6000000002"},
+  "address": {"current": {"area": "rural", "district": "आगरा", "tehsil": "Demo Tehsil", "block": "Demo Block", "village": "फ़र्ज़ी गाँव"}},
+  "maritalStatus": "married",
+  "category": "obc",
+  "forms": {"cm-kamal": {"sector": "सेवा एवं तकनीकी क्षेत्र", "business": "Demo Repairs"}}
+}
