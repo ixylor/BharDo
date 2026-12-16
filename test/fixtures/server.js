@@ -55,15 +55,15 @@ export function fixtureServer() {
             fields.__VIEWSTATE !== "ticket&" + publicSession.version ||
             fields.__EVENTVALIDATION !== "event-" + publicSession.version || fields.__EVENTARGUMENT !== "" ||
             fields[prefix + "rblEpicAvailable"] !== "No") return respond(400, "Invalid form state");
-        const allowed = /^(?:__(?:VIEWSTATE|EVENTVALIDATION|EVENTTARGET|EVENTARGUMENT)|ctl00\$MainContent\$(?:rblEpicAvailable|area|urbanType|ddlDistrict|ddlTehsil|ddlBlock|ddlVillage))$/;
+        const allowed = /^(?:__(?:VIEWSTATE|EVENTVALIDATION|EVENTTARGET|EVENTARGUMENT)|ctl00\$MainContent\$(?:rblEpicAvailable|area|urbanType|ddlDistrict|ddlTehsil|ddlBlock|ddlVillage|ddlSector|ddlVyavsay))$/;
         if (Object.keys(fields).some((name) => !allowed.test(name))) return respond(400, "Unexpected field");
         const target = fields.__EVENTTARGET?.slice(prefix.length);
-        if (!["rbUrban", "rbNagarNigam", "rbNagarPalika", "ddlDistrict", "ddlTehsil", "ddlBlock"].includes(target)) {
+        if (!["rbUrban", "rbNagarNigam", "rbNagarPalika", "ddlDistrict", "ddlTehsil", "ddlBlock", "ddlSector"].includes(target)) {
           return respond(400, "Unexpected event target");
         }
         const state = { area: fields[prefix + "area"] === "rbUrban" ? "urban" : "rural",
           urbanType: { rbNagarNigam: "corporation", rbNagarPalika: "town" }[fields[prefix + "urbanType"]] };
-        for (const name of ["ddlDistrict", "ddlTehsil", "ddlBlock", "ddlVillage"]) {
+        for (const name of ["ddlDistrict", "ddlTehsil", "ddlBlock", "ddlVillage", "ddlSector"]) {
           if (fields[prefix + name]) state["MainContent_" + name] = fields[prefix + name];
         }
         return respond(200, publicForm(state, ++publicSession.version), "text/html; charset=utf-8");

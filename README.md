@@ -36,7 +36,7 @@ You can also create `data/customer/1.json` by hand. The supplied samples appear 
 }
 ```
 
-Use **Refresh** to pick up new or edited records. Customer files are gitignored. The terminal script reads public address lists and caches them for 30 days. It sends no customer details. The run is kept in browser session storage, and local history keeps the last 200 runs with step outcomes and document choice sources.
+Use **Refresh** in the side panel to pick up new or edited records. Customer files are gitignored. The terminal script uses the form's bundled options first, then a cached public list or the live form, then a temporary typed answer. CM-KAMAL ships sectors and businesses. Place lists currently come from the public form and are cached for 30 days in `data/cache/`. Use `npm run customer -- --refresh` to request live lists, bypassing bundled and cached lists. The script sends no customer details. The run is kept in browser session storage, and local history keeps the last 200 runs with step outcomes and document choice sources.
 
 ## Use and recover
 
@@ -56,6 +56,6 @@ Use **Refresh** to pick up new or edited records. Customer files are gitignored.
 
 Run `npm test` for unit tests and `npm run test:e2e` for the extension in Playwright Chromium. `npm run serve` serves the imitation form at `http://localhost:5180/Apply/Aavedan.aspx`. Try `?sid=example&failure=once`, or use `persistent`, `options` or `lost` with a fresh session id.
 
-To add a form, use `src/workflows/cm-kamal.js` as a template for selectors, prerequisites, option mappings and human pauses. Register the workflow by host and path in the background and panel, add its host and content-script entry to the manifest, and cover its flow with a local fixture. [Design and recovery rules](docs/design.md)
+Each form lives in `src/workflows/<form-id>/` with its metadata in `form.json`, steps and human pauses in `workflow.js`, and option data under `options/`. To add a form, use `src/workflows/cm-kamal/` as a template and register it in `src/workflows/index.js`. To run it in the browser, add its host permission and content-script entry to the manifest and cover its flow with a local fixture. [Form folders and option storage](docs/development.md)
 
-To switch the record source, replace `listRecords()` and `getRecord(id)` in `src/data/source.js`, keeping their return shapes and the customer format. Use a local source to keep customer data on the device.
+To move option lists to a database, replace the bundled lookups inside `src/data/options.js` while keeping its async API. To switch the customer record source, replace `listRecords()` and `getRecord(id)` in `src/data/source.js`. Use a local source to keep customer data on the device.

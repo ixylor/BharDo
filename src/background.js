@@ -1,4 +1,4 @@
-import { isWorkflowPage, workflow } from "./workflows/current.js";
+import { getWorkflow, workflowForPage } from "./workflows/index.js";
 import { inspectRecord } from "./data/validate.js";
 import {
   accepts, addToHistory, expireReload, newRun, operatorAction, pageResult, progress,
@@ -16,7 +16,8 @@ function serial(task) {
 
 async function load(tabId) {
   const run = (await chrome.storage.session.get(runKey(tabId)))[runKey(tabId)];
-  const next = expireReload(run, workflow.steps[run?.stepIndex], Date.now());
+  const workflow = await getWorkflow(run?.workflowId);
+  const next = expireReload(run, workflow?.steps[run.stepIndex], Date.now());
   if (next !== run) {
     await save(tabId, next, run);
     wake(tabId);
@@ -47,10 +48,12 @@ function runnerView(run) {
 
 async function fromContent(message, sender) {
   if (sender.frameId !== 0 || !sender.tab || !sender.documentId ||
-      (sender.documentLifecycle && sender.documentLifecycle !== "active") || !isWorkflowPage(sender.url)) return null;
+      (sender.documentLifecycle && sender.documentLifecycle !== "active")) return null;
+  const workflow = await workflowForPage(sender.url);
+  if (!workflow) return null;
   const tabId = sender.tab.id;
   const run = await load(tabId);
-  if (!run) return null;
+  if (run?.workflowId !== workflow.id) return null;
 
   if (message.type === "hello") {
     const next = withDocument(run, sender.documentId);
@@ -84,12 +87,14 @@ async function fromContent(message, sender) {
 
 async function fromPanel(message) {
   const tabId = message.tabId;
-  if (!Number.isInteger(tabId)) return { error: "Open the CM-KAMAL form in a tab first." };
+  if (!Number.isInteger(tabId)) return { error: "Open a supported form in a tab first." };
   const current = await load(tabId);
   if (message.type === "check-reload") return { ok: true };
-  if (message.type !== "stop") {
-    const tab = await chrome.tabs.get(tabId);
-    if (!isWorkflowPage(tab.url)) return { error: "Open the CM-KAMAL form in this tab first." };
+  const workflow = await (message.type === "stop"
+    ? getWorkflow(current?.workflowId)
+    : workflowForPage((await chrome.tabs.get(tabId)).url));
+  if (!workflow || (message.type !== "start" && current?.workflowId !== workflow.id)) {
+    return { error: "Open the form for this run in this tab first." };
   }
   const token = crypto.randomUUID();
   const now = Date.now();
@@ -136,7 +141,8 @@ chrome.action.onClicked.addListener((tab) => {
 chrome.tabs.onRemoved.addListener((tabId) => {
   serial(async () => {
     const run = await load(tabId);
-    if (run && !["finished", "stopped"].includes(run.status)) {
+    const workflow = await getWorkflow(run?.workflowId);
+    if (workflow && !["finished", "stopped"].includes(run.status)) {
       const next = operatorAction(run, workflow, "stop", crypto.randomUUID(), Date.now());
       await save(tabId, next, run);
     }
@@ -152,14 +158,16 @@ const requestFilter = {
 const asyncFilter = { ...requestFilter, types: ["xmlhttprequest"] };
 
 function isPostback(details) {
-  return details.type === "xmlhttprequest" && details.method === "POST" && isWorkflowPage(details.url);
+  return details.type === "xmlhttprequest" && details.method === "POST";
 }
 
 function trackRequest(details, active) {
   if (!isPostback(details) || details.tabId < 0 || details.frameId !== 0 || !details.documentId) return;
   serial(async () => {
+    const workflow = await workflowForPage(details.url);
+    if (!workflow) return;
     const run = await load(details.tabId);
-    if (!run || run.documentId !== details.documentId ||
+    if (run?.workflowId !== workflow.id || run.documentId !== details.documentId ||
         (active && !["running", "waiting-human"].includes(run.status))) return;
     const requests = { ...run.requests };
     if (active) requests[details.requestId] = true;
@@ -177,10 +185,14 @@ function onFailure(details, code) {
   if (details.tabId < 0 || details.frameId !== 0) return;
   if (details.type === "xmlhttprequest" && !isPostback(details)) return;
   serial(async () => {
+    const detected = await workflowForPage(details.url);
+    if (details.type === "xmlhttprequest" && !detected) return;
     const run = await load(details.tabId);
     if (!run || details.timeStamp < run.startedAt ||
         (details.type === "xmlhttprequest" && details.documentId && details.documentId !== run.documentId)) return;
-    const step = workflow.steps[run.stepIndex];
+    if (detected && detected.id !== run.workflowId) return;
+    const workflow = await getWorkflow(run.workflowId);
+    const step = workflow?.steps[run.stepIndex];
     if (!step) return;
     const next = requestFailed(run, step, details.type, code, Date.now());
     await save(details.tabId, next, run, next.status !== run.status);

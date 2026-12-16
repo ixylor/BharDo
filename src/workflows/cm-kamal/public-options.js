@@ -1,15 +1,13 @@
-import { createHash, randomUUID } from "node:crypto";
-import { mkdir, readFile, rename, unlink, writeFile } from "node:fs/promises";
-import { join, resolve } from "node:path";
 import { setTimeout } from "node:timers/promises";
-import { workflow } from "../src/workflows/current.js";
-import { getPath } from "../src/data/validate.js";
+import "../../data/option-text.js";
+import { districtNames } from "./district-names.js";
 
-const { bilingual, codePath, matchStored, placeOption } = globalThis.BharDo.optionTools;
+const { bilingual, decodeEntities: decode, matchStored, normalText, placeOption } = globalThis.BharDo.optionTools;
 const prefix = "ctl00$MainContent$";
 const controls = {
   district: "ddlDistrict", tehsil: "ddlTehsil", block: "ddlBlock",
-  village: "ddlVillage", townBody: "ddlBlock", ward: "ddlVillage"
+  village: "ddlVillage", townBody: "ddlBlock", ward: "ddlVillage",
+  sector: "ddlSector", business: "ddlVyavsay"
 };
 const controlsWithNames = new Set(Object.values(controls).map((name) => prefix + name));
 const stateName = /^__(?:VIEWSTATE(?:FIELDCOUNT|GENERATOR|ENCRYPTED|\d+)?|EVENTVALIDATION|PREVIOUSPAGE|LASTFOCUS)$/;
@@ -17,19 +15,7 @@ const radioTargets = {
   area: { rural: "rbRural", urban: "rbUrban" },
   urbanType: { town: "rbNagarPalika", corporation: "rbNagarNigam" }
 };
-const ttl = 30 * 24 * 60 * 60 * 1000;
-const entities = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", ndash: "–", mdash: "—" };
 class ChangedOption extends Error {}
-
-function decode(text) {
-  return text.replace(/&(#x[\da-f]+|#\d+|[a-z]+);/gi, (entity, code) => {
-    if (code.startsWith("#")) {
-      const number = code[1].toLowerCase() === "x" ? parseInt(code.slice(2), 16) : Number(code.slice(1));
-      return number >= 0 && number <= 0x10ffff ? String.fromCodePoint(number) : entity;
-    }
-    return Object.hasOwn(entities, code) ? entities[code] : entity;
-  });
-}
 
 function attributes(markup) {
   const result = new Map();
@@ -84,9 +70,12 @@ export function readForm(html) {
       for (const [, option, label] of groups.matchAll(/<option\b((?:"[^"]*"|'[^']*'|[^'">])*)>([\s\S]*?)(?=<option\b|$)/gi)) {
         const properties = attributes(option);
         const value = properties.get("value")?.trim();
-        const hi = decode(label.replace(/<[^>]*>/g, "")).replace(/\s+/gu, " ").trim();
+        // The live page puts line breaks and tabs around option text.
+        const hi = normalText(decode(label.replace(/<[^>]*>/g, "")));
         if (value && value !== "0" && value !== "-1" && hi && !properties.has("disabled")) {
-          list.push(placeOption(hi, value));
+          const option = placeOption(hi, value);
+          if (name === prefix + controls.district) option.en = districtNames.get(hi) ?? option.en;
+          list.push(option);
         }
       }
       lists.set(name, list);
@@ -96,7 +85,7 @@ export function readForm(html) {
   throw new Error("Public option form unavailable");
 }
 
-function endpoint() {
+function endpoint(workflow) {
   if (process.env.NODE_TEST_CONTEXT) {
     const address = new URL(process.env.BHARDO_TEST_FORM_URL);
     if (address.protocol !== "http:" || !["localhost", "127.0.0.1", "[::1]"].includes(address.hostname) ||
@@ -105,14 +94,17 @@ function endpoint() {
     }
     return address;
   }
-  return new URL(workflow.path, workflow.origin);
+  return new URL(workflow.address);
 }
 
-function planned(record, key) {
-  const area = getPath(record, "address.current.area");
-  const type = getPath(record, "address.current.urbanType");
-  if (!Object.hasOwn(radioTargets.area, area) ||
-      (area === "urban" && !Object.hasOwn(radioTargets.urbanType, type))) return undefined;
+function planned({ parentCodes, choices }, key) {
+  const type = parentCodes.route;
+  if (key === "sector") return [];
+  if (key === "business") return choices.sector
+    ? [{ field: "sector", answer: choices.sector, code: choices.sector.code }]
+    : undefined;
+  if (!["rural", "town", "corporation"].includes(type)) return undefined;
+  const area = type === "rural" ? "rural" : "urban";
   const last = area === "rural" ? ["block", "village"] : type === "town" ? ["townBody"] : ["ward"];
   const path = ["district", "tehsil", ...last];
   const end = path.indexOf(key);
@@ -120,43 +112,18 @@ function planned(record, key) {
   const plan = [{ field: "area", radio: radioTargets.area[area] }];
   if (area === "urban") plan.push({ field: "urbanType", radio: radioTargets.urbanType[type] });
   for (const field of path.slice(0, end)) {
-    const addressKey = field === "townBody" ? "city" : field;
-    const answer = getPath(record, "address.current." + addressKey);
-    const code = getPath(record, codePath(workflow, field));
+    const answer = choices[field];
+    const code = answer?.code;
     if (!bilingual(answer) || typeof code !== "string" || !code) return undefined;
     plan.push({ field, answer, code });
   }
   return plan;
 }
 
-function listPath(directory, plan, key) {
-  const identity = plan.map(({ field, radio, code, answer }) => [field, radio ?? code, answer?.hi]);
-  const hash = createHash("sha256").update(JSON.stringify([identity, key])).digest("hex");
-  return join(directory, hash + ".json");
-}
-
-async function readCache(path) {
-  try {
-    const { time, options } = JSON.parse(await readFile(path, "utf8"));
-    const age = Date.now() - time;
-    if (age >= 0 && age < ttl && Array.isArray(options) && options.length &&
-        options.every((option) => bilingual(option) && typeof option.value === "string")) return options;
-  } catch {
-    // An unavailable cache is a miss.
-  }
-}
-
-async function saveCache(directory, path, options) {
-  const temporary = path + "." + randomUUID() + ".tmp";
-  try {
-    await mkdir(directory, { recursive: true });
-    await writeFile(temporary, JSON.stringify({ time: Date.now(), options }), "utf8");
-    await rename(temporary, path);
-  } catch {
-    // A live list remains usable when the cache cannot be written.
-  } finally {
-    await unlink(temporary).catch(() => {});
-  }
+export function legacyCacheIdentity(field, context) {
+  if (field === "sector" || field === "business") return undefined;
+  const plan = planned(context, field);
+  if (plan) return [plan.map(({ field, radio, code, answer }) => [field, radio ?? code, answer?.hi]), field];
 }
 
 function postback(form, previous, step) {
@@ -173,15 +140,15 @@ function postback(form, previous, step) {
     const fieldName = prefix + controls[field];
     const options = form.lists.get(fieldName);
     const exact = options && matchStored(options, answer, code);
-    if (!exact || exact.length !== 1 || exact[0].value !== code) {
-      throw new ChangedOption("An earlier saved address no longer matches its public option. Update that field first.");
+    if (!exact || exact.length !== 1 || exact[0].code !== code) {
+      throw new ChangedOption("An earlier saved choice no longer matches its public option. Update that field first.");
     }
-    body.set(fieldName, exact[0].value);
+    body.set(fieldName, exact[0].code);
   }
   return body;
 }
 
-export function addressLists(directory = resolve("data", "cache")) {
+export function publicOptions(workflow) {
   const cookies = new Map();
   let nextRequest = 0;
   let form;
@@ -195,8 +162,8 @@ export function addressLists(directory = resolve("data", "cache")) {
         const headers = new Headers();
         headers.set("Accept", "text/html");
         if (cookies.size) headers.set("Cookie", [...cookies].map(([name, value]) => name + "=" + value).join("; "));
-        const response = await fetch(endpoint(), {
-          method: body ? "POST" : "GET", body, headers, redirect: "error", signal: AbortSignal.timeout(5000)
+        const response = await fetch(endpoint(workflow), {
+          method: body ? "POST" : "GET", body, headers, redirect: "error", signal: AbortSignal.timeout(15000)
         });
         for (const header of response.headers.getSetCookie()) {
           const pair = header.split(";")[0];
@@ -218,12 +185,9 @@ export function addressLists(directory = resolve("data", "cache")) {
     }
   }
 
-  async function lookup(record, key) {
-    const plan = planned(record, key);
-    if (!plan) return { reason: "Choose the earlier address fields from their lists first." };
-    const path = listPath(directory, plan, key);
-    const cached = await readCache(path);
-    if (cached) return { options: cached };
+  async function lookup(key, context) {
+    const plan = planned(context, key);
+    if (!plan) return { reason: "Choose the earlier fields from their lists first." };
     try {
       if (!form || applied.some((entry, index) => JSON.stringify(entry) !== JSON.stringify(plan[index]))) {
         form = await request();
@@ -236,23 +200,18 @@ export function addressLists(directory = resolve("data", "cache")) {
         applied.push(next);
       }
       const options = form.lists.get(prefix + controls[key]);
-      if (!options?.length) return { reason: "The form returned no choices for this address." };
-      await saveCache(directory, path, options);
+      if (!options?.length) return { reason: "The form returned no choices for this field." };
       return { options };
     } catch (error) {
       form = undefined;
       applied = [];
-      return { reason: error instanceof ChangedOption ? error.message : "The public address list is unavailable." };
+      return { reason: error instanceof ChangedOption ? error.message : "The public option list is unavailable." };
     }
   }
 
   return {
-    async cached(record, key) {
-      const plan = planned(record, key);
-      return plan ? readCache(listPath(directory, plan, key)) : undefined;
-    },
-    list(record, key) {
-      const next = queue.then(() => lookup(record, key));
+    list(key, context) {
+      const next = queue.then(() => lookup(key, context));
       queue = next.catch(() => {});
       return next;
     }

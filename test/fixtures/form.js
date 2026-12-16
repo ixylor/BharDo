@@ -1,7 +1,10 @@
-import { workflow } from "../../src/workflows/current.js";
+import { listOptions } from "../../src/data/options.js";
 
 const prefix = "MainContent_";
 const publicPrefix = "ctl00$MainContent$";
+const sectors = await listOptions("cm-kamal", "sector");
+const businesses = new Map(await Promise.all(sectors.map(async ({ code }) =>
+  [code, await listOptions("cm-kamal", "business", { sector: code })])));
 export const path = "/Apply/Aavedan.aspx";
 export const declarationIds = ["chkD1", "chkD2", "chkD3", "chkD4", "CheckBox1", "chkD6", "chkD5", "CheckBox2"];
 const escape = (value = "") => String(value).replace(/[&<>"']/g, (character) => ({
@@ -29,7 +32,7 @@ function options(state, id, label, choices, off, namePrefix = prefix) {
   const text = items.find(([value]) => value === state[key])?.[1] ?? items[0][1];
   return '<label for="' + key + '">' + label + '</label><span class="sd-wrap"><select id="' + key +
     '" name="' + namePrefix + id + '" hidden' + disabled(off) + '>' + items.map(([value, name]) =>
-    '<option value="' + escape(value) + '"' + (state[key] === value ? " selected" : "") + '>' +
+    '<option value="' + escape(value) + '"' + (state[key] === value ? " selected" : "") + '>\r\n\t\t' +
     escape(name) + '</option>').join("") + '</select><button type="button" class="sd-trigger">' + escape(text) + '</button></span>';
 }
 
@@ -63,17 +66,21 @@ function addressLists(state, withhold = false) {
 
 export function selects(state, withhold) {
   const off = !addressEnabled(state);
-  const sector = state.MainContent_ddlSector;
-  const sectorList = workflow.sectors.map(({ value, hi }) => [value, hi]);
-  const businesses = workflow.sectors.find(({ value }) => value === sector)?.businesses ?? [];
+  const industry = industries(state);
   return [
     state.area === "urban" ? radios(state, "urbanType", [
       ["rbNagarNigam", "corporation", "City corporation"], ["rbNagarPalika", "town", "Town"]
     ]) : "",
     ...addressLists(state, withhold).map(([id, label, choices]) => options(state, id, label, choices, off || !choices.length)),
-    options(state, "ddlSector", "Sector", sectorList, off),
-    options(state, "ddlVyavsay", "Business", businesses.map(({ value, hi }) => [value, hi]), off || !sector)
+    ...industry.map(([id, label, choices]) => options(state, id, label, choices, off || !choices.length))
   ].join("\n");
+}
+
+function industries(state) {
+  return [
+    ["ddlSector", "Sector", sectors.map(({ code, hi }) => [code, hi])],
+    ["ddlVyavsay", "Business", (businesses.get(state.MainContent_ddlSector) ?? []).map(({ code, hi }) => [code, hi])]
+  ];
 }
 
 export function publicForm(state, version) {
@@ -87,7 +94,7 @@ export function publicForm(state, version) {
     (state.area === "urban" ? radios({
       [publicPrefix + "urbanType"]: { corporation: "rbNagarNigam", town: "rbNagarPalika" }[state.urbanType]
     }, publicPrefix + "urbanType", [["rbNagarNigam", "rbNagarNigam", "Corporation"], ["rbNagarPalika", "rbNagarPalika", "Town"]]) : "") +
-    addressLists(state).map(([id, label, choices]) =>
+    [...addressLists(state), ...industries(state)].map(([id, label, choices]) =>
       options(state, id, label, choices[0]?.[0] === "OLD" ? [] : choices,
         !choices.length || choices[0][0] === "OLD", publicPrefix)).join("") + "</form>";
 }

@@ -1,30 +1,30 @@
-import "../workflows/options.js";
+import "./option-text.js";
 import { getPath } from "./validate.js";
 
-const { bilingual, codePath, matchStored, normalText } = globalThis.BharDo.optionTools;
-const below = {
-  area: ["urbanType", "district", "tehsil", "block", "village", "townBody", "ward"],
-  urbanType: ["district", "tehsil", "block", "village", "townBody", "ward"],
-  district: ["tehsil", "block", "village", "townBody", "ward"],
-  tehsil: ["block", "village", "townBody", "ward"],
-  block: ["village"],
-  sector: ["business"]
-};
+const { bilingual, codePath, normalText } = globalThis.BharDo.optionTools;
 
-export function catalog(workflow, record, key) {
-  if (key === "sector") return workflow.sectors;
-  if (key !== "business") return undefined;
-  const source = getPath(record, "forms." + workflow.id + ".sector");
-  const code = getPath(record, codePath(workflow, "sector"));
-  const matches = matchStored(workflow.sectors, source, code, true);
-  return matches.length === 1 ? matches[0].businesses : [];
+export function optionContext(workflow, record) {
+  const current = record.address?.current;
+  const route = current?.area === "rural" ? "rural" : current?.area === "urban" ? current.urbanType : undefined;
+  const choices = {};
+  const parentCodes = { route };
+  for (const step of workflow.steps) {
+    if (!step.list) continue;
+    const code = getPath(record, codePath(workflow, step.list));
+    const answer = getPath(record, step.value);
+    if (bilingual(answer) && typeof code === "string" && code) {
+      choices[step.list] = { code, hi: answer.hi, en: answer.en };
+      parentCodes[step.list] = code;
+    }
+  }
+  return { parentCodes, choices };
 }
 
 export function isResolved(workflow, question, record, options) {
   const answer = getPath(record, question.path);
   const code = getPath(record, codePath(workflow, question.list));
   if (!bilingual(answer) || typeof code !== "string" || !code) return false;
-  return !options || options.some(({ hi, value }) => value === code && normalText(hi) === normalText(answer.hi));
+  return !options || options.some((option) => option.code === code && normalText(option.hi) === normalText(answer.hi));
 }
 
 export function put(object, [key, ...rest], value) {
@@ -48,16 +48,16 @@ export function saveSelection(workflow, record, question, value, picked) {
   const beforeCode = getPath(record, keyPath);
   const sameAnswer = picked
     ? (bilingual(before) && normalText(before.hi) === normalText(value.hi) && beforeCode === picked.code) ||
-      (JSON.stringify(before) === JSON.stringify(picked.before) && picked.previous?.value === picked.code)
+      (JSON.stringify(before) === JSON.stringify(picked.before) && picked.previous?.code === picked.code)
     : before === value;
   let next = put(record, question.path.split("."), value);
   if (question.list) next = put(next, keyPath.split("."), picked?.code);
-  if (sameAnswer || !Object.hasOwn(below, key)) return next;
-  for (const child of below[key]) {
+  if (sameAnswer || !Object.hasOwn(workflow.clears ?? {}, key)) return next;
+  for (const child of workflow.clears[key]) {
     const step = workflow.steps.find(({ id }) => id === child);
     if (!step) continue;
     next = put(next, step.value.split("."), undefined);
-    if (step.list) next = put(next, codePath(workflow, child).split("."), undefined);
+    if (step.list) next = put(next, codePath(workflow, step.list).split("."), undefined);
   }
   return next;
 }

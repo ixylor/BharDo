@@ -19,3 +19,25 @@ Chrome (MV3) extension that fills staged web forms from a hardcoded workflow plu
 ## Done means
 
 `npm test` and `npm run test:e2e` pass, and README matches the behaviour.
+
+## Form folders
+
+```text
+src/workflows/
+  index.js
+  <form-id>/
+    workflow.js
+    form.json
+    options/
+      sectors.json
+      places/index.json
+      places/<route>/<district>.json
+```
+
+`form.json` holds the id, label, address and date the form facts were checked. `workflow.js` registers steps, selectors and human pauses and can run as a classic content script. Register the form id and import its workflow in `index.js`. Add the host and content-script entry to the manifest for browser use. CM-KAMAL also keeps its live option provider in its form folder.
+
+Each option is a flat `{ "code", "hi", "en" }` record on one compact line. Codes are strings and unique within their parent list. `sectors.json` has a `sectors` list and `businesses` keyed by sector code. The place index will hold district lists keyed by route, with each district file holding tehsils and lists keyed by parent codes. The CM-KAMAL sector and business catalog contains 529 options and is 69,618 bytes as stored in Git. Place files are pending.
+
+`src/data/options.js` owns the file layout. `listOptions(formId, field, parentCodes)` returns an empty array for a missing or empty list. `findOption(formId, field, parentCodes, query)` returns the unique matching record or `undefined`. Callers pass parent codes such as `{ sector: "10" }` or `{ route: "rural", district: "198" }`.
+
+To use a database, replace the bundled reads in `src/data/options.js` with queries keyed by form id, field and parent codes. Keep the same record shape and missing-list behavior so the terminal's cache and live fallback continue to work. The extension uses the saved customer choice and the page's own controls.

@@ -1,17 +1,18 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
+import { createHash } from "node:crypto";
 import { cp, mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join, dirname } from "node:path";
+import { join, dirname, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 import { fixtureServer } from "../fixtures/server.js";
 import { filledQuestions } from "../../src/data/questions.js";
-import { workflow } from "../../src/workflows/current.js";
-import { readForm } from "../../scripts/form-options.js";
+import { getWorkflow } from "../../src/workflows/index.js";
+import { readForm } from "../../src/workflows/cm-kamal/public-options.js";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
-const script = join(root, "scripts", "customer.js");
+const workflow = await getWorkflow("cm-kamal");
 
 test("the public form parser ignores disabled controls, placeholders and unrelated hidden fields", () => {
   const { hidden, lists } = readForm(`<form><input value="next&amp;page" name="__VIEWSTATE" type="hidden">
@@ -26,6 +27,15 @@ test("the public form parser ignores disabled controls, placeholders and unrelat
 
 async function workspace(t) {
   const cwd = await mkdtemp(join(tmpdir(), "bhardo-customer-"));
+  await cp(join(root, "src"), join(cwd, "src"), {
+    recursive: true, filter: (path) => basename(path) !== "places"
+  });
+  const script = join(cwd, "scripts", "customer.js");
+  await mkdir(dirname(script), { recursive: true });
+  for (const file of ["customer.js", "customer-options.js"]) {
+    await cp(join(root, "scripts", file), join(cwd, "scripts", file));
+  }
+  await writeFile(join(cwd, "package.json"), '{"type":"module"}');
   const fixture = fixtureServer();
   await new Promise((resolve) => fixture.server.listen(0, "127.0.0.1", resolve));
   t.after(() => rm(cwd, { recursive: true, force: true, maxRetries: 4, retryDelay: 200 }));
@@ -70,18 +80,10 @@ async function fullRecord() {
 }
 
 async function workflowCopy(s, extraStep) {
-  // Change only the workflow in a disposable application copy.
-  await cp(join(root, "src"), join(s.cwd, "src"), { recursive: true });
-  const destination = join(s.cwd, "scripts", "customer.js");
-  await mkdir(dirname(destination), { recursive: true });
-  for (const file of ["customer.js", "customer-options.js", "form-options.js"]) {
-    await cp(join(root, "scripts", file), join(s.cwd, "scripts", file));
-  }
-  await writeFile(join(s.cwd, "package.json"), '{"type":"module"}');
-  const definition = join(s.cwd, "src", "workflows", "cm-kamal.js");
+  const definition = join(s.cwd, "src", "workflows", "cm-kamal", "workflow.js");
   const code = await readFile(definition, "utf8");
   await writeFile(definition, code.replace('      human("submit"', extraStep + ',\n      human("submit"'));
-  return destination;
+  return join(s.cwd, "scripts", "customer.js");
 }
 
 test("creates a new rural EPIC record from piped input and stores canonical Hindi selections", async (t) => {
@@ -254,6 +256,20 @@ test("invalid JSON is left untouched and --check reports missing and disagreeing
   assert.deepEqual(after, before);
 });
 
+test("line breaks saved inside picked options are cleaned without asking again", async (t) => {
+  const s = await workspace(t);
+  const clean = await fullRecord();
+  const dirty = structuredClone(clean);
+  dirty.extra = { kept: "as is\n" };
+  dirty.address.current.village.hi += "\r\n\t\t";
+  dirty.address.current.village.en += "\r\n\t\t";
+  await s.store("dirty", dirty);
+  await s.run(["dirty"], ["", "", ""]);
+  const saved = await s.read("dirty");
+  assert.deepEqual(saved.address, clean.address);
+  assert.equal(saved.extra.kept, "as is\n");
+});
+
 test("repairs three obvious legacy locations and NA with three confirmations and a business pick", async (t) => {
   const s = await workspace(t);
   const initial = await fullRecord();
@@ -311,7 +327,7 @@ test("repairs three obvious legacy locations and NA with three confirmations and
   await s.store("expired", withoutVillage);
   const offline = await s.run(["expired"], ["Temporary village"]);
   assert.equal(offline.status, 0, offline.output);
-  assert.match(offline.output, /public address list is unavailable/);
+  assert.match(offline.output, /public option list is unavailable/);
   assert.match(offline.output, /Village needs choosing from the list/);
   assert.equal(s.fixture.publicRequests.length, count + 2);
   assert.equal((await s.read("expired")).address.current.village, "Temporary village");
@@ -370,4 +386,96 @@ test("a hung public request times out and the interview retries it once", async 
   const log = s.fixture.publicRequests;
   assert.deepEqual(log.map(({ method }) => method), ["GET", "GET", "POST", "POST", "POST"]);
   assert.ok(log[1].at - log[0].at >= 4900);
+});
+
+test("the interview prefers bundled lists, refreshes from the fixture, and keeps the cache outside the form", async (t) => {
+  const s = await workspace(t);
+  const options = join(s.cwd, "src", "workflows", "cm-kamal", "options", "sectors.json");
+  const bundled = JSON.stringify({ sectors: [{ code: "99", hi: "नमूना", en: "Bundled sector" }] });
+  await writeFile(options, bundled);
+  const record = await fullRecord();
+  const editIndex = filledQuestions(workflow, record).findIndex(({ list }) => list === "sector") + 1;
+  const edit = async (id, pick, flags = []) => {
+    await s.store(id, record);
+    const result = await s.run([id, "--edit", ...flags], [String(editIndex), pick]);
+    assert.equal(result.status, 0, result.output);
+    return { result, form: (await s.read(id)).forms["cm-kamal"] };
+  };
+  assert.equal((await edit("bundled", "1")).form.codes.sector, "99");
+  assert.equal(s.fixture.publicRequests.length, 0);
+
+  const fresh = await edit("live", "1", ["--refresh"]);
+  assert.equal(fresh.form.codes.sector, "1");
+  assert.equal(fresh.form.sector.hi, "कृषि");
+  assert.equal(s.fixture.publicRequests.length, 1);
+  assert.equal(await readFile(options, "utf8"), bundled);
+  assert.equal((await readdir(join(s.cwd, "data", "cache"))).length, 1);
+  assert.equal((await edit("bundled-again", "1")).form.codes.sector, "99");
+  assert.equal(s.fixture.publicRequests.length, 1);
+
+  await rm(options);
+  s.fixture.setPublicFailure(true);
+  assert.equal((await edit("cached", "1")).form.codes.sector, "1");
+  assert.equal(s.fixture.publicRequests.length, 1);
+  const typed = await edit("typed", "Temporary sector", ["--refresh"]);
+  assert.equal(typed.form.sector, "Temporary sector");
+  assert.equal(typed.form.codes.sector, undefined);
+  assert.equal(s.fixture.publicRequests.length, 3);
+});
+
+test("a saved public address cache from before the move still works", async (t) => {
+  const s = await workspace(t);
+  const record = await fullRecord();
+  const { district, tehsil, block } = record.forms["cm-kamal"].codes;
+  const current = record.address.current;
+  const previousKey = [[["area", "rbRural", null], ["district", district, current.district.hi],
+    ["tehsil", tehsil, current.tehsil.hi], ["block", block, current.block.hi]], "village"];
+  const hash = createHash("sha256").update(JSON.stringify(previousKey)).digest("hex");
+  const cache = join(s.cwd, "data", "cache");
+  await mkdir(cache, { recursive: true });
+  await writeFile(join(cache, hash + ".json"), JSON.stringify({
+    time: Date.now(), options: [{ value: "DEMO", hi: "नमूना", en: "Demo" }]
+  }));
+  delete current.village;
+  delete record.forms["cm-kamal"].codes.village;
+  await s.store("old-cache", record);
+  const picked = await s.run(["old-cache"], ["1"]);
+  assert.equal(picked.status, 0, picked.output);
+  assert.equal((await s.read("old-cache")).forms["cm-kamal"].codes.village, "DEMO");
+  assert.equal(s.fixture.publicRequests.length, 0);
+});
+
+test("a second form folder needs only a registry entry to use its own workflow and option catalog", async (t) => {
+  const s = await workspace(t);
+  const workflows = join(s.cwd, "src", "workflows");
+  const tiny = join(workflows, "tiny");
+  await mkdir(join(tiny, "options"), { recursive: true });
+  await writeFile(join(tiny, "form.json"), JSON.stringify({
+    id: "tiny", label: "Tiny application", address: "https://example.test/tiny", factsChecked: "2026-12-16"
+  }));
+  await writeFile(join(tiny, "workflow.js"), `
+    globalThis.BharDo.workflows.tiny = { id: "tiny", steps: [{
+      id: "sector", type: "select", label: "Tiny sector", list: "sector",
+      section: "Details", value: "forms.tiny.sector", target: ["#tiny-sector"]
+    }] };
+  `);
+  await writeFile(join(tiny, "options", "sectors.json"), JSON.stringify({
+    sectors: [{ code: "01", hi: "नमूना", en: "Tiny sector option" }],
+    businesses: { "01": [{ code: "01", hi: "नमूना काम", en: "Tiny business option" }] }
+  }));
+  const registry = join(workflows, "index.js");
+  const source = await readFile(registry, "utf8");
+  await writeFile(registry, source.replace('const formIds = ["cm-kamal"];',
+    'import "./tiny/workflow.js";\n\nconst formIds = ["cm-kamal", "tiny"];'));
+  const record = await fullRecord();
+  await s.store("two-forms", record);
+  const result = await s.run([], ["1", "2", "1"]);
+  assert.equal(result.status, 0, result.output);
+  assert.match(result.output, /Tiny application/);
+  assert.match(result.output, /Tiny sector option/);
+  assert.deepEqual(await s.read("two-forms"), {
+    ...record,
+    forms: { ...record.forms, tiny: { sector: { hi: "नमूना", en: "Tiny sector option" }, codes: { sector: "01" } } }
+  });
+  assert.equal(s.fixture.publicRequests.length, 0);
 });

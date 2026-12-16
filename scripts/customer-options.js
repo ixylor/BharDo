@@ -1,4 +1,4 @@
-import { catalog, isResolved } from "../src/data/selections.js";
+import { isResolved, optionContext } from "../src/data/selections.js";
 import { getPath } from "../src/data/validate.js";
 
 const { bilingual, codePath, obviousOption, searchOptions, matchStored, normalText } = globalThis.BharDo.optionTools;
@@ -9,18 +9,16 @@ export function optionPrompt(workflow, lists, ask, write, showHindi) {
     return showHindi ? option.en + " / " + option.hi : option.en;
   }
 
-  async function resolved(question, record) {
-    const options = catalog(workflow, record, question.list) ?? await lists.cached(record, question.list);
+  async function resolved(question, record, offline = false) {
+    if (!isResolved(workflow, question, record)) return false;
+    const options = await lists.known(question.list, optionContext(workflow, record), offline);
     return isResolved(workflow, question, record, options);
   }
 
   async function answer(question, record, editing) {
     const before = getPath(record, question.path);
     const code = getPath(record, codePath(workflow, question.list));
-    const local = catalog(workflow, record, question.list);
-    const { options, reason } = local
-      ? { options: local, reason: "Choose the sector before picking a business." }
-      : await lists.list(record, question.list);
+    const { options, reason } = await lists.list(question.list, optionContext(workflow, record));
     if (!options?.length) {
       write(reason + " A typed answer will be offered for selection again next time.");
       const raw = await ask(question.label + " (type a temporary answer or Enter to leave it as is)");
@@ -30,7 +28,7 @@ export function optionPrompt(workflow, lists, ask, write, showHindi) {
     const previous = obviousOption(options, before, code);
     const chosen = (option) => ({
       value: { hi: option.hi, en: option.en },
-      picked: { code: option.value, before, previous }
+      picked: { code: option.code, before, previous }
     });
     const same = (a, b) => normalText(a.hi) === normalText(b.hi) || a.en === b.en;
     const duplicates = new Set();
@@ -44,7 +42,7 @@ export function optionPrompt(workflow, lists, ask, write, showHindi) {
     for (const option of options) {
       if (hindiCounts.get(normalText(option.hi)) > 1 || englishCounts.get(option.en) > 1) duplicates.add(option);
     }
-    const description = (option) => label(option) + (duplicates.has(option) ? " (code " + option.value + ")" : "");
+    const description = (option) => label(option) + (duplicates.has(option) ? " (code " + option.code + ")" : "");
     if (previous && !editing) {
       if (!(await ask(description(previous) + ": use this? (Enter for yes)"))) return chosen(previous);
     }

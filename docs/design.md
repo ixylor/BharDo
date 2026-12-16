@@ -37,6 +37,8 @@ Picked options have Hindi and English labels. Each form can keep its own option 
 
 ### Workflow steps
 
+Form metadata and workflow steps live under `src/workflows/<form-id>/`. The registry in `src/workflows/index.js` supplies the workflow for each page and run. See [form folders](development.md#form-folders) for the option layout and database boundary.
+
 | type | does |
 |---|---|
 | `text` | sets a text/tel/password field |
@@ -125,9 +127,9 @@ The assisted page (`?mode=anya`) adds a helper-Aadhaar section before step 1. Wh
 
 ### Public option lists
 
-The workflow ships the sector and business catalog. The terminal script requests address lists as needed, with one request in flight, at least 300 ms between request starts, a timeout and one retry. It keeps the public session cookie and refreshed WebForms state between requests. The only other fields it sends are the event target and argument, the public voter-route marker, and the selections already validated against that response. It leaves disabled selects out.
+CM-KAMAL ships sectors and businesses. The terminal checks bundled lists first. For missing lists, including places at present, it uses a fresh cache entry or requests the list from the public form. If neither supplies a list, it offers a temporary typed answer. `--refresh` bypasses bundled lists and the disk cache during the interview. `--check` works offline.
 
-Cached lists are retained for use for 30 days in `data/cache/`. The extension itself relies on the options on the operator's form.
+The live provider keeps one request in flight, at least 300 ms between request starts, a timeout and one retry. It sends the public session cookie and refreshed WebForms state, the event target and argument, the public voter-route marker, and the selections already validated against that response. It leaves disabled selects out. Live results go to `data/cache/` and are usable for 30 days. The extension matches the customer's saved choice against the options on the operator's form.
 
 ## Not verified against the live site
 

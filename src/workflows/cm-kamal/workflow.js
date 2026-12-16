@@ -19,84 +19,6 @@
   const urban = when("address.current.area", "urban");
   const town = [urban, when("address.current.urbanType", "town")];
   const corporation = [urban, when("address.current.urbanType", "corporation")];
-  const districts = `आगरा|Agra
-अलीगढ़|Aligarh
-अम्बेडकर नगर|Ambedkar Nagar
-अमेठी|Amethi
-अमरोहा|Amroha
-औरैया|Auraiya
-अयोध्या|Ayodhya|Faizabad
-आजमगढ़|Azamgarh
-बदायूं|Badaun|Budaun
-बागपत|Baghpat|Bagpat
-बलिया|Ballia
-बलरामपुर|Balrampur
-बाँदा|Banda
-बाराबंकी|Barabanki
-बरेली|Bareilly
-बस्ती|Basti
-बहराइच|Bahraich
-भदोही|Bhadohi
-बिजनौर|Bijnor
-बुलन्दशहर|Bulandshahr
-चंदौली|Chandauli
-चित्रकूट|Chitrakoot
-देवरिया|Deoria
-एटा|Etah
-इटावा|Etawah
-फर्रूखाबाद|Farrukhabad
-फतेहपुर|Fatehpur
-फ़िरोज़ाबाद|Firozabad
-गौतम बुद्ध नगर|Gautam Buddha Nagar|Gautam Budh Nagar
-गाजियाबाद|Ghaziabad
-गाज़ीपुर|Ghazipur
-गोंडा|Gonda
-गोरखपुर|Gorakhpur
-हमीरपुर|Hamirpur
-हापुड़|Hapur
-हरदोई|Hardoi
-हाथरस|Hathras
-जालौन|Jalaun
-जौनपुर|Jaunpur
-झांसी|Jhansi
-कन्नौज|Kannauj
-कानपुर देहात|Kanpur Dehat
-कानपुर नगर|Kanpur Nagar|Kanpur
-कासगंज|Kasganj
-कौशाम्बी|Kaushambi
-खीरी|Kheri|Lakhimpur Kheri
-कुशी नगर|Kushinagar|Kushi Nagar
-ललितपुर|Lalitpur
-लखनऊ|Lucknow
-महाराजगंज|Maharajganj
-महोबा|Mahoba
-मैनपुरी|Mainpuri
-मथुरा|Mathura
-मऊ|Mau
-मेरठ|Meerut
-मिर्ज़ापुर|Mirzapur
-मुरादाबाद|Moradabad
-मुजफ्फर नगर|Muzaffarnagar|Muzaffar Nagar
-पीलीभीत|Pilibhit
-प्रतापगढ़|Pratapgarh
-प्रयागराज|Prayagraj|Allahabad
-रायबरेली|Raebareli|Rae Bareli
-रामपुर|Rampur
-सहारनपुर|Saharanpur
-सम्भल|Sambhal
-संत कबीर नगर|Sant Kabir Nagar
-शाहजहाँपुर|Shahjahanpur
-शामली|Shamli
-श्रावस्ती|Shravasti|Shrawasti
-सिद्धार्थ नगर|Siddharth Nagar|Siddharthnagar
-सीतापुर|Sitapur
-सोनभद्र|Sonbhadra
-सुल्तानपुर|Sultanpur
-उन्नाव|Unnao
-वाराणसी|Varanasi|Banaras`.split("\n").map((line) => {
-    const [hi, en, ...aliases] = line.split("|");
-    return { hi, en, aliases };
-  });
   const declarations = ["chkD1", "chkD2", "chkD3", "chkD4", "CheckBox1", "chkD6", "chkD5", "CheckBox2"].map(main);
   const voterDeclarations = ["[id$=chkEpicSelfDecl]", "[id$=chkEpicAsstDecl]"];
   const address = (id, label, targetId, extra) =>
@@ -105,11 +27,14 @@
 
   BharDo.workflow = {
     id: "cm-kamal",
-    label: "CM-KAMAL application",
-    origin: "https://cmkamal.up.gov.in",
-    path: "/Apply/Aavedan.aspx",
-    districts,
-    sectors: BharDo.sectors,
+    clears: {
+      area: ["urbanType", "district", "tehsil", "block", "village", "townBody", "ward"],
+      urbanType: ["district", "tehsil", "block", "village", "townBody", "ward"],
+      district: ["tehsil", "block", "village", "townBody", "ward"],
+      tehsil: ["block", "village", "townBody", "ward"],
+      block: ["village"],
+      sector: ["business"]
+    },
     steps: [
       human("helper", "Helper Aadhaar", "Helper", "Complete the helper Aadhaar section on the form, then choose Continue.", {
         presentWhen: main("txtAsstAadhaar")
@@ -185,4 +110,5 @@
       })
     ]
   };
+  (BharDo.workflows ??= {})[BharDo.workflow.id] = BharDo.workflow;
 })();

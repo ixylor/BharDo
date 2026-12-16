@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import "../../src/workflows/current.js";
+import "../../src/workflows/index.js";
 import "../../src/content/fields.js";
 
 const { matchOption, normalText } = globalThis.BharDo.fields;
@@ -42,7 +42,7 @@ test("English and Hindi searches tolerate common spelling variations without cha
   const { placeOption, searchOptions, transliterate } = globalThis.BharDo.optionTools;
   const choices = [placeOption("भदोही", "198"), placeOption("सुरहन", "5"), placeOption("ज्ञानपुर", "998")];
   assert.deepEqual(choices.map(({ en }) => en), ["Bhadohi", "Surhan", "Gyanpur"]);
-  for (const query of ["Bhadohi", "Bhadoi", "भदोही"]) assert.equal(searchOptions(choices, query)[0].value, "198");
-  for (const query of ["Surhan", "Surahan", "सुरहन"]) assert.equal(searchOptions(choices, query)[0].value, "5");
+  for (const query of ["Bhadohi", "Bhadoi", "भदोही"]) assert.equal(searchOptions(choices, query)[0].code, "198");
+  for (const query of ["Surhan", "Surahan", "सुरहन"]) assert.equal(searchOptions(choices, query)[0].code, "5");
   assert.equal(transliterate("०१ लहरतारा"), "01 Lahartara");
 });

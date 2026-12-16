@@ -7,12 +7,13 @@ import { dateParts, monthNumber, parseDate } from "../src/data/derive.js";
 import { disagreements, getPath, inspectRecord } from "../src/data/validate.js";
 import { filledQuestions, hasFact, missingQuestions, questionsFor, validateAnswer } from "../src/data/questions.js";
 import { saveSelection } from "../src/data/selections.js";
-import { workflows } from "../src/workflows/current.js";
-import { addressLists } from "./form-options.js";
+import { listWorkflows } from "../src/workflows/index.js";
+import { openOptions } from "../src/data/options.js";
 import { optionPrompt } from "./customer-options.js";
 
 const directory = resolve("data", "customer");
-const { bilingual, transliterate } = globalThis.BharDo.optionTools;
+const workflows = await listWorkflows();
+const { bilingual, normalText, transliterate } = globalThis.BharDo.optionTools;
 let showHindi = false;
 const display = (text) => showHindi ? text : transliterate(text);
 const write = (text = "") => stdout.write(display(text) + "\n");
@@ -31,6 +32,13 @@ async function customerIds() {
     if (error.code === "ENOENT") return [];
     throw error;
   }
+}
+
+// Removes stray line breaks and tabs that an earlier version saved inside picked options.
+function tidy(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return value;
+  if (bilingual(value)) return { ...value, hi: normalText(value.hi), en: normalText(value.en) };
+  return Object.fromEntries(Object.entries(value).map(([key, child]) => [key, tidy(child)]));
 }
 
 async function readRecord(id) {
@@ -157,7 +165,7 @@ async function summary(id, workflow, record, picker) {
   for (const step of workflow.steps) {
     if (!step.list) continue;
     for (const question of questionsFor(step, workflow, record)) {
-      if (hasFact(getPath(record, question.path)) && !await picker.resolved(question, record)) {
+      if (hasFact(getPath(record, question.path)) && !await picker.resolved(question, record, true)) {
         unresolved.push(question.label);
       }
     }
@@ -179,18 +187,18 @@ async function summary(id, workflow, record, picker) {
 
 async function checkAll() {
   const ids = await customerIds();
-  const lists = addressLists();
   if (!ids.length) write("No customer files.");
   for (const id of ids) {
     const { record, error } = await readRecord(id);
     if (error) write(error);
-    else for (const workflow of workflows) await summary(id, workflow, record, optionPrompt(workflow, lists));
+    else for (const workflow of workflows) await summary(id, workflow, record, optionPrompt(workflow, openOptions(workflow)));
   }
 }
 
-async function updateCustomer(ask, id, workflow, original, edit) {
-  let record = original;
-  const picker = optionPrompt(workflow, addressLists(), ask, write, showHindi);
+async function updateCustomer(ask, id, workflow, original, edit, refresh) {
+  let record = tidy(original);
+  if (JSON.stringify(record) !== JSON.stringify(original)) await saveRecord(id, record);
+  const picker = optionPrompt(workflow, openOptions(workflow, { refresh }), ask, write, showHindi);
   const answer = async (question, editing = false) => question.list
     ? picker.answer(question, record, editing)
     : { value: await answerQuestion(ask, question, editing) };
@@ -236,9 +244,9 @@ async function updateCustomer(ask, id, workflow, original, edit) {
 async function main(args) {
   const ids = args.filter((arg) => !arg.startsWith("--"));
   const flags = args.filter((arg) => arg.startsWith("--"));
-  if (ids.length > 1 || flags.some((arg) => !["--edit", "--check", "--hindi"].includes(arg)) ||
-      (flags.includes("--check") && (ids.length || flags.includes("--edit")))) {
-    write("Usage: npm run customer -- [id] [--edit] [--hindi] or npm run customer -- --check");
+  if (ids.length > 1 || flags.some((arg) => !["--edit", "--check", "--hindi", "--refresh"].includes(arg)) ||
+      (flags.includes("--check") && (ids.length || flags.includes("--edit") || flags.includes("--refresh")))) {
+    write("Usage: npm run customer -- [id] [--edit] [--hindi] [--refresh] or npm run customer -- --check");
     process.exitCode = 1;
     return;
   }
@@ -274,7 +282,7 @@ async function main(args) {
     }
     const workflow = ids.length && workflows.length === 1 ? workflows[0] :
       (await choose(ask, "Form", workflows.map((item) => ({ label: item.label, id: item.id, workflow: item })))).workflow;
-    await updateCustomer(ask, id, workflow, record, flags.includes("--edit"));
+    await updateCustomer(ask, id, workflow, record, flags.includes("--edit"), flags.includes("--refresh"));
   } finally {
     terminal.close();
     process.off("SIGINT", interrupt);

@@ -3,6 +3,15 @@
   const hindi = /\p{Script=Devanagari}/u;
   const normalText = (value) => value.normalize("NFC").replace(/\s+/gu, " ").trim();
   const romanKey = (value) => value.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
+  const entities = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: "\u00a0", ndash: "–", mdash: "—" };
+  function decodeEntities(text) {
+    return text.replace(/&(#x[\da-f]+|#\d+|[a-z]+);/gi, (entity, code) => {
+      const key = code.toLowerCase();
+      if (!key.startsWith("#")) return Object.hasOwn(entities, key) ? entities[key] : entity;
+      const number = key[1] === "x" ? parseInt(key.slice(2), 16) : Number(key.slice(1));
+      return number > 0 && number <= 0x10ffff ? String.fromCodePoint(number) : entity;
+    });
+  }
   const bilingual = (value) => Boolean(value && typeof value === "object" &&
     typeof value.hi === "string" && value.hi.trim() &&
     typeof value.en === "string" && value.en.trim() && !hindi.test(value.en));
@@ -56,9 +65,8 @@
     return text.normalize("NFC").replace(/[\u0900-\u097f]+/gu, latinWord);
   }
 
-  function placeOption(hi, value) {
-    const district = BharDo.workflow?.districts?.find(({ hi: name }) => normalText(hi) === normalText(name));
-    return { hi, value, en: district?.en ?? (transliterate(hi) || "Option " + value), aliases: district?.aliases };
+  function placeOption(hi, code) {
+    return { code, hi, en: transliterate(hi) || "Option " + code };
   }
 
   function matchStored(options, stored, code, useLabels = false) {
@@ -66,7 +74,7 @@
     if (!wanted.trim()) return [];
     const sameHindi = options.filter(({ hi }) => normalText(hi) === normalText(wanted));
     if (sameHindi.length) {
-      const sameCode = code ? sameHindi.filter(({ value }) => value === code) : [];
+      const sameCode = code ? sameHindi.filter((option) => option.code === code) : [];
       return sameCode.length ? sameCode : sameHindi;
     }
     if (bilingual(stored) || hindi.test(wanted)) return [];
@@ -74,7 +82,7 @@
     if (!key) return [];
     return options.filter((option) => {
       const names = useLabels ? [option.en, ...(option.aliases ?? [])]
-        : [placeOption(option.hi, option.value).en, transliterate(option.hi)];
+        : [transliterate(option.hi)];
       return names.some((name) => romanKey(name) === key);
     });
   }
@@ -123,7 +131,7 @@
   const appliesTo = (step, get) => conditions(step).every(({ path, equals }) => get(path) === equals);
   const codePath = (workflow, key) => "forms." + workflow.id + ".codes." + key;
   BharDo.optionTools = {
-    normalText, bilingual, transliterate, placeOption, matchStored, searchOptions, obviousOption,
+    normalText, bilingual, transliterate, placeOption, matchStored, searchOptions, obviousOption, decodeEntities,
     conditions, appliesTo, codePath
   };
 })();

@@ -6,9 +6,9 @@ import { join, dirname } from "node:path";
 import { chromium } from "playwright";
 import { fixtureServer } from "../fixtures/server.js";
 import { declarationIds, path as formPath } from "../fixtures/form.js";
-import "../../src/workflows/current.js";
+import { getWorkflow } from "../../src/workflows/index.js";
 
-const { workflow } = globalThis.BharDo;
+const workflow = await getWorkflow("cm-kamal");
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const base = join(root, "test-results");
 const fixture = fixtureServer();

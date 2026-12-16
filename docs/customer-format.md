@@ -87,6 +87,7 @@ npm run customer                 choose a customer (or new), then a form
 npm run customer -- 1            go straight to customer 1
 npm run customer -- 1 --edit     change details that are already filled in
 npm run customer -- 1 --hindi    show Hindi alongside English
+npm run customer -- 1 --refresh  get public option lists from the live form
 npm run customer -- --check      list every customer and what is missing, change nothing
 ```
 
@@ -102,7 +103,7 @@ npm run customer -- --check      list every customer and what is missing, change
 
 For district, tehsil, block, village, town body, ward, sector and business, pick a number from the form's list. Search larger lists by a few letters, or press Enter to browse. English is shown by default. Equal names are marked with their codes so you can distinguish them.
 
-A pick saves `{"hi": "भदोही", "en": "Bhadohi"}` at the normal record path. The CM-KAMAL code is stored separately under `forms.cm-kamal.codes`, using `district`, `tehsil`, `block`, `village`, `townBody`, `ward`, `sector` or `business`. Changing a parent clears the picks and codes below it. A code is used only when the form option still has the matching Hindi label.
+A pick saves `{"hi": "भदोही", "en": "Bhadohi"}` at the normal record path. Reusable facts such as district stay in the shared customer profile. Form-specific answers such as sector and business live under `forms.cm-kamal`. All CM-KAMAL codes live under `forms.cm-kamal.codes`, using `district`, `tehsil`, `block`, `village`, `townBody`, `ward`, `sector` or `business`. Changing a parent clears the picks and codes below it. A code is used only when the form option still has the matching Hindi label.
 
 Plain strings are still accepted in files. The next interview offers those fields again, with a yes-or-no confirmation when one option is a clear match. `--check` reports picks that need attention offline. If the public form is down and there is no cached list, you can save a temporary typed answer and choose from the list next time.
 

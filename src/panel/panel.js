@@ -1,9 +1,8 @@
-import { isWorkflowPage, workflow } from "../workflows/current.js";
+import { getWorkflow, listWorkflows, workflowForPage } from "../workflows/index.js";
 import { derive } from "../data/derive.js";
 import { listRecords, getRecord } from "../data/source.js";
 import { cleanValue, inspectRecord } from "../data/validate.js";
 import { recoveryStatuses, retryable } from "../lib/run-state.js";
-import { catalog } from "../data/selections.js";
 
 const byId = (id) => document.getElementById(id);
 const picker = byId("record");
@@ -21,6 +20,7 @@ const runLabels = {
 const sourceLabels = { profile: "Customer profile", aadhaar: "Aadhaar", voter: "Voter card" };
 
 let tabId;
+let workflow = (await listWorkflows())[0];
 let onForm = false;
 let run;
 let records = [];
@@ -129,10 +129,9 @@ function renderSteps(record) {
     if (run?.stepIndex === index && run.status !== "stopped") row.setAttribute("aria-current", "step");
     const label = element("span", step.label);
     if (step.list && record) {
-      const { bilingual, matchStored, placeOption } = globalThis.BharDo.optionTools;
+      const { bilingual, placeOption } = globalThis.BharDo.optionTools;
       const raw = step.value.split(".").reduce((value, key) => value?.[key], record);
-      const choices = catalog(workflow, record, step.list) ?? [];
-      const selected = bilingual(raw) ? raw : matchStored(choices, raw, undefined, true)[0];
+      const selected = bilingual(raw) ? raw : undefined;
       if (selected) label.append(element("small", selected.en + " / " + selected.hi, "option-label"));
       else if (typeof raw === "string" && raw.trim()) {
         const place = placeOption(raw);
@@ -182,7 +181,7 @@ function render() {
   } else if (item) {
     title = inspection?.prompts.length ? "Choose the details to enter" : "Ready to start";
   }
-  if (!onForm && !instruction) instruction = "Open the CM-KAMAL application in the active tab.";
+  if (!onForm && !instruction) instruction = "Open a supported application in the active tab.";
   const status = byId("status");
   if (status.textContent !== title + instruction) {
     status.replaceChildren(element("strong", title), ...(instruction ? [element("p", instruction)] : []));
@@ -279,10 +278,19 @@ async function refreshTab() {
   const { history: latest = [] } = await chrome.storage.local.get("history");
   const key = "run:" + tab?.id;
   const snapshot = tab ? (await chrome.storage.session.get(key))[key] : undefined;
+  const detected = await workflowForPage(tab?.url);
+  const savedWorkflow = await getWorkflow(snapshot?.workflowId);
+  const nextWorkflow = savedWorkflow ?? detected ?? (await listWorkflows())[0];
   if (version !== reads) return;
   tabId = tab?.id;
-  onForm = isWorkflowPage(tab?.url);
-  run = snapshot;
+  if (workflow.id !== nextWorkflow.id) {
+    choiceRecord = undefined;
+    answers = {};
+  }
+  workflow = nextWorkflow;
+  byId("workflow").textContent = workflow.label;
+  onForm = detected?.id === workflow.id;
+  run = savedWorkflow ? snapshot : undefined;
   clearTimeout(reloadTimer);
   if (run?.awaitingReload) {
     reloadTimer = setTimeout(() => {

@@ -1,11 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import "../../src/workflows/current.js";
+import { getWorkflow } from "../../src/workflows/index.js";
+import { findOption, listOptions } from "../../src/data/options.js";
 import { dateParts, derive } from "../../src/data/derive.js";
 import { aadhaarChecksum, checkFormat, inspectRecord, compareChoice, listedOption } from "../../src/data/validate.js";
 
-const { workflow } = globalThis.BharDo;
+const workflow = await getWorkflow("cm-kamal");
 const sample = async (id) => JSON.parse(await readFile(new URL("../../data/samples/" + id + ".json", import.meta.url)));
 
 test("names, family, dates, source facts, and completed age are derived from known values", () => {
@@ -122,17 +123,30 @@ test("preflight validates the applicable route, limits and enums without quoting
 });
 
 test("the workflow ships the full sector and business catalog and keeps site codes separate in preflight", async () => {
-  const { districts, sectors } = workflow;
-  assert.equal(districts.length, 75);
+  const sectors = await listOptions(workflow.id, "sector");
   assert.equal(sectors.length, 16);
-  assert.equal(sectors.flatMap(({ businesses }) => businesses).length, 513);
-  for (const { businesses } of sectors) {
-    for (const key of ["value", "hi", "en"]) assert.equal(new Set(businesses.map((b) => b[key])).size, businesses.length);
-    assert.ok(businesses.every(({ en }) => en && !/\p{Script=Devanagari}/u.test(en)));
+  const lists = await Promise.all(sectors.map(({ code }) => listOptions(workflow.id, "business", { sector: code })));
+  assert.equal(lists.flat().length, 513);
+  for (const rows of [sectors, ...lists]) {
+    assert.ok(rows.length, "each sector must have businesses");
+    assert.equal(new Set(rows.map(({ code }) => code)).size, rows.length);
+    for (const row of rows) {
+      assert.deepEqual(Object.keys(row).sort(), ["code", "en", "hi"]);
+      for (const value of Object.values(row)) assert.ok(typeof value === "string" && value.trim());
+      assert.doesNotMatch(row.en, /\p{Script=Devanagari}/u);
+    }
   }
-  const sewing = sectors.find(({ value }) => value === "10");
-  assert.equal(sewing.businesses.find(({ hi }) => hi === "नाइटी सिलाई").en, "Nightie stitching");
-  assert.equal(sewing.businesses.find(({ hi }) => hi === "साड़ी पुनर्विक्रय").en, "Saree resale");
+  const sewing = await listOptions(workflow.id, "business", { sector: "10" });
+  assert.equal(sewing.find(({ hi }) => hi === "नाइटी सिलाई").en, "Nightie stitching");
+  assert.equal(sewing.find(({ hi }) => hi === "साड़ी पुनर्विक्रय").en, "Saree resale");
+  const nightie = sewing.find(({ en }) => en === "Nightie stitching");
+  assert.deepEqual(await findOption(workflow.id, "business", { sector: "10" }, nightie.code), nightie);
+  assert.deepEqual(await findOption(workflow.id, "business", { sector: "10" }, nightie.hi), nightie);
+  assert.deepEqual(await findOption(workflow.id, "business", { sector: "10" }, nightie.en), nightie);
+  assert.equal(await findOption(workflow.id, "business", { sector: "10" }, { code: nightie.code, hi: "कृषि" }), undefined);
+  assert.deepEqual(await listOptions(workflow.id, "business", { sector: "constructor" }), []);
+  assert.deepEqual(await listOptions(workflow.id, "district", { route: "missing" }), []);
+  assert.deepEqual(await listOptions("missing", "district", { route: "rural" }), []);
   const record = await sample("rural-form6");
   record.address.current.district = "Lucknow";
   assert.deepEqual(inspectRecord(record, workflow).values.district, { answer: "Lucknow", code: "D1" });

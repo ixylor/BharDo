@@ -15,7 +15,7 @@
       !option.disabled && !option.parentElement?.matches("optgroup:disabled"));
     const exact = byText || typeof wanted === "object" ? [] : usable.filter((option) => option.value === wanted);
     const matches = typeof wanted === "object"
-      ? matchStored(usable.map((option) => ({ hi: option.text, value: option.value, option })), wanted.answer, wanted.code)
+      ? matchStored(usable.map((option) => ({ hi: option.text, code: option.value, option })), wanted.answer, wanted.code)
         .map(({ option }) => option)
       : exact.length ? exact : usable.filter((option) => normalText(option.text) === normalText(wanted));
     if (matches.length > 1) return { code: "OPTION_AMBIGUOUS" };

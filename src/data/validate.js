@@ -1,5 +1,5 @@
 import { dateParts, derivationNeeds, derive } from "./derive.js";
-import "../workflows/options.js";
+import "./option-text.js";
 
 const formats = {
   aadhaar: /^\d{12}$/,
