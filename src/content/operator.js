@@ -6,13 +6,21 @@
     return element.getClientRects().length > 0 && getComputedStyle(element).visibility === "visible";
   }
 
+  // Radios belong together: if the workflow handles one choice in a group, the others are not missing fields.
+  // (On CM-KAMAL the unused "neither" voter choice would even leave the form.)
+  function handledGroup(input) {
+    if (input.type !== "radio" || !input.name) return false;
+    return Array.from(document.getElementsByName(input.name)).some((radio) =>
+      radio.checked || known.some((selector) => radio.matches(selector)));
+  }
+
   function unknownFields() {
     const inputs = document.querySelectorAll("input, textarea, select");
     const labels = [];
     for (const input of inputs) {
       if (["hidden", "button", "submit", "reset", "image"].includes(input.type) ||
           input.readOnly || input.matches(":disabled") || !visible(input) || !fields.blank(input) ||
-          known.some((selector) => input.matches(selector))) continue;
+          known.some((selector) => input.matches(selector)) || handledGroup(input)) continue;
       if (input instanceof HTMLInputElement && input.closest(".sd-wrap, [role=listbox], .dropdown-menu") &&
           ["text", "search"].includes(input.type)) continue;
       const label = input.labels?.[0]?.textContent ?? input.getAttribute("aria-label") ??

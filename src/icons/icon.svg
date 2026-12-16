@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- The first letter of भर दो, hanging from the writing line of a form. -->
+  <rect width="128" height="128" rx="26" fill="#1f3fb0"/>
+  <text x="64" y="109" text-anchor="middle" font-family="Nirmala UI, Noto Sans Devanagari, Kohinoor Devanagari, sans-serif" font-weight="700" font-size="106" fill="#fff">भ</text>
+  <rect y="27" width="128" height="14" fill="#f6b21a"/>
+</svg>

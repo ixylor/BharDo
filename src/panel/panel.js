@@ -123,7 +123,8 @@ function renderSteps(record) {
     }
     const row = element("li", "");
     const current = run?.steps[step.id];
-    let state = stateLabels[current?.status ?? "pending"];
+    row.dataset.state = current?.status ?? "pending";
+    let state = stateLabels[row.dataset.state];
     if (["failed", "waiting"].includes(current?.status) && current.errorCode) state += " · " + current.errorCode;
     if (current?.byHand) state += " by hand";
     if (run?.stepIndex === index && run.status !== "stopped") row.setAttribute("aria-current", "step");
@@ -195,6 +196,8 @@ function render() {
     unknown.replaceChildren(...(labels.length ? [element("p", unexpected), list] : []));
   }
   unknown.hidden = !labels.length;
+
+  status.dataset.state = run?.status ?? "idle";
 
   const recovering = recoveryStatuses.has(run?.status);
   const retryWaiting = run?.status === "waiting-human" && step?.type !== "human" &&

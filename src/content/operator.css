@@ -1,4 +1,6 @@
+/* Marigold means "your turn"; the blue edge keeps it visible on any background. */
 .bhardo-waiting {
-  outline: 3px solid #126f91 !important;
+  outline: 3px solid #f6b21a !important;
   outline-offset: 3px !important;
+  box-shadow: 0 0 0 3px #1f3fb0 !important;
 }
